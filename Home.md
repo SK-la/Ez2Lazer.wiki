@@ -5,7 +5,6 @@ Welcome to the **Ez2Lazer** Wiki!
 
 ## 导航 / Navigation
 - [安装指南 (中文)](./安装指南-(中文)) | [Installation Guide (English)](./Installation-Guide-(English))
-- [更新日志 (中文)](./更新日志-(中文)) | [Changelog (English)](./Changelog-(English))
 - [Ez独特设置](./Settings) | [Ez Settings](./Settings-EN)
 - [判定系统](./Judgement-System) | [Judgement System](./Judgement-System-EN)
 - [HUD 控件说明](./HUD-Widgets) | [HUD Widgets](./HUD-Widgets-EN)
