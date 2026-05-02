@@ -1,4 +1,13 @@
 Hit Mode
+- 自5-2日 55430637 提交之后，判定模式将同时修改计分系统。
+> BMS系列统一使用 EX Score, 见: [iidx.org文章](https://iidx.org/compendium/exscore)
+
+> EZ2AC 数据见: [namu.wiki文章](https://namu.wiki/w/EZ2AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88/%ED%8C%90%EC%A0%95%EA%B3%BC%20%EC%A0%90%EC%88%98%EC%B2%B4%EA%B3%84)
+
+> Malody 数据见: [moegirl.org文章](https://mzh.moegirl.org.cn/Malody#.E5.88.86.E6.95.B0)
+
+> O2Jam 由于机制过于复杂，这里简化忽略加成，只考虑50%比例；原始算法参考: [文章](https://games.sina.com.cn/o/z/jyt/2005-01-11/197476.shtml)
+
 |  305 |  300 |  Good |   OK |  Meh |  Miss |   Poor |  MapTo |
 | ---- | ---- |  ---- | ---- | ---- |  ---- |   ---- |   ---- |
 | Cool |      |  Good |      |  Bad |  Miss |        | O2Jam |
