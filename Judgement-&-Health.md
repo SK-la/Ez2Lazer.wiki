@@ -1,5 +1,5 @@
 Hit Mode
-- 自5-2日 55430637 提交之后，判定模式将同时修改计分系统。
+- 自5-3日后，判定模式将同时修改计分系统。
 - 对于BMS系列、EZ2AC判定，不考虑combo加成
 > BMS系列统一使用 EX Score, 见: [iidx.org文章](https://iidx.org/compendium/exscore)
 
