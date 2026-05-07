@@ -12,7 +12,7 @@ Ez2Lazer extends both judgement (HitMode) and health (HealthMode) into switchabl
 - Scoring logic now follows selected judgement profile (for example EX Score style in BMS flows).
 - Added judgement-priority modes (smallest delta / combo priority / earliest note).
 
-## Scoring Mapping Notes (migrated from legacy page)
+## Mode Mapping Notes
 - Since 2026-05-03, judgement profile switches also affect scoring semantics.
 - For BMS-style and Ez2Ac-style profiles, classic combo bonus behavior is intentionally reduced/ignored.
 - BMS EX-style reference: [iidx.org](https://iidx.org/compendium/exscore).
@@ -25,7 +25,7 @@ Ez2Lazer extends both judgement (HitMode) and health (HealthMode) into switchabl
 - Results/HUD views show mode-valid judgement categories.
 
 ## Detailed Tables (Legacy)
-- Original detailed timing/health tables are preserved here: [Judgement-&-Health (Legacy)](./Judgement-&-Health).
+- Original detailed timing/health tables are preserved here: [Judgement-&-Health](./HitMode-&-HealthMode-Tables).
 - Recommended usage: this page for concepts, legacy page for exact numeric windows.
 
 ## Notes

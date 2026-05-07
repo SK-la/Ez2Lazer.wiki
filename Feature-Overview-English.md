@@ -14,7 +14,7 @@ This page groups Ez2Lazer capabilities by feature area, so you can read docs by 
 - [Judgement and Health](./Judgement-and-Health-English): multi-ruleset timing/health behavior.
 
 ## Table Index
-- [Judgement and Health Tables (Legacy)](./Judgement-&-Health): numeric tables only, for quick window lookup.
+- [Judgement and Health Tables](./HitMode-&-HealthMode-Tables): numeric tables only, for quick window lookup.
 
 ## Suggested Reading
 1. Start with [Installation Guide (English)](./Installation-Guide-(English)).
