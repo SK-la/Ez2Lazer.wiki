@@ -11,6 +11,7 @@
 - [判定与血量](./判定与血量-中文)
 - [安装指南（中文）](./安装指南-(中文))
 - [FAQ](./FAQ)
+- [发布说明规范](./发布说明规范-中文)
 
 ## English
 - [Feature Overview](./Feature-Overview-English)
@@ -22,3 +23,4 @@
 - [Editor](./Editor-English)
 - [Judgement and Health](./Judgement-and-Health-English)
 - [Installation Guide (English)](./Installation-Guide-(English))
+- [Release Notes Workflow](./Release-Notes-Workflow-English)

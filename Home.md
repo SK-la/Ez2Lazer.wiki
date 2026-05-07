@@ -18,6 +18,7 @@ The documentation is now organized by feature area and primarily reflects stable
 - [判定与血量](./判定与血量-中文)
 - [安装指南（中文）](./安装指南-(中文))
 - [FAQ](./FAQ)
+- [发布说明规范](./发布说明规范-中文)
 
 ### English
 - [Feature Overview](./Feature-Overview-English)
@@ -29,6 +30,7 @@ The documentation is now organized by feature area and primarily reflects stable
 - [Editor](./Editor-English)
 - [Judgement and Health](./Judgement-and-Health-English)
 - [Installation Guide (English)](./Installation-Guide-(English))
+- [Release Notes Workflow](./Release-Notes-Workflow-English)
 
 ## 维护说明 / Maintenance Notes
 - 每次发版后，按功能板块更新对应页面，不再在首页堆积 changelog。
