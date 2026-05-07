@@ -1,7 +1,14 @@
-# 客户端问题
+# FAQ（中文）
+
+[中文](./FAQ) | [English](./Feature-Overview-English)
+
+先看这里：  
+- [安装指南（中文）](./安装指南-(中文))  
+- [功能总览（中文）](./功能总览-中文)
 
 ## 如何安装项目？
-详细步骤请参考wiki和readme中的相关部分，需要注意应将osu(Ez2Lazer), osu-framework, osu-osu-resources三个项目并列放在同一个文件夹中。
+详细步骤请看 [安装指南（中文）](./安装指南-(中文))。  
+源码构建时建议将 `Ez2Lazer`、`osu-framework`、`osu-resources` 三个仓库放在同级目录。
 
 ## 配置文件在哪？是否与osu官方配置独立？数据库中那些文件是Ez2Lazer独有的？
 Ez2Lazer与官方使用相同的文件夹，配置文件独立，目前使用两份ini文件储存自己独特的设置信息。
