@@ -24,9 +24,8 @@ Ez2Lazer extends both judgement (HitMode) and health (HealthMode) into switchabl
 - `Settings -> Judgement Mode / Health Mode`.
 - Results/HUD views show mode-valid judgement categories.
 
-## Detailed Tables (Legacy)
-- Original detailed timing/health tables are preserved here: [Judgement-&-Health](./HitMode-&-HealthMode-Tables).
-- Recommended usage: this page for concepts, legacy page for exact numeric windows.
+## HitMode/HealthMode Tables
+- HitMode/HealthMode tables are preserved here: [Judgement-&-Health](./HitMode-&-HealthMode-Tables).
 
 ## Notes
 - ACC/score/health semantics differ between modes; do not compare directly across modes.
