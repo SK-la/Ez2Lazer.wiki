@@ -13,6 +13,9 @@ This page groups Ez2Lazer capabilities by feature area, so you can read docs by 
 - [Editor](./Editor-English): 18K workflows, timeline updates, skin editor improvements.
 - [Judgement and Health](./Judgement-and-Health-English): multi-ruleset timing/health behavior.
 
+## Table Index
+- [Judgement and Health Tables (Legacy)](./Judgement-&-Health): numeric tables only, for quick window lookup.
+
 ## Suggested Reading
 1. Start with [Installation Guide (English)](./Installation-Guide-(English)).
 2. Then read [Game Settings](./Game-Settings-English) and [Judgement and Health](./Judgement-and-Health-English).

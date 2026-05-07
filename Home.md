@@ -16,6 +16,7 @@ The documentation is now organized by feature area and primarily reflects stable
 - [HUD 组件](./HUD-组件-中文)
 - [编辑器](./编辑器-中文)
 - [判定与血量](./判定与血量-中文)
+- [判定与血量参数表（Legacy）](./Judgement-&-Health)
 - [安装指南（中文）](./安装指南-(中文))
 - [FAQ](./FAQ)
 - [发布说明规范](./发布说明规范-中文)
@@ -29,6 +30,7 @@ The documentation is now organized by feature area and primarily reflects stable
 - [HUD Widgets](./HUD-Widgets-English)
 - [Editor](./Editor-English)
 - [Judgement and Health](./Judgement-and-Health-English)
+- [Judgement and Health Tables (Legacy)](./Judgement-&-Health)
 - [Installation Guide (English)](./Installation-Guide-(English))
 - [Release Notes Workflow](./Release-Notes-Workflow-English)
 
