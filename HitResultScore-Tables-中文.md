@@ -16,11 +16,11 @@ EzHUDHitResultScore 组件专用。
 
 | HitMode             | Perfect | Great | Good | Ok | Meh  | Miss | Poor |
 |---------------------|---------|-------|------|----|------|------|------|
-| Lazer/Classic       | Kool    | Cool  | Good | Ok | Bad  | Miss | Poor |
-| EZ2AC               | Kool    | Cool  | Good | -  | Miss | Fail | Fail |
-| O2Jam               | Cool    | -     | Good | -  | Bad  | Miss | Fail |
+| Lazer/Classic       | Kool    | Cool  | Good | Ok | Bad  | Miss | -    |
+| EZ2AC               | Kool    | Cool  | Good | -  | Miss | Fail | -    |
+| O2Jam               | Cool    | -     | Good | -  | Bad  | Miss | -    |
 | BMS (IIDX/LR2/Raja) | Kool    | Cool  | Good | -  | Miss | Fail | Poor |
-| Malody (E/B)        | Kool    | Cool  | Good | -  | Miss | Miss | Miss |
+| Malody (E/B)        | Kool    | Cool  | Good | -  | Miss | Miss | -    |
 
 > **优先级:** Bad > Miss > Fail > Poor, 当这四个判定找不到某个资源时，会按这个优先级列队前移
 

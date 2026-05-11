@@ -16,11 +16,11 @@ Resource folder name template: `GameTheme/{theme}/judgement/{resultName}`
 
 | HitMode             | Perfect | Great | Good | Ok | Meh  | Miss | Poor |
 |---------------------|---------|-------|------|----|------|------|------|
-| Lazer/Classic       | Kool    | Cool  | Good | Ok | Bad  | Miss | Poor |
-| EZ2AC               | Kool    | Cool  | Good | -  | Miss | Fail | Fail |
-| O2Jam               | Cool    | -     | Good | -  | Bad  | Miss | Fail |
+| Lazer/Classic       | Kool    | Cool  | Good | Ok | Bad  | Miss | -    |
+| EZ2AC               | Kool    | Cool  | Good | -  | Miss | Fail | -    |
+| O2Jam               | Cool    | -     | Good | -  | Bad  | Miss | -    |
 | BMS (IIDX/LR2/Raja) | Kool    | Cool  | Good | -  | Miss | Fail | Poor |
-| Malody (E/B)        | Kool    | Cool  | Good | -  | Miss | Miss | Miss |
+| Malody (E/B)        | Kool    | Cool  | Good | -  | Miss | Miss | -    |
 
 > **Priority order:**  Bad > Miss > Fail > Poor. When a resource for any of these four judgement types is not found, the system will fall back to the next one in this priority queue.
 
