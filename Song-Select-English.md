@@ -2,20 +2,23 @@
 
 [中文](./选歌界面-中文) | [English](./Song-Select-English)
 
-## What It Is
-Song Select in Ez2Lazer is both a selection UI and an analysis/management workspace.
+## Introduction
+Song Select in Ez2Lazer is not only used for selecting charts, but also serves as a workspace for chart analysis, preview, and branch library management.
 
 ## Implemented Features
-- Beatmap preview supports static/dynamic modes, wheel seek and progress seek.
-- Ez analysis panel provides radar charts, KPS trend, per-column stats, and Early/Late visualization.
-- pp-related filtering/grouping is available (backed by local analysis database).
-- Branch DB manager supports create/stack/hide workflows plus export/apply config actions.
-- KeySound preview pipeline has compatibility improvements for more chart cases.
-
-## Where to Configure
-- Ez panel around Song Select main screen.
-- Analysis/branch toggles are available in Ez settings sections.
+- Chart preview supports static/dynamic modes, scroll wheel and progress bar seeking. Window size is adjustable.
+- Supports KeySound enhanced preview, with optimized playback logic for different chart scenarios.
+  - Mainly used for full key sound charts.
+- Supports filtering/grouping by `pp` (depends on local analysis database).
+- Brand new `Source` grouping, such as Touhou Project, Vocaloid, various rhythm games, etc.
+- Favorites manager enhanced, supporting batch favorites, difference set supplementation, intersection removal, etc.
+- Branch library manager supports creation, stacked loading, hiding favorites, exporting and config application.
+  - Can implement whitelist and blacklist functionality
+  - Can batch hide and batch delete charts.
+- Ez analysis component supports radar charts, KPS curves, per-column note count statistics.
+- Displays storyboard availability, video background availability, and user tags.
 
 ## Notes
-- Analysis values are database-backed; first-time indexing may take time.
-- Some real-time estimation panels are intentionally approximate for better responsiveness.
+- Analysis results depend on sqlite background processing; it is recommended to wait for completion during first load.
+- In Ez settings, there are two settings: after enabling Ez recalculation, Mod calculation results will be used. When sqlite switch is off, it will use memory calculation entirely, which may have performance issues.
+- Estimated scores or real-time statistics may differ from final settlement values; this is a design choice trading accuracy for speed.

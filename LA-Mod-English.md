@@ -18,9 +18,10 @@ LA Mod refers to mods created by me, focusing on providing sophisticated chart p
 - Supports key count conversion
 - Locked hand LN supports advanced health penalty
 
-### SB - SpaceBody: Spatial Adjustment
-- Supports adjusting note spatial distribution
-- Supports changing note arrangement patterns
+### SB - SpaceBody: Convert to Reverse Keys by Gaps
+- Converts to Full LN charts
+- Supports adjusting gap beat intervals or fixed intervals
+- Supports changing note arrangement patterns, converting chart tails to shield key patterns
 
 ### PS - PatternShift: Chart Generation
 - Generates brand new charts based on chart density trends
