@@ -2,20 +2,25 @@
 
 [中文](./Mod-系统-中文) | [English](./Mod-System-English)
 
-## What It Is
-The Mod system extends key transformation, practice flow and chart processing beyond standard lazer behavior.
+## Introduction
+Mods are a distinctive feature of Ez2Lazer, providing a wide variety of brand-new mods.
 
-## Implemented Features
-- CC Mod now supports seed control and per-row random toggles up to 18K workflows.
-- New gameplay mods include Mania RandomPlus and Double Space.
-- LP/slice-oriented mods received multiple sync/stability fixes.
-- Branch DB manager can apply/extract mod profiles for repeatable conversion pipelines.
-- Judgement mode and scoring mode are now linked for ruleset-specific behavior.
+## Mod Categories
+- New category: [LA Mod (Created by me)](./LA-Mod-English)
+- New category: [Community Mod (Submitted by contributors)](./Community-Mod-English)
+- All chart conversion mods come with **Random Seed** settings and **Processing Order** settings.
+- Processing Order: Determines the processing sequence when multiple mods are applied. Lower values have higher priority.
+  - When conversion results are not ideal, check the processing order first.
 
-## Where to Use
-- Mod panel in Song Select.
-- Apply/extract actions inside the branch manager workflow.
+## Extended Capabilities
+- In Song Select, the Ez Toolbox provides functionality to export mod-converted charts, with support for batch packaging into .zip files.
+  - In principle, I cannot restrict how you use these conversion results, but please do not use them for commercial purposes.
+  - You are allowed to upload converted charts to chart hosting sites, but please credit the original chart source.
+  - You are allowed to create derivative works based on converted charts, but please include the original chart or provide a download link to the original chart in your derivative work package.
+- In the Branch Library Manager, mod configuration information can be carried, providing apply/extract functionality.
+- In the future, these unique mods will support MP gameplay on Gu server private servers. Stay tuned.
 
 ## Notes
-- Heavy mod stacking can increase preview/analysis overhead.
-- Some mods are tightly coupled with selected HitMode semantics.
+- Some advanced mods have complex processing algorithms that require higher CPU and memory overhead.
+- If you notice performance degradation, it is recommended to return to Song Select and observe the frame rate before entering the game once it stabilizes.
+- As features are added and enhanced, some settings may become temporarily unavailable in certain versions and will be restored in subsequent versions. Such issues are temporary and will not be specifically documented.
