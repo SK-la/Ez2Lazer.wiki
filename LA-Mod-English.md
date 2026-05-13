@@ -77,8 +77,3 @@ KRR long note processing mod
 KRR DP processing mod
 - Supports chart optimization for double play mode
 - Supports specific key pattern adjustments
-
-## Contributor (krrcream) Mod
-### KrrRandomPlus: Random Enhancement Mod
-- BMS-style random enhancement
-- Supports smarter chart transformation

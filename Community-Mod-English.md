@@ -5,7 +5,9 @@
 ## Introduction
 CommunityMod is a collection of extension mods contributed by the community. These mods are submitted and maintained by the developer community, continuously adding new features.
 
-## Mod List
+## Contributor (YuLiangSSS/HeavenUsurper) Mod
+The following mods were developed by [YuLiangSSS](https://github.com/YuLiangSSS)([osu! Profile](https://osu.ppy.sh/users/15889644)), with algorithm optimization and code refactoring by me.
+Since the files were not submitted through PR, his commit records are not on git, so the original author is noted here.
 
 ### Judgments Adjust
 Custom judgement system mod
@@ -104,6 +106,10 @@ Playfield transformation mod
 - Supports multiple transformation effects
 - Supports configurable transformation parameters
 
-## Notes
-- Some mods may have compatibility limitations with other judgement or conversion mods
-- It is recommended to understand the specific functionality of each mod before combining them
+## Contributor (krrcream) Mod
+The following mods were developed by [krrcream](https://github.com/krrcream)([osu! Profile](https://osu.ppy.sh/users/14769563)), with algorithm optimization and code refactoring by me.
+
+### KrrRandomPlus: Random Enhancement Mod
+- BMS-style random enhancement
+- Supports smarter chart transformation
+

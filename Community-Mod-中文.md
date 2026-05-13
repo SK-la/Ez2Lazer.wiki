@@ -5,7 +5,9 @@
 ## 简介
 CommunityMod 是由社区贡献的扩展模组集合。这些模组由开发者社区提交、维护，持续增加新特性。
 
-## Mod 列表
+## 贡献者(YuLiangSSS/HeavenUsurper) Mod
+以下Mod由[YuLiangSSS](https://github.com/YuLiangSSS)([osu! Profile](https://osu.ppy.sh/users/15889644))开发，经过了我的算法优化和代码重构。
+由于文件没有经过PR，因此git上没有他的提交记录，在此处注明原作者。
 
 ### Judgments Adjust
 自定义判定系统模组
@@ -104,6 +106,9 @@ Grace 判定优化模组
 - 支持多种变换效果
 - 支持可配置变换参数
 
-## 注意
-- 部分模组可能与其他判定或转换类模组存在兼容性限制
-- 建议先了解各模组的具体功能再进行组合使用
+## 贡献者(krrcream) Mod
+以下Mod由[krrcream](https://github.com/krrcream)([osu! Profile](https://osu.ppy.sh/users/14769563))开发，经过了我的算法优化和代码重构。
+### KrrRandomPlus: 随机增强模组
+- 类BMS系的随机增强
+- 支持更智能的谱面改造
+
