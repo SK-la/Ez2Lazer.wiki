@@ -5,13 +5,16 @@
 This page groups Ez2Lazer capabilities by feature area, so you can read docs by workflow instead of raw release timeline.
 
 ## Core Areas
-- [Song Select](./Song-Select-English): preview, analysis widgets, branch DB workflow, improved filtering.
-- [Game Settings](./Game-Settings-English): Ez-only toggles, display/performance controls, data path options.
-- [Skin System](./Skin-System-English): EzPro/SBI/O2 style skin pipelines and editor support.
-- [Mod System](./Mod-System-English): random/seed logic, slice loop practice, key/column transforms.
-- [HUD Widgets](./HUD-Widgets-English): judgement counters, score widgets, radar and analysis UI.
-- [Editor](./Editor-English): 18K workflows, timeline updates, skin editor improvements.
-- [Judgement and Health](./Judgement-and-Health-English): multi-ruleset timing/health behavior.
+- [Song Select](./Song-Select-English): chart preview, analysis charts, song branch library, enhanced filtering/sorting, full sound preview.
+- [Game Settings](./Game-Settings-English): Ez chart analysis, display enhancements, virtual latency correction, custom grade thresholds, unique speed adjustment mechanisms, etc.
+- [Skin System](./Skin-System-English): EzPro/SBI/Ez2 and other new powerful built-in skin systems with stronger editor support.
+- [Mod System](./Mod-System-English): rich key conversion, PS chart generation, special gameplay, special mechanics, chart content conversion, randomization, slice loop practice, etc.
+- [HUD Widgets](./HUD-Widgets-English): judgement statistics, score components, radar charts, dynamic sprites, offset display and many other visualization controls.
+- [Chart Editor](./Chart-Editor-English): 18K support, timeline and interaction improvements, A-B loop mode.
+- [Skin Editor](./Skin-Editor-English): Ez Skin Tab, visual note switching, stronger customization capabilities.
+- [Judgement and Health](./Judgement-and-Health-English): HitMode/HealthMode aligned with multiple rhythm game modes, with corresponding special mechanics.
+- [Local Account](./Local-Account-English): supports local accounts, any account can use local custom avatars.
+- [Experimental Features](./Experimental-Features-English): judgement clock sub-frame compensation, latency survey tracking, game clock investigation, etc.
 
 ## Table Index
 - [Judgement and Health Tables](./HitMode-&-HealthMode-Tables): numeric tables only, for quick window lookup.
