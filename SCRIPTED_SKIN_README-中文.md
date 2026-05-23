@@ -2,11 +2,11 @@
 
 ## 文档清单
 
-- 系统说明与命名/加载规则（必读）： [脚本皮肤使用文档](./SCRIPTED_SKIN_OVERVIEW-中文)
+- 系统说明与命名/加载规则（必读）：[**脚本皮肤说明文档**](./SCRIPTED_SKIN_OVERVIEW-中文)
 
-- 接口与关键类 API 参考：[脚本化皮肤用户指南](./SCRIPTED_SKIN_API-中文)
+- 接口与关键类 API 参考：[**脚本皮肤 API 文档**](./SCRIPTED_SKIN_API-中文)
 
-- 从零开始的使用步骤和常见问题：[脚本化皮肤用户指南](./SCRIPTED_SKIN_USAGE-中文)
+- 从零开始的使用步骤和常见问题：[**脚本皮肤使用文档**](./SCRIPTED_SKIN_USAGE-中文)
 
 ## 示例文件
 
@@ -43,6 +43,6 @@
 
 ## 下一步
 
-- 阅读 **SCRIPTED_SKIN_OVERVIEW.md** 了解系统工作原理
-- 查看 **SCRIPTED_SKIN_USAGE.md** 开始创建你的第一个脚本皮肤
+- 阅读 [**脚本皮肤使用文档**](./SCRIPTED_SKIN_OVERVIEW-中文) 了解系统工作原理
+- 查看 [**脚本化皮肤用户指南**](./SCRIPTED_SKIN_USAGE-中文) 开始创建你的第一个脚本皮肤
 - 参考 `TestScriptedSkin/` 中的示例代码
