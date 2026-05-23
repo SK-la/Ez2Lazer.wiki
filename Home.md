@@ -2,8 +2,8 @@
 
 [中文入口](./功能总览-中文) | [English Entry](./Feature-Overview-English)
 
-Ez2Lazer 文档已重构为按功能板块组织，优先覆盖近期版本（2026-03 到 2026-05）的稳定特性与常用配置路径。  
-The documentation is now organized by feature area and primarily reflects stable capabilities from recent releases (2026-03 to 2026-05).
+这里的功能会不定期更新，但不一定是最新的。
+The features here are updated periodically, but not necessarily the latest.
 
 ## 快速导航 / Quick Navigation
 
