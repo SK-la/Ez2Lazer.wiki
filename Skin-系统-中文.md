@@ -52,13 +52,13 @@ Ez2Lazer 提供独立于原版的皮肤体系，重点覆盖 Mania 场景表现�
 - 这里仅举例，更多组件请在游戏内查看 EzHUD 开头的组件，未来会逐步增加更多可自定义的组件。
 
 ### C# 脚本皮肤的自定义功能
-> README 文档：[脚本皮肤文档入口](./ScriptedSkin/SCRIPTED_SKIN_README-中文)
+> README 文档：[脚本皮肤文档入口](./SCRIPTED_SKIN_README-中文)
 > 
-> 系统说明与命名/加载规则（必读）： [脚本皮肤使用文档](./ScriptedSkin/SCRIPTED_SKIN_OVERVIEW-中文)
+> 系统说明与命名/加载规则（必读）： [脚本皮肤使用文档](./SCRIPTED_SKIN_OVERVIEW-中文)
 > 
-> 接口与关键类 API 参考：[脚本化皮肤用户指南](./ScriptedSkin/SCRIPTED_SKIN_API-中文)
+> 接口与关键类 API 参考：[脚本化皮肤用户指南](./SCRIPTED_SKIN_API-中文)
 > 
-> 从零开始的使用步骤和常见问题：[脚本化皮肤用户指南](./ScriptedSkin/SCRIPTED_SKIN_USAGE-中文)
+> 从零开始的使用步骤和常见问题：[脚本化皮肤用户指南](./SCRIPTED_SKIN_USAGE-中文)
 
 ## 使用入口
 - `设置 -> 皮肤` 与 `皮肤编辑器`
