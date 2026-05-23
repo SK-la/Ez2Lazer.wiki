@@ -1,12 +1,12 @@
 # 脚本皮肤文档入口
 
-`docs` 目录下脚本皮肤相关文档统一在这里索引。
-
 ## 文档清单
 
-- **SCRIPTED_SKIN_OVERVIEW.md**：系统说明与命名/加载规则（必读）
-- **SCRIPTED_SKIN_API.md**：接口与关键类 API 参考
-- **SCRIPTED_SKIN_USAGE.md**：从零开始的使用步骤和常见问题
+- 系统说明与命名/加载规则（必读）： [脚本皮肤使用文档](./SCRIPTED_SKIN_OVERVIEW-中文)
+
+- 接口与关键类 API 参考：[脚本化皮肤用户指南](./SCRIPTED_SKIN_API-中文)
+
+- 从零开始的使用步骤和常见问题：[脚本化皮肤用户指南](./SCRIPTED_SKIN_USAGE-中文)
 
 ## 示例文件
 
