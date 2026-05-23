@@ -51,6 +51,15 @@ Ez2Lazer provides an independent skin system separate from the original, focusin
 - For example, `EzHUDSpritePlus` allows custom sprite sheets with customizable dynamic frame filename templates, BPM-synchronized animation speed, etc.
 - This is just an example. Please check components starting with EzHUD in-game for more widgets. More customizable components will be gradually added in the future.
 
+### C# Scripting Skin Custom Features
+> README：[Scripted Skin Documentation Index](./ScriptedSkin/SCRIPTED_SKIN_README-English)
+>
+> System Description and Naming/Loading Rules (Required Reading): [Scripted Skin Overview Documentation](./ScriptedSkin/SCRIPTED_SKIN_OVERVIEW-English)
+>
+> Interface and key class API reference: [Scripted Skin API Documentation](./ScriptedSkin/SCRIPTED_SKIN_API-English)
+>
+> Getting started and ：[Scripted Skin User Guide](./ScriptedSkin/SCRIPTED_SKIN_USAGE-English)
+
 ## Access Points
 - `Settings -> Skin` and `Skin Editor`
 - Resource directories under `EzResources` path (named according to component conventions)
