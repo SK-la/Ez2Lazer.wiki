@@ -10,11 +10,11 @@ Scripted skin related documentation in the `docs` directory is indexed here.
 
 ## Example Files
 
-The `TestScriptedSkin/` directory contains complete runnable examples:
+The [`TestScriptedSkin/`](https://github.com/SK-la/Ez2Lazer/tree/master/docs/TestScriptedSkin) directory contains complete runnable examples:
 
-- `TestScriptedSkin.csx`: Main skin script demonstrating basic structure and HUD customization
-- `ManiaTestScriptedSkinTransformer.csx`: Mania-specific transformer
-- `skin.ini`: Skin configuration file
+- [`TestScriptedSkin.csx`](https://github.com/SK-la/Ez2Lazer/tree/master/docs/TestScriptedSkin/TestScriptedSkin.csx): Main skin script demonstrating basic structure and HUD customization
+- [`ManiaTestScriptedSkinTransformer.csx`](https://github.com/SK-la/Ez2Lazer/tree/master/docs/TestScriptedSkin/ManiaTestScriptedSkinTransformer.csx): Mania-specific transformer
+- [`skin.ini`](https://github.com/SK-la/Ez2Lazer/tree/master/docs/TestScriptedSkin/skin.ini): Skin configuration file
 
 These examples are standard templates of current best practices, ready to copy and modify.
 

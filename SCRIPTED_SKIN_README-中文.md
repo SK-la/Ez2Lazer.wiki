@@ -10,11 +10,11 @@
 
 ## 示例文件
 
-`TestScriptedSkin/` 目录包含完整可运行的示例：
+[`TestScriptedSkin/`](https://github.com/SK-la/Ez2Lazer/tree/master/docs/TestScriptedSkin) 目录包含完整可运行的示例：
 
-- `TestScriptedSkin.csx`：主皮肤脚本，展示基本结构和 HUD 自定义
-- `ManiaTestScriptedSkinTransformer.csx`：Mania 专用 transformer
-- `skin.ini`：皮肤配置文件
+- [`TestScriptedSkin.csx`](https://github.com/SK-la/Ez2Lazer/tree/master/docs/TestScriptedSkin/TestScriptedSkin.csx)：主皮肤脚本，展示基本结构和 HUD 自定义
+- [`ManiaTestScriptedSkinTransformer.csx`](https://github.com/SK-la/Ez2Lazer/tree/master/docs/TestScriptedSkin/ManiaTestScriptedSkinTransformer.csx)：Mania 专用 transformer
+- [`skin.ini`](https://github.com/SK-la/Ez2Lazer/tree/master/docs/TestScriptedSkin/skin.ini)：皮肤配置文件
 
 这些示例是当前最新实践的标准模板，可以直接复制修改使用。
 
