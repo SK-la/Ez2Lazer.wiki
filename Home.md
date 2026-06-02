@@ -13,15 +13,16 @@ The features here are updated periodically, but not necessarily the latest.
 - [FAQ](./FAQ)
 - [选歌界面](./选歌界面-中文)
 - [游戏设置](./游戏设置-中文)
+  - [本地账户](./本地账户-中文)
+  - [试验功能](./试验功能-中文)
 - [Mod 系统](./Mod-系统-中文)
 - [Skin 系统](./Skin-系统-中文)
+  - [脚本皮肤](./SCRIPTED_SKIN_README-中文)
 - [HUD 组件](./HUD-组件-中文)
 - [谱面编辑器](./谱面编辑器-中文)
-- [本地账户](./本地账户-中文)
-- [试验功能](./试验功能-中文)
 - [判定与血量](./判定与血量-中文)
-- [判定与血量参数表](./HitMode-&-HealthMode-Tables)
-- [发布说明规范](./发布说明规范-中文)
+  - [判定与血量参数表](./HitMode-&-HealthMode-Tables)
+- [BMS 规则集](./BMS-规则集-中文)
 
 ### English
 - [Feature Overview](./Feature-Overview-English)
@@ -30,13 +31,15 @@ The features here are updated periodically, but not necessarily the latest.
 - [Game Settings](./Game-Settings-English)
 - [Mod System](./Mod-System-English)
 - [Skin System](./Skin-System-English)
+  - [Scripted Skin Documentation Index](./SCRIPTED_SKIN_README-English)
 - [HUD Widgets](./HUD-Widgets-English)
+- [Skin Editor](./Skin-Editor-English)
 - [Chart Editor](./Chart-Editor-English)
 - [Local Account](./Local-Account-English)
 - [Experimental Features](./Experimental-Features-English)
 - [Judgement and Health](./Judgement-and-Health-English)
 - [Judgement and Health Tables](./HitMode-&-HealthMode-Tables)
-- [Release Notes Workflow](./Release-Notes-Workflow-English)
+- [BMS Ruleset](./BMS-Ruleset-English)
 
 ## 维护说明 / Maintenance Notes
 - 每次发版后，按功能板块更新对应页面，不再在首页堆积 changelog。

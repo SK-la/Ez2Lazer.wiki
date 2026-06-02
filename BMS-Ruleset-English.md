@@ -1,0 +1,101 @@
+# BMS Ruleset (English)
+
+[中文](./BMS-规则集-中文) | [English](./BMS-Ruleset-English)
+
+## What This Is
+The BMS ruleset enables loading and playing external `.bms/.bme/.bml/.pms` libraries in Ez2Lazer.
+
+It relies on Ez2Lazer extension interfaces (external library sync, analysis writeback, keysound preview, and ruleset extensions), so use a compatible Ez2Lazer build.
+
+> **UI language:** BMS screens currently use Chinese button labels. This page quotes the in-game text in backticks and adds English gloss where helpful.
+
+## Setup Steps and Entry Points
+### Entry Points
+- `Settings -> BMS`: library paths and BMS behavior; includes `构建 BMS 分析库` (build BMS analytics database) and `打开 BMS 曲库设置向导` (open BMS library path wizard).
+- `Settings -> Ez`: analysis/extended behavior toggles (affects xxySR and analysis visibility).
+- **Standard BMS song select (Carousel):** footer `刷新曲库` (refresh library) only.
+- **Raja-style BMS song select:** footer `刷新曲库` and `构建分析库` (same analytics build as `构建 BMS 分析库` in settings).
+
+### Recommended Setup Order
+1. In `Settings -> BMS`, use `打开 BMS 曲库设置向导` to add one or more BMS root folders (you can also maintain the path list outside the wizard).
+2. Open any BMS song select screen and run `刷新曲库` (scan + sync metadata into Realm).
+3. Run `构建 BMS 分析库` in settings, or `构建分析库` on the Raja song select screen (updates stars, xxySR, KPS, etc.).
+4. Switch several charts and confirm loading and metrics look correct.
+
+### Initialization Notes
+- After path changes, run `刷新曲库` again.
+- After upstream merge/rebase, run `刷新曲库`, then `构建 BMS 分析库` (or Raja `构建分析库`) so indexes stay current.
+- If you moved data folders manually, back up `realm` / sqlite files before rebuilding indexes.
+
+## File Management Framework (After BMS Library Path Setup)
+After the **BMS library path wizard** (or equivalent path configuration), on-disk folders are converted into unified metadata shared by song select, difficulty, and gameplay. Core flow: **scan -> sync -> load**.
+
+```mermaid
+flowchart LR
+  pathSetup[PathSetup] --> scanIndex[BMSBeatmapManagerScan]
+  scanIndex --> realmSync[BMSOsuLibrarySynchronizerSync]
+  realmSync --> realmMeta["RealmMetadata extSet FilesMap"]
+  realmMeta --> workingBeatmap[WorkingBeatmapCacheLoad]
+  workingBeatmap --> decoder[BMSBeatmapDecoder]
+  decoder --> panelAndPlay[SongSelectPanelAndGameplay]
+```
+
+### User Perspective
+- Configured paths are scanned and indexed.
+- Index results sync into game-readable beatmap sets and file mappings.
+- Song switching, difficulty calculation, and gameplay loading all use the same mapping.
+
+### Developer Perspective (Brief)
+- Scan layer: `BMSBeatmapManager` + sqlite index.
+- Sync layer: `BMSOsuLibrarySynchronizer` writes Realm (`ext:set`, `ExternalContentRoot`, relative `Files` paths).
+- Load layer: `BeatmapManager.GetWorkingBeatmap` -> `WorkingBeatmapCache` -> `ExternalBeatmapCompositeFileStore` -> `Decoder`.
+
+## Which Capabilities Reuse Mania After Load
+### Mania-Reused Components
+- Main difficulty calculation path (mania difficulty pipeline).
+- Core judgement/score components from mania (with BMS ruleset extensions on top).
+- BMS charts convert to mania structures when a shared pipeline requires it.
+
+### BMS-Specific Components
+- External library path and file-mapping sync.
+- Keysound/background audio event handling.
+- BMS-side analysis aggregation (xxySR/KPS, etc.).
+
+## Common Issues and How to Fix Them
+### 1) `file xxx not found on disk at expected location` while switching songs
+**Symptom:** file-not-found logs when switching charts (often hashed path segments).  
+**Cause:** stale file mapping/index or changed folder layout.  
+**Fix:**
+1. Run `刷新曲库` on a BMS song select screen.
+2. Then run `构建 BMS 分析库` (settings or Raja song select).
+3. If it still fails, verify the configured root exists and subfolders were not moved/renamed.
+
+### 2) Library refresh fails (Realm / sync exceptions)
+**Symptom:** `刷新曲库` fails with `RealmResultsVisitor`, `NotSupportedException`, `NotImplementedException`, etc.  
+**Cause:** old binaries or sync queries out of date after merge/rebase.  
+**Fix:**
+1. Rebuild fully and run the latest binaries.
+2. Run `刷新曲库` again and check import/skip logs.
+3. If it still fails, provide a full stack trace (file + line) for diagnosis.
+
+### 3) xxySR shows but official stars are missing
+**Symptom:** xxySR appears, but official stars are empty or you see `Failed to calculate beatmap difficulty`.  
+**Cause:** beatmap load or difficulty pipeline did not enter the mania-reuse path.  
+**Fix:**
+1. Run `刷新曲库`, then `构建 BMS 分析库`.
+2. Switch several charts and watch for remaining difficulty errors.
+3. If only some charts fail, check those folders and asset completeness.
+
+### 4) Scheduler pending tasks pile up while idling in song select
+**Symptom:** performance logs show many pending scheduler tasks.  
+**Cause:** preview scheduling load or rapid chart switching.  
+**Fix:**
+1. Use a build that includes preview scheduling caps.
+2. Leave and re-enter BMS song select.
+3. If it persists, attach performance log snippets for maintainers.
+
+## Maintenance Checklist (After Upstream Merge/Rebase)
+Minimal validation after each merge:
+1. `刷新曲库` (sync completes without errors).
+2. `构建 BMS 分析库` (analytics pipeline completes).
+3. Switch multiple charts (load OK; official stars and xxySR both visible).

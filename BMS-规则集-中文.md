@@ -1,0 +1,99 @@
+# BMS 规则集（中文）
+
+[中文](./BMS-规则集-中文) | [English](./BMS-Ruleset-English)
+
+## 这是什么
+BMS 规则集用于在 Ez2Lazer 中加载和游玩 `.bms/.bme/.bml/.pms` 外部曲库。
+
+它依赖 Ez2Lazer 的扩展接口（外部曲库同步、分析写回、键音预览与规则集扩展），因此需要使用 Ez2Lazer 对应版本。
+
+## 设置方法与设置入口
+### 设置入口
+- `设置 -> BMS`：曲库路径与 BMS 相关行为设置；含 `构建 BMS 分析库`、`打开 BMS 曲库设置向导`。
+- `设置 -> Ez`：分析与扩展行为开关（影响 xxySR、分析展示）。
+- **标准 BMS 选歌（Carousel）**：footer `刷新曲库`。
+- **Raja 风格 BMS 选歌**：footer `刷新曲库`、`构建分析库`（与设置中的 `构建 BMS 分析库` 为同一流程）。
+
+### 推荐设置顺序
+1. 在 `设置 -> BMS` 通过 `打开 BMS 曲库设置向导` 添加一个或多个 BMS 曲库根目录（也可在向导外维护路径列表）。
+2. 进入任一 BMS 选歌页执行 `刷新曲库`（扫描并同步元数据）。
+3. 在 `设置 -> BMS` 或 Raja 选歌页执行 `构建 BMS 分析库` / `构建分析库`（生成/更新星级、xxySR、KPS 等数据）。
+4. 切换多张谱面，确认可加载且指标正常显示。
+
+### 初始化注意事项
+- 路径变化后建议重新 `刷新曲库`。
+- 合并上游/rebase 后建议按顺序执行：`刷新曲库` -> `构建 BMS 分析库`（或 Raja 页的 `构建分析库`）。
+- 若手动迁移数据目录，先备份 `realm/sqlite` 文件再重建索引。
+
+## BMS 曲库路径配置后的文件管理框架
+完成 **BMS 曲库设置向导**（或等价路径配置）后，系统会把磁盘曲库转换为统一元数据，供选歌、难度与进局共用。核心流程是：**扫描 -> 同步 -> 加载**。
+
+```mermaid
+flowchart LR
+  pathSetup[PathSetup] --> scanIndex[BMSBeatmapManagerScan]
+  scanIndex --> realmSync[BMSOsuLibrarySynchronizerSync]
+  realmSync --> realmMeta["RealmMetadata extSet FilesMap"]
+  realmMeta --> workingBeatmap[WorkingBeatmapCacheLoad]
+  workingBeatmap --> decoder[BMSBeatmapDecoder]
+  decoder --> panelAndPlay[SongSelectPanelAndGameplay]
+```
+
+### 用户视角
+- 路径会被扫描并建立索引。
+- 索引会同步为可被游戏读取的谱面集与文件映射。
+- 选歌切换、难度计算、进局读取都基于同一套映射。
+
+### 开发者视角（简要）
+- 扫描层：`BMSBeatmapManager` + sqlite 索引。
+- 同步层：`BMSOsuLibrarySynchronizer` 写入 Realm（`ext:set`、`ExternalContentRoot`、`Files` 相对路径）。
+- 加载层：`BeatmapManager.GetWorkingBeatmap` -> `WorkingBeatmapCache` -> `ExternalBeatmapCompositeFileStore` -> `Decoder`。
+
+## 进入游戏后哪些能力直接使用 mania
+### 直接复用 mania 的部分
+- 难度计算主链路（mania difficulty path）。
+- 判定/计分链路中的 mania 基础组件（BMS 在此基础上做规则集扩展）。
+- 需要共享流程时，BMS 谱面会转换为 mania 结构。
+
+### BMS 特有部分
+- 外部曲库路径与文件映射同步。
+- 键音/背景音事件处理。
+- BMS 规则集侧分析聚合（xxySR/KPS 等）。
+
+## 常见问题与处理方案
+### 1) 切歌报 `file xxx not found on disk at expected location`
+**现象**：切歌时报文件找不到（常见哈希路径日志）。  
+**原因**：文件映射未更新、索引陈旧，或目录结构改变。  
+**处理步骤**：
+1. 在 BMS 选歌页执行 `刷新曲库`。
+2. 再执行 `构建 BMS 分析库`（设置或 Raja 选歌页）。
+3. 仍异常时检查根目录是否存在、子目录是否被移动/重命名。
+
+### 2) 刷新曲库失败（Realm / 同步异常）
+**现象**：刷新失败并出现 `RealmResultsVisitor`、`NotSupportedException`、`NotImplementedException` 等。  
+**原因**：接口变更后旧二进制或同步查询与当前版本不一致。  
+**处理步骤**：
+1. 完整重新构建并确认运行的是最新版本。
+2. 重新 `刷新曲库`，观察导入/跳过统计日志。
+3. 若仍失败，提供完整堆栈（含文件与行号）定位问题。
+
+### 3) 只有 xxySR，没有官方星级
+**现象**：xxySR 正常，但官方星级为空或难度计算报错。  
+**原因**：谱面加载链路或难度链路未正确进入 mania 复用路径。  
+**处理步骤**：
+1. 执行 `刷新曲库` 与 `构建 BMS 分析库`。
+2. 切换多张谱面并检查是否仍有 `Failed to calculate beatmap difficulty`。
+3. 若仅少数谱异常，优先检查该谱目录结构和资源完整性。
+
+### 4) 选歌挂机时任务堆积（scheduler pending）
+**现象**：性能日志显示 pending task 持续堆积。  
+**原因**：预览调度压力或频繁切歌。  
+**处理步骤**：
+1. 确认版本已包含预览调度限流修复。
+2. 退出并重新进入 BMS 选歌页观察是否恢复。
+3. 持续复现时附完整性能日志片段反馈维护者。
+
+## 维护建议（合并上游/rebase 后）
+建议每次合并后执行最小回归：
+1. `刷新曲库`（确认同步完成且无异常）。
+2. `构建 BMS 分析库`（确认分析流程完成）。
+3. 切换多张谱面（确认可加载，官方星级与 xxySR 同时正常）。
