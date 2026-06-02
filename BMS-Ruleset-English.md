@@ -7,14 +7,14 @@ The BMS ruleset enables loading and playing external `.bms/.bme/.bml/.pms` libra
 
 It relies on Ez2Lazer extension interfaces (external library sync, analysis writeback, keysound preview, and ruleset extensions), so use a compatible Ez2Lazer build.
 
-> **UI language:** BMS screens currently use Chinese button labels. This page quotes the in-game text in backticks and adds English gloss where helpful.
+BMS UI strings follow the same language as osu! (Chinese when `CurrentUICulture` is zh*, English otherwise). Wiki quotes in-game labels in backticks.
 
 ## Setup Steps and Entry Points
 ### Entry Points
-- `Settings -> BMS`: library paths and BMS behavior; includes `构建 BMS 分析库` (build BMS analytics database) and `打开 BMS 曲库设置向导` (open BMS library path wizard).
+- `Settings -> BMS`: library paths and BMS behavior; includes **Build BMS analytics database** / `构建 BMS 分析库` and **Open BMS library path wizard** / `打开 BMS 曲库设置向导`.
 - `Settings -> Ez`: analysis/extended behavior toggles (affects xxySR and analysis visibility).
-- **Standard BMS song select (Carousel):** footer `刷新曲库` (refresh library) only.
-- **Raja-style BMS song select:** footer `刷新曲库` and `构建分析库` (same analytics build as `构建 BMS 分析库` in settings).
+- **Standard BMS song select (Carousel):** footer **Refresh library** only.
+- **Raja-style BMS song select:** footer **Refresh library** and **Build analytics** (same pipeline as settings).
 
 ### Recommended Setup Order
 1. In `Settings -> BMS`, use `打开 BMS 曲库设置向导` to add one or more BMS root folders (you can also maintain the path list outside the wizard).
