@@ -14,7 +14,7 @@
 4. 在弹出的 WebView2 窗口内完成 Pixiv 登录。
 5. 工具会：
    - 在弹窗与控制台显示 `refresh_token`（并复制到剪贴板）；
-   - 将 `pixiv_auth.json.template` 写到 **osu 数据目录**（与 `client.realm` 同目录；若你在游戏里改过数据路径，会读 `%AppData%\osu\storage.ini` 的 `FullPath`），找不到时写到 **桌面**；
+   - 将 `pixiv_auth.json.template` 写到 **Ez2Lazer 数据目录**（与 `client.realm` 同目录；默认配置在 `%AppData%\osu-Ez2Lazer`，自定义路径读该目录下 `storage.ini` 的 `FullPath`；便携版在 Ez2osu! 运行时取安装目录），找不到时写到 **桌面**；
    - **自动打开**该文件所在文件夹；
    - 提醒：**勿将 token / json 发给他人**（等同于账号密钥）。
 6. 在 Ez2Lazer 中粘贴 token 并「保存」，或将 template 重命名为 `pixiv_auth.json` 放到数据目录。
