@@ -1,7 +1,10 @@
 # EzPixivAuth（Pixiv refresh_token 工具）
 
+[← Pixiv 主菜单背景](./Pixiv-主菜单背景-中文)
+
 > **产品定位**：为 Ez2Lazer「Pixiv 关注流」主菜单背景提供 **低代码** OAuth 登录，换取 `refresh_token`。  
 > **独立仓库**：[github.com/SK-la/EzPixivAuth](https://github.com/SK-la/EzPixivAuth)（源码可审计，不编入 `osu` 主程序）  
+> **推荐版本**：[v1.0.3+](https://github.com/SK-la/EzPixivAuth/releases/tag/v1.0.3)（修复中文 Windows 下脚本乱码）  
 > **游戏内**：主菜单设置 → 背景源选 Pixiv → 点「检查登录」；仅当已有 token 时才用「手动输入」（密码框，默认隐藏）。
 
 ---
