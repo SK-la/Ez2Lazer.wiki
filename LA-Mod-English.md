@@ -18,6 +18,13 @@ LA Mod refers to mods created by me, focusing on providing sophisticated chart p
 - Supports key count conversion
 - Locked hand LN supports advanced health penalty
 
+### NC - NoteCleanup: Note Cleaning
+- Standalone cleanup for overlapping, overly dense notes and LN release gaps (same engine as PS series built-in cleanup)
+- Supports BPM-aware beat divisor and fixed millisecond floor
+- Each cleanup step can be toggled independently (overlap / min gaps / LN gap)
+- Supports keeping older or newer note when density conflicts occur
+- Usable without PS/PSX; former Community Mod Cleaner (MC) has moved here
+
 ### SB - SpaceBody: Convert to Reverse Keys by Gaps
 - Converts to Full LN charts
 - Supports adjusting gap beat intervals or fixed intervals

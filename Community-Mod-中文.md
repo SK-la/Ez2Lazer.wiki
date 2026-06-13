@@ -31,10 +31,7 @@ CommunityMod 是由社区贡献的扩展模组集合。这些模组由开发者�
 - 支持更智能的音符分布算法
 - 支持长条音符的特殊处理
 
-### CL - Cleaner
-谱面清理模组
-- 支持可配置清理规则
-- 支持多种清理风格
+> **Cleaner（原 CL/MC）已移除**，谱面音符清理请使用 LA Mod **NC - NoteCleanup**。
 
 ### NJ - New Judgement
 新判定系统模组

@@ -31,10 +31,7 @@ Enhanced key count conversion mod
 - Supports smarter note distribution algorithms
 - Supports special handling for long notes
 
-### CL - Cleaner
-Chart cleaning mod
-- Supports configurable cleaning rules
-- Supports multiple cleaning styles
+> **Cleaner (formerly CL/MC) has been removed.** Use LA Mod **NC - NoteCleanup** for beatmap note cleaning.
 
 ### NJ - New Judgement
 New judgement system mod
