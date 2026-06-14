@@ -20,7 +20,7 @@ Credentials and images are **stored locally only** and are not sent to osu! serv
 
 ## First-time login
 
-Use the standalone **[EzPixivAuth](./EzPixivAuth-中文)** tool (double-click the `.bat` file):
+Use the standalone **[EzPixivAuth](./EzPixivAuth-English)** tool (double-click the `.bat` file):
 
 1. Download [EzPixivAuth Releases](https://github.com/SK-la/EzPixivAuth/releases) (**v1.0.3+** recommended for script encoding fixes on localized Windows)
 2. Run `GetPixivRefreshToken.bat` and sign in inside the WebView2 window
@@ -82,7 +82,7 @@ Lower-left label `{user.name}_{illustId}`; click to open Pixiv.
 
 | Issue | Suggestion |
 |-------|------------|
-| **Check login** fails | Re-run [EzPixivAuth](./EzPixivAuth-中文); ensure `pixiv_auth.json` is next to `client.realm` |
+| **Check login** fails | Re-run [EzPixivAuth](./EzPixivAuth-English); ensure `pixiv_auth.json` is next to `client.realm` |
 | Blank background | Confirm Pixiv source is selected; follow feed may be empty; enable **auto-download** or change songs to trigger downloads |
 | Passkey login unavailable | Use **email + password** in EzPixivAuth |
 | Garbled script text | Upgrade EzPixivAuth to **v1.0.3+** |
@@ -92,6 +92,6 @@ Lower-left label `{user.name}_{illustId}`; click to open Pixiv.
 
 ## See also
 
-- [EzPixivAuth tool (中文)](./EzPixivAuth-中文)
+- [EzPixivAuth tool](./EzPixivAuth-English)
 - [Game Settings](./Game-Settings-English)
 - Source: [osu.Game/EzOsuGame/Background/Pixiv](https://github.com/SK-la/osu/tree/master/osu.Game/EzOsuGame/Background/Pixiv)

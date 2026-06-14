@@ -23,4 +23,5 @@ If your data folder path is`F:\MUG OSU\EZ2OSU-lazer`then the extracted resources
 If you skip step 3, Ez Pro Skin and Ez HUD components will miss required image resources.
 
 Continue with:  
-- [Feature Overview](./Feature-Overview-English)
+- [Feature Overview](./Feature-Overview-English)  
+- [FAQ](./FAQ)

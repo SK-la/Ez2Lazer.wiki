@@ -1,5 +1,7 @@
 # EzPixivAuth（Pixiv refresh_token 工具）
 
+[中文](./EzPixivAuth-中文) | [English](./EzPixivAuth-English)
+
 [← Pixiv 主菜单背景](./Pixiv-主菜单背景-中文)
 
 > **产品定位**：为 Ez2Lazer「Pixiv 关注流」主菜单背景提供 **低代码** OAuth 登录，换取 `refresh_token`。  

@@ -15,6 +15,7 @@ Game Settings is the central entry point for Ez2Lazer-specific systems and behav
 ## Where to Use
 - `Settings -> Ez` for Ez-specific controls.
 - `Settings -> Audio/Graphics` for latency, framerate and rendering behavior.
+- `Settings -> Background` → background source **Pixiv follow feed** (see [Pixiv Menu Background](./Pixiv-Menu-Background-English))
 
 ## Notes
 - Path changes usually require restart.
