@@ -1,5 +1,7 @@
 # 脚本皮肤文档入口
 
+[中文](./SCRIPTED_SKIN_README-中文) | [English](./SCRIPTED_SKIN_README-English)
+
 ## 文档清单
 
 - 系统说明与命名/加载规则（必读）：[**脚本皮肤说明文档**](./SCRIPTED_SKIN_OVERVIEW-中文)

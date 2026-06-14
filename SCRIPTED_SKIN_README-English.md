@@ -1,12 +1,14 @@
-# Scripted Skin Documentation Index -English
+# Scripted Skin Documentation Index
 
-Scripted skin related documentation in the `docs` directory is indexed here.
+[中文](./SCRIPTED_SKIN_README-中文) | [English](./SCRIPTED_SKIN_README-English)
 
 ## Documentation List
 
-- **SCRIPTED_SKIN_OVERVIEW.md**: System overview and naming/loading rules (must read)
-- **SCRIPTED_SKIN_API.md**: Interface and key class API reference
-- **SCRIPTED_SKIN_USAGE.md**: Step-by-step usage guide from scratch and common issues
+- System overview and naming/loading rules (required reading): [**Overview**](./SCRIPTED_SKIN_OVERVIEW-English)
+
+- Interface and key class API reference: [**API Reference**](./SCRIPTED_SKIN_API-English)
+
+- Step-by-step usage and common issues: [**Usage Guide**](./SCRIPTED_SKIN_USAGE-English)
 
 ## Example Files
 
@@ -43,6 +45,6 @@ The current scripted skin implementation **directly inherits the `Skin` class**,
 
 ## Next Steps
 
-- Read **SCRIPTED_SKIN_OVERVIEW.md** to understand system workings
-- Check **SCRIPTED_SKIN_USAGE.md** to start creating your first scripted skin
+- Read [**Overview**](./SCRIPTED_SKIN_OVERVIEW-English) to understand how the system works
+- Check [**Usage Guide**](./SCRIPTED_SKIN_USAGE-English) to create your first scripted skin
 - Reference example code in `TestScriptedSkin/`
