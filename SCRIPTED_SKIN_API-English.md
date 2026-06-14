@@ -229,16 +229,34 @@ public class ManiaCustomNote : Sprite
 {
     public ManiaCustomNote(ISkin skin)
     {
-        Texture = skin.GetTexture("note/custom/mynote");
+        Texture = skin.GetTexture("note/custom/mynote");  // image in script folder via main skin GetTexture
     }
 }
 ```
 
-`SkinTransformer.Skin` is the underlying scripted skin (`ScriptedSkinWrapper`); texture lookups go through the main skin's `GetTexture`.
+`SkinTransformer.Skin` is the underlying scripted skin (`ScriptedSkinWrapper`); texture lookups go through the main skin's `GetTexture` (typically **script folder** only).
 
-#### Option C: Pass `EzResourceStore` from the main skin
+#### Option C: `EzResources/` → use `[Resolved]` (do not cast `resources`)
 
-Cache `EzResourceStore` on the main skin constructor, then use it in the transformer for complex resource logic. Simpler alternative: centralise paths in the main skin's `GetTexture` and use `Skin.GetTexture` / `Skin.GetAnimation` from the transformer.
+`EzResourceStore` is **not** in the transformer / main skin constructor's `resources`. For `EzResources/note`, `Modify/`, etc., **return a custom `Drawable` with `[Resolved] EzResourceStore`** (same as Option A), or use built-in `EzHUD*` components.
+
+```csharp
+// Correct
+return new ManiaEzResourceSprite();
+
+public partial class ManiaEzResourceSprite : Sprite
+{
+    [Resolved] private EzResourceStore ez { get; set; } = null!;
+
+    [BackgroundDependencyLoader]
+    private void load() => Texture = ez.Get("Modify/Tachie/badge");
+}
+```
+
+```csharp
+// Wrong — never true in scripted skin load path
+if (Resources is EzResourceStore ez) { ... }
+```
 
 ### Full example: custom column background + HUD badge
 
@@ -330,8 +348,10 @@ LoadScriptAsync<IScriptedSkin>(scriptPath, skinInfo, resources)
 | Parameter | Type | Source | Notes |
 |-----------|------|--------|-------|
 | `skinInfo` | `SkinInfo` | Skin list metadata | Name, Creator, Protected, etc. |
-| `resources` | `IStorageResourceProvider` | `SkinManager` (game-wide provider) | Renderer, audio, EzResources, Realm |
+| `resources` | `IStorageResourceProvider` | **`SkinManager`** | Renderer, audio, Realm, `files/` (**not** `EzResourceStore`) |
 | `fallbackStore` (auto-appended) | `IResourceStore<byte[]>` | Script directory `NativeStorage` | Images, `skin.ini`, layout JSON next to `.csx` |
+
+> **Note:** At runtime `resources` is **`SkinManager`**. `if (resources is EzResourceStore ez)` in the main skin constructor is **always false** during normal play — do not use it for `EzResources/`.
 
 The loader tries compatible constructor signatures in order:
 
@@ -358,9 +378,10 @@ Transformers **do not** receive a separate `IStorageResourceProvider`. Use `Skin
 
 New classes in your script (custom `Drawable`, utilities, etc.) are **not** auto-injected. Common patterns:
 
-1. **Pass manually** via constructor: `IStorageResourceProvider`, `ISkin`, or your `Skin` subclass
+1. **Pass manually** via constructor: `IStorageResourceProvider` (actually `SkinManager`), `ISkin`, or your `Skin` subclass
 2. In `GetDrawableComponent`: `new MySprite(this)` or `new MySprite(Resources)`
 3. For skin lookup chains, use `ISkin` (with `GetTexture` / `GetAnimation` extensions) instead of hard-coded paths
+4. For **`EzResources/`**: use `[Resolved] EzResourceStore` in a custom **`Drawable`** (see §8.3), not `resources` cast
 
 ```csharp
 public class MyBadge : Sprite
@@ -382,18 +403,20 @@ return new Container
 
 ## 6. `IStorageResourceProvider` (game-injected interface)
 
-The `resources` argument in the main skin constructor implements this interface. At runtime it is usually `EzResourceStore`.
+The `resources` argument implements this interface. **Scripted skins receive `SkinManager`** (`SkinManager` also implements `ISkinSource` and `IStorageResourceProvider`).
 
-| Member | Type | Purpose |
-|--------|------|---------|
+`EzResourceStore` is a separate instance in the game DI cache for HUD components via `[Resolved]` — it is **not** passed as `resources` to the main skin script.
+
+| Member | Type | Purpose (under `SkinManager`) |
+|--------|------|-------------------------------|
 | `Renderer` | `IRenderer` | Required when creating `TextureStore` and drawables |
 | `AudioManager` | `AudioManager?` | Sample store and playback |
-| `Files` | `IResourceStore<byte[]>` | User files under the game data directory (includes `EzResources`) |
-| `Resources` | `IResourceStore<byte[]>` | Built-in DLL resource fallback |
+| `Files` | `IResourceStore<byte[]>` | `files/` user directory (**not** `EzResources/`) |
+| `Resources` | `IResourceStore<byte[]>` | Built-in DLL resources |
 | `RealmAccess` | `RealmAccess` | Realm database access (advanced; use with care) |
 | `CreateTextureLoaderStore(underlyingStore)` | `IResourceStore<TextureUpload>?` | Wraps a byte store into a texture-loading store |
 
-Save this as a field (e.g. `protected readonly IStorageResourceProvider Resources`) for use in custom classes.
+Save as a field for `Renderer`, script-folder `TextureStore`, etc. For **`EzResources/`**, use `[Resolved]` per §8.3.
 
 ---
 
@@ -463,20 +486,42 @@ if (FallbackStore != null)
 
 ### 8.3 Global `EzResources` pack
 
-When `resources` is actually `EzResourceStore`, Ez2-specific APIs are available (same source as built-in Ez Pro):
+`EzResources/` (note, Stage, GameTheme, Modify, etc.) is served by **`EzResourceStore`** (`Get`, `GetNote`, `GetAnimation`, …).
+
+#### Reliable: `[Resolved]` in a custom `Drawable`
+
+`EzResourceStore` is cached in game DI (`OsuGameBase`) — a **different object** from `SkinManager` injected into the main skin script. In drawables that enter the scene tree:
 
 ```csharp
-if (Resources is EzResourceStore ez)
+using osu.Framework.Allocation;
+using osu.Game.EzOsuGame;
+
+public partial class MyEzSprite : Sprite
 {
-    Texture? note = ez.GetNote("whitenote");           // note/<current NoteSet>/whitenote
-    Texture? stage = ez.GetStage("StageLeft");        // Stage/<current Stage>/Stage/...
-    Texture? any   = ez.Get("GameTheme/foo/bar");     // any path under EzResources
-    Drawable? anim = ez.GetAnimation("Column/ColumnLight");
-    ISample sample = ez.GetSample("soft-hitnormal");
+    [Resolved]
+    private EzResourceStore ez { get; set; } = null!;
+
+    [BackgroundDependencyLoader]
+    private void load()
+    {
+        Texture? note = ez.GetNote("whitenote");
+        Texture? stage = ez.GetStage("StageLeft");
+        Texture? any   = ez.Get("GameTheme/foo/bar");
+        Drawable? anim = ez.GetAnimation("Column/ColumnLight");
+    }
 }
 ```
 
-In `GetTexture`, try `EzResourceStore` first, then fall back to `Textures` (see `docs/EzProScriptedSkin/EzProSkin.csx`).
+You can also `[Resolved] EzLocalTextureFactory` (Ez Pro note/column integration with `Ez2Setting`).
+
+#### Unreliable: `if (Resources is EzResourceStore ez)` in main skin constructor
+
+Script load calls `LoadScriptAsync(..., skinInfo, skinManager)` — `resources` is **always `SkinManager`**. Patterns like `EzProSkin.csx`'s `if (resources is EzResourceStore)` are **unreachable** on the real scripted-skin path; do not copy for player-made skins.
+
+Alternatives without writing `Drawable`:
+- Put images in the **script folder** and use `Textures` / `GetTexture` / `FallbackStore` (§8.1)
+- Use built-in `EzHUDSpritePlus` etc. (they Resolved `EzResourceStore` internally)
+- Use `GlobalConfigStore.EzConfig` for **NoteSetName / StageName**; still load textures via Resolved drawables
 
 ### 8.4 Showing images in a custom `Drawable` (full example)
 
@@ -510,9 +555,9 @@ Omit file extensions in paths (osu skin convention). Files live in the script fo
 
 ---
 
-## 9. `EzResourceStore` extension API (optional)
+## 9. `EzResourceStore` API reference
 
-Only when `Resources is EzResourceStore ez`:
+These APIs belong to `EzResourceStore`. In scripted skins, call them via **`[Resolved] EzResourceStore`** inside a `Drawable` (§8.3). **Do not** use `is EzResourceStore` on constructor `resources`.
 
 | Method | Description |
 |--------|-------------|
