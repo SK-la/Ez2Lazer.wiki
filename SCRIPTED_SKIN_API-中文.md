@@ -1,4 +1,6 @@
-# 脚本皮肤 API 文档 -中文
+# 脚本皮肤 API 文档（中文）
+
+[中文](./SCRIPTED_SKIN_API-中文) | [English](./SCRIPTED_SKIN_API-English)
 
 本文记录当前实现中可直接使用的接口与核心类。
 
@@ -177,4 +179,254 @@ public static SkinInfo CreateInfo() => new SkinInfo
 
 - 仅脚本皮肤使用该模板
 - `Creator` 为空时自动 `TrimEnd()`，不会残留尾部空格
+
+---
+
+## 5. 构造函数注入（DI）模型
+
+脚本皮肤**没有**独立的 DI 容器（不像 ASP.NET 那样自动解析任意类）。加载器 `SandboxedScriptRunner` 在编译脚本后，用**构造函数参数匹配**创建实例。
+
+### 主皮肤脚本注入什么
+
+游戏加载主 `.csx` 时调用：
+
+```csharp
+LoadScriptAsync<IScriptedSkin>(scriptPath, skinInfo, resources)
+```
+
+| 参数 | 类型 | 来源 | 说明 |
+|------|------|------|------|
+| `skinInfo` | `SkinInfo` | 皮肤列表元数据 | 含 Name、Creator、Protected 等 |
+| `resources` | `IStorageResourceProvider` | `SkinManager`（即游戏全局资源提供者） | 渲染器、音频、EzResources、Realm 等 |
+| `fallbackStore`（自动追加） | `IResourceStore<byte[]>` | 脚本目录 `NativeStorage` | 与 `.csx` 同目录的图片、`skin.ini`、布局 JSON |
+
+加载器会按顺序尝试兼容的构造函数签名：
+
+1. `(SkinInfo, IStorageResourceProvider, IResourceStore<byte[]>)` — **推荐，主脚本用这个**
+2. `(SkinInfo, IStorageResourceProvider)`
+3. `(IStorageResourceProvider)` — 多用于测试/手动 new
+
+`fallbackStore` 由加载器自动注入，对应 `EzResources/ScriptedSkin/<FolderName>/` 目录下的文件。把它传给 `base(skin, resources, fallbackStore)` 后，基类会把它并入 `Skin` 内部的资源链。
+
+### Mania Transformer 注入什么
+
+```csharp
+LoadScriptAsync<SkinTransformer>(transformerPath, sourceSkin, beatmap)
+```
+
+| 参数 | 类型 | 说明 |
+|------|------|------|
+| `sourceSkin` | `ISkin` | 当前脚本皮肤（`ScriptedSkinWrapper`），可通过 `Skin` 属性继续查纹理/HUD |
+| `beatmap` | `IBeatmap` | 当前谱面，Mania 下可强转为 `ManiaBeatmap` |
+
+Transformer **不会**再单独注入 `IStorageResourceProvider`；需要资源时通过 `Skin.GetTexture(...)` 或把主皮肤里保存的 `Resources` 字段自行传下去。
+
+### 自定义辅助类怎么拿依赖
+
+脚本里新建的类（自定义 `Drawable`、工具类等）**不会**被自动注入。常见做法：
+
+1. **构造函数手动传入** `IStorageResourceProvider`、`ISkin` 或你的 `Skin` 子类实例
+2. 在 `GetDrawableComponent` 里 `new MySprite(this)` 或 `new MySprite(Resources)`
+3. 需要皮肤查找链时用 `ISkin`（含 `GetTexture` / `GetAnimation` 扩展），不要自己拼路径
+
+```csharp
+public class MyBadge : Sprite
+{
+    public MyBadge(ISkin skin)
+    {
+        Texture = skin.GetTexture("badge");
+    }
+}
+
+// 在 GetDrawableComponent 中：
+return new Container
+{
+    Children = new Drawable[] { new MyBadge(this), /* ... */ }
+};
+```
+
+---
+
+## 6. `IStorageResourceProvider`（游戏注入接口）
+
+主皮肤构造函数收到的 `resources` 即此接口。运行时实现通常为 `EzResourceStore`。
+
+| 成员 | 类型 | 用途 |
+|------|------|------|
+| `Renderer` | `IRenderer` | 创建 `TextureStore`、绘制相关对象时必需 |
+| `AudioManager` | `AudioManager?` | 样本存储、播放 |
+| `Files` | `IResourceStore<byte[]>` | 游戏数据目录下的用户文件（含 `EzResources`） |
+| `Resources` | `IResourceStore<byte[]>` | 游戏内置 DLL 资源回退 |
+| `RealmAccess` | `RealmAccess` | Realm 数据库访问（高级用途，慎用） |
+| `CreateTextureLoaderStore(underlyingStore)` | `IResourceStore<TextureUpload>?` | 把字节流存储包装成可加载纹理的存储 |
+
+脚本中请**保存为字段**（如 `protected readonly IStorageResourceProvider Resources`），供自定义类使用。
+
+---
+
+## 7. `Skin` 基类可访问成员
+
+继承 `Skin` 后，除重写方法外还可直接使用：
+
+| 成员 | 说明 |
+|------|------|
+| `Textures` | `TextureStore?`，查找 `skin.ini` + Realm 皮肤文件 + `fallbackStore` 中的纹理 |
+| `Samples` | `ISampleStore?`，查找皮肤目录中的 `.wav/.mp3/.ogg` |
+| `FallbackStore` | `IResourceStore<byte[]>?`，仅脚本目录（与 `.csx` 同级） |
+| `Configuration` | `SkinConfiguration`，`skin.ini` 解析结果（连击色、Mania 列宽等） |
+| `SkinInfo` | `Live<SkinInfo>`，当前皮肤元数据 |
+| `Name` | 皮肤名称字符串 |
+| `LayoutInfos` | HUD 布局 JSON（`MainHUDComponents.json` 等） |
+
+---
+
+## 8. 加载图片与动画：该用哪个 API
+
+按查找范围从窄到宽：
+
+### 8.1 脚本目录内图片（与 `.csx` 同级）
+
+放在 `EzResources/ScriptedSkin/<FolderName>/` 下，例如 `badge.png`、`frames-0.png`。
+
+**方式 A — 走皮肤查找链（推荐）**
+
+重写 `GetTexture` 并委托给基类，自定义 `Drawable` 通过 `ISkin` 查找：
+
+```csharp
+public override Texture? GetTexture(string componentName, WrapMode wrapModeS, WrapMode wrapModeT)
+    => Textures?.Get(componentName, wrapModeS, wrapModeT);
+
+// 自定义类中：
+Texture? tex = skin.GetTexture("badge");
+```
+
+**方式 B — 直接用 `Textures`**
+
+```csharp
+Texture? tex = Textures?.Get("badge");
+```
+
+**方式 C — 帧动画（官方扩展）**
+
+对实现了 `ISkin` 的实例（`this` 或 `Skin` 属性）：
+
+```csharp
+Drawable? anim = this.GetAnimation("frames", animatable: true, looping: true);
+// 会按 frames-0, frames-1, ... 探测（与 legacy skin 规则一致）
+```
+
+### 8.2 仅脚本目录、绕过 skin.ini
+
+使用构造函数注入的 `fallbackStore`，或自行创建 `TextureStore`：
+
+```csharp
+// fallbackStore 已由 base(...) 挂入 Textures；也可单独使用：
+if (FallbackStore != null)
+{
+    var loader = Resources.CreateTextureLoaderStore(FallbackStore);
+    using var localTextures = new TextureStore(Resources.Renderer, loader);
+    Texture? tex = localTextures.Get("overlay");
+}
+```
+
+### 8.3 `EzResources` 全局资源包
+
+当 `resources` 实际类型为 `EzResourceStore` 时，可访问 Ez2 专用 API（与内置 Ez Pro 皮肤同源）：
+
+```csharp
+if (Resources is EzResourceStore ez)
+{
+    Texture? note = ez.GetNote("whitenote");           // note/<当前 NoteSet>/whitenote
+    Texture? stage = ez.GetStage("StageLeft");        // Stage/<当前 Stage>/Stage/...
+    Texture? any   = ez.Get("GameTheme/foo/bar");     // EzResources 下任意相对路径
+    Drawable? anim = ez.GetAnimation("Column/ColumnLight");
+    ISample sample = ez.GetSample("soft-hitnormal");
+}
+```
+
+在 `GetTexture` 中可先查 `EzResourceStore`，再回退 `Textures`（参见 `docs/EzProScriptedSkin/EzProSkin.csx`）。
+
+### 8.4 在自定义 `Drawable` 里显示图片（完整示例）
+
+```csharp
+public class ScriptLocalSprite : Sprite
+{
+    public ScriptLocalSprite(IStorageResourceProvider resources, IResourceStore<byte[]> scriptStore, string path)
+    {
+        var loader = resources.CreateTextureLoaderStore(scriptStore);
+        using var store = new TextureStore(resources.Renderer, loader);
+        Texture = store.Get(path);
+    }
+}
+
+// 主皮肤构造函数中保存 scriptStore 引用：
+private readonly IResourceStore<byte[]>? scriptStore;
+
+public MyScriptedSkin(SkinInfo skin, IStorageResourceProvider resources, IResourceStore<byte[]>? fallbackStore = null)
+    : base(skin, resources, fallbackStore)
+{
+    Resources = resources;
+    scriptStore = fallbackStore;
+}
+
+// GetDrawableComponent 中：
+if (scriptStore != null)
+    children.Add(new ScriptLocalSprite(Resources, scriptStore, "my_icon"));
+```
+
+路径**不要写扩展名**（与 osu skin 惯例一致）；文件放脚本目录即可。
+
+---
+
+## 9. `EzResourceStore` 扩展 API 速查（可选）
+
+仅当 `Resources is EzResourceStore ez` 时可用：
+
+| 方法 | 说明 |
+|------|------|
+| `Get(path)` | EzResources 相对路径加载纹理 |
+| `GetNote(component)` | 当前 NoteSet 下的 note 组件 |
+| `GetStage(component)` | 当前 Stage 下的舞台组件 |
+| `GetTextures(...)` / `GetAnimation(...)` | 按 `-` / `_` 分隔符探测帧动画 |
+| `GetAnimationFromTemplate(...)` | 按 `{result}`、`{0}` 模板加载判定动画 |
+| `GetSample(name)` | EzResources/Samples 下样本 |
+| `BuildNotePath` / `BuildStagePath` | 拼路径字符串 |
+| `GetEzResourceStream(path)` | 读非图片资源流（文本、配置等） |
+
+---
+
+## 10. 辅助 API
+
+### `SkinUtils.As<TValue>(bindable)`
+
+在 `GetConfig` 中返回强类型 `Bindable` 时使用：
+
+```csharp
+return SkinUtils.As<TValue>(new Bindable<float>(64));
+```
+
+### `SkinTransformer.Skin`
+
+Transformer 中访问底层皮肤的 `GetTexture` / `GetDrawableComponent`：
+
+```csharp
+Texture? tex = Skin.GetTexture("hit300");
+```
+
+### 自动 `global using`
+
+编译脚本时无需手写以下命名空间（见 `ScriptedSkinCompilation`）：
+
+`System`、`System.Linq`、`osu.Framework.Graphics*`、`osu.Framework.IO.Stores`、`osu.Game.Skinning`、`osu.Game.EzOsuGame.HUD`、`osu.Game.Rulesets.Mania*`、`osuTK` 等。
+
+仍需在脚本顶部显式 `using` 未列入列表的类型（如 `osu.Game.EzOsuGame` 用于 `EzResourceStore`）。
+
+---
+
+## 11. 安全与限制
+
+- 脚本在**游戏进程内**编译运行，属于受信任本地代码，不是完全沙箱。
+- 源码禁止直接出现 `System.IO`、`System.Net`、`System.Reflection` 等字符串（见 `SandboxedScriptRunner.validateScriptSafety`）；资源访问应通过 `IResourceStore` / `TextureStore` / `EzResourceStore`。
+- 脚本目录外的文件：用 `EzResourceStore.Get` / `Files` 访问 `EzResources`；不要尝试 `File.ReadAllText`。
+- 详细说明见仓库 [`docs/ScriptedSkin-Security.md`](https://github.com/SK-la/Ez2Lazer/blob/master/docs/ScriptedSkin-Security.md)。
 
