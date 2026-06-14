@@ -527,7 +527,96 @@ Only when `Resources is EzResourceStore ez`:
 
 ---
 
-## 10. Helper APIs
+## 10. `GlobalConfigStore` static global configuration
+
+`GlobalConfigStore` (`osu.Game.EzOsuGame.Configuration`) is Ez2Lazer's **static global config entry**, populated during `OsuGameBase` startup. Scripted skins and Mania transformers can read it **without `[Resolved]`** from anywhere in the script.
+
+> The class name is **`GlobalConfigStore`** (not GlobalConfig). `osu.Game.EzOsuGame.Configuration` is already in scripted-skin global usings.
+
+### Two config managers
+
+| Static property | Type | Settings |
+|-----------------|------|----------|
+| `GlobalConfigStore.Config` | `OsuConfigManager` | **Official lazer settings** (`OsuSetting` enum) |
+| `GlobalConfigStore.EzConfig` | `Ez2ConfigManager` | **Ez2Lazer extension settings** (`Ez2Setting` enum) |
+
+Assigned at game startup (`OsuGameBase`):
+
+```csharp
+GlobalConfigStore.Config = LocalConfig;
+GlobalConfigStore.EzConfig = Ez2ConfigManager;
+```
+
+### How to read
+
+Both inherit framework `ConfigManager<T>`:
+
+```csharp
+T value = GlobalConfigStore.EzConfig.Get<T>(Ez2Setting.SomeSetting);
+T official = GlobalConfigStore.Config.Get<T>(OsuSetting.SomeSetting);
+
+IBindable<T> bindable = GlobalConfigStore.EzConfig.GetBindable<T>(Ez2Setting.SomeSetting);
+bindable.BindValueChanged(e => { /* react to setting changes */ });
+```
+
+### Typical use in Mania Transformer
+
+See `docs/EzProScriptedSkin/ManiaEzProSkinTransformer.csx`:
+
+```csharp
+using osu.Game.EzOsuGame.Configuration;
+
+public class ManiaMySkinTransformer : SkinTransformer
+{
+    private readonly Ez2ConfigManager ezConfig;
+    private readonly IBindable<double> hitPosition;
+
+    public ManiaMySkinTransformer(ISkin skin, IBeatmap beatmap)
+        : base(skin)
+    {
+        ezConfig = GlobalConfigStore.EzConfig;
+        hitPosition = ezConfig.GetBindable<double>(Ez2Setting.HitPosition);
+    }
+}
+```
+
+### Common `Ez2Setting` examples (skin/gameplay)
+
+| `Ez2Setting` | Meaning |
+|--------------|---------|
+| `ColumnWidth` / `SpecialFactor` | Lane width and special-lane multiplier |
+| `HitPosition` | Hit line position |
+| `NoteSetName` / `StageName` | Current note / stage resource pack |
+| `ManiaHitMode` / `ManiaHealthMode` | Mania hit / health mode |
+| `ColumnTypeOf4K` … `ColumnTypeOf10K` | Per keymode column types |
+
+Full list: `Ez2Setting` enum in `Ez2ConfigManager.cs`.
+
+### Common `OsuSetting` examples (official)
+
+| `OsuSetting` | Meaning |
+|--------------|---------|
+| `AudioOffset` | Global audio offset |
+| `DimLevel` / `BlurLevel` | Background dim / blur |
+| `ShowStoryboard` | Storyboard visibility |
+| `GameplayCursorSize` | In-game cursor size |
+
+Requires `using osu.Game.Configuration;` for `OsuSetting`.
+
+```csharp
+double offset = GlobalConfigStore.Config.Get<double>(OsuSetting.AudioOffset);
+```
+
+### Notes
+
+- **Timing**: In normal gameplay both are initialized; tests may use `GlobalConfigStore.EnsureInitialized()`.
+- **Read-first**: Scripts should usually **read** settings, not `Set` global player config.
+- **vs `[Resolved]`**: Static access works in custom `Drawable`s too; use `GetBindable` when UI must track live changes.
+- **vs `Skin.GetConfig`**: `GetConfig` is skin asset / `skin.ini` semantics; `GlobalConfigStore` is **player game settings** from the settings UI.
+
+---
+
+## 11. Helper APIs
 
 ### `SkinUtils.As<TValue>(bindable)`
 
@@ -555,7 +644,7 @@ You still need explicit `using` for types outside that list (e.g. `osu.Game.EzOs
 
 ---
 
-## 11. Security and limits
+## 12. Security and limits
 
 - Scripts compile and run **inside the game process** — trusted local code, not a full sandbox.
 - Source must not contain strings like `System.IO`, `System.Net`, `System.Reflection`, etc. (`SandboxedScriptRunner.validateScriptSafety`). Access files via `IResourceStore` / `TextureStore` / `EzResourceStore`.

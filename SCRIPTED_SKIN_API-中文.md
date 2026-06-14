@@ -545,7 +545,113 @@ if (scriptStore != null)
 
 ---
 
-## 10. 辅助 API
+## 10. `GlobalConfigStore` 静态全局配置
+
+`GlobalConfigStore`（`osu.Game.EzOsuGame.Configuration`）是 Ez2Lazer 提供的**静态全局配置入口**，在 `OsuGameBase` 启动时写入。脚本皮肤与 Mania Transformer 中**无需 `[Resolved]`**，任意位置可直接访问当前玩家的设置值。
+
+> 类名是 **`GlobalConfigStore`**（不是 GlobalConfig）。`osu.Game.EzOsuGame.Configuration` 已在脚本编译的 global using 中，一般无需额外 `using`。
+
+### 两个配置管理器
+
+| 静态属性 | 类型 | 对应设置 |
+|----------|------|----------|
+| `GlobalConfigStore.Config` | `OsuConfigManager` | **官方 lazer 设置**（`OsuSetting` 枚举） |
+| `GlobalConfigStore.EzConfig` | `Ez2ConfigManager` | **Ez2Lazer 扩展设置**（`Ez2Setting` 枚举） |
+
+游戏启动时赋值（见 `OsuGameBase`）：
+
+```csharp
+GlobalConfigStore.Config = LocalConfig;      // 官方 OsuConfigManager
+GlobalConfigStore.EzConfig = Ez2ConfigManager;
+```
+
+### 读取方式
+
+两者均继承框架 `ConfigManager<T>`，常用 API：
+
+```csharp
+// 读取当前快照值
+T value = GlobalConfigStore.EzConfig.Get<T>(Ez2Setting.SomeSetting);
+T official = GlobalConfigStore.Config.Get<T>(OsuSetting.SomeSetting);
+
+// 订阅变更（布局/皮肤随设置实时更新时使用）
+IBindable<T> bindable = GlobalConfigStore.EzConfig.GetBindable<T>(Ez2Setting.SomeSetting);
+bindable.BindValueChanged(e => { /* 响应设置变化 */ });
+```
+
+### 在 Mania Transformer 中的典型用法
+
+`docs/EzProScriptedSkin/ManiaEzProSkinTransformer.csx` 即在构造时缓存 Ez 皮肤相关 bindable：
+
+```csharp
+using osu.Game.EzOsuGame.Configuration;
+
+public class ManiaMySkinTransformer : SkinTransformer
+{
+    private readonly Ez2ConfigManager ezConfig;
+    private readonly IBindable<double> hitPosition;
+
+    public ManiaMySkinTransformer(ISkin skin, IBeatmap beatmap)
+        : base(skin)
+    {
+        ezConfig = GlobalConfigStore.EzConfig;
+
+        hitPosition = ezConfig.GetBindable<double>(Ez2Setting.HitPosition);
+        var columnWidth = ezConfig.GetBindable<double>(Ez2Setting.ColumnWidth);
+        var specialFactor = ezConfig.GetBindable<double>(Ez2Setting.SpecialFactor);
+    }
+
+    public override Drawable? GetDrawableComponent(ISkinComponentLookup lookup)
+    {
+        // 例如按玩家 HitPosition 摆放 HUD
+        // float y = (float)hitPosition.Value;
+        return base.GetDrawableComponent(lookup);
+    }
+}
+```
+
+### 常用 `Ez2Setting` 示例（皮肤/玩法相关）
+
+| `Ez2Setting` | 含义 |
+|--------------|------|
+| `ColumnWidth` / `SpecialFactor` | 列宽与特殊列倍率 |
+| `HitPosition` | 判定线位置 |
+| `NoteSetName` / `StageName` | 当前 Note / Stage 资源包名 |
+| `ManiaHitMode` / `ManiaHealthMode` | Mania 判定模式 / 血量模式 |
+| `ColumnTypeOf4K` … `ColumnTypeOf10K` | 各键型列分类 |
+| `BeatmapPreviewMode` / `KeySoundPreviewMode` | 选歌预览行为 |
+
+完整列表见源码 `Ez2ConfigManager.cs` 中的 `Ez2Setting` 枚举。
+
+### 常用 `OsuSetting` 示例（官方设置）
+
+| `OsuSetting` | 含义 |
+|--------------|------|
+| `AudioOffset` | 全局音频偏移 |
+| `DimLevel` / `BlurLevel` | 背景暗化 / 模糊 |
+| `ShowStoryboard` | 是否显示故事板 |
+| `GameplayCursorSize` | 游玩光标大小 |
+| `HUDVisibilityMode` | HUD 可见性 |
+
+读取官方设置需 `using osu.Game.Configuration;`（`OsuSetting` 在此命名空间）。
+
+```csharp
+using osu.Game.Configuration;
+
+double offset = GlobalConfigStore.Config.Get<double>(OsuSetting.AudioOffset);
+bool showSb = GlobalConfigStore.Config.Get<bool>(OsuSetting.ShowStoryboard);
+```
+
+### 注意事项
+
+- **生效时机**：正常游玩时 `Config` / `EzConfig` 已由游戏初始化；单元测试等场景可调用 `GlobalConfigStore.EnsureInitialized()` 获取临时 Ez 配置。
+- **优先读、慎写入**：脚本皮肤通常只**读取**设置驱动布局与资源路径；随意 `Set` 会改动玩家全局配置。
+- **与 `[Resolved]` 的关系**：`GlobalConfigStore` 是静态入口，自定义 `Drawable` 里也可直接用，不必再解析 `Ez2ConfigManager`；需要随设置刷新 UI 时用 `GetBindable` 订阅。
+- **与皮肤 `GetConfig` 的区别**：`Skin.GetConfig` 提供的是**皮肤资源/legacy skin.ini** 语义；`GlobalConfigStore` 提供的是**玩家游戏设置**（设置界面里的选项）。
+
+---
+
+## 11. 辅助 API
 
 ### `SkinUtils.As<TValue>(bindable)`
 
@@ -573,7 +679,7 @@ Texture? tex = Skin.GetTexture("hit300");
 
 ---
 
-## 11. 安全与限制
+## 12. 安全与限制
 
 - 脚本在**游戏进程内**编译运行，属于受信任本地代码，不是完全沙箱。
 - 源码禁止直接出现 `System.IO`、`System.Net`、`System.Reflection` 等字符串（见 `SandboxedScriptRunner.validateScriptSafety`）；资源访问应通过 `IResourceStore` / `TextureStore` / `EzResourceStore`。
