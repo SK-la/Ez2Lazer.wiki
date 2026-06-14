@@ -10,6 +10,8 @@
 
 - 从零开始的使用步骤和常见问题：[**脚本皮肤使用文档**](./SCRIPTED_SKIN_USAGE-中文)
 
+- Mania Transformer 完整示例（BPM 动画 + 暂停行为）：[**Mania 示例文档**](./SCRIPTED_SKIN_EXAMPLE-ManiaTransformer-中文)
+
 ## 示例文件
 
 [`TestScriptedSkin/`](https://github.com/SK-la/Ez2Lazer/tree/master/docs/TestScriptedSkin) 目录包含完整可运行的示例：

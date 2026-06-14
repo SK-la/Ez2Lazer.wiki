@@ -10,6 +10,8 @@
 
 - Step-by-step usage and common issues: [**Usage Guide**](./SCRIPTED_SKIN_USAGE-English)
 
+- Mania Transformer example (BPM animation + pause behaviour): [**Mania Example**](./SCRIPTED_SKIN_EXAMPLE-ManiaTransformer-English)
+
 ## Example Files
 
 The [`TestScriptedSkin/`](https://github.com/SK-la/Ez2Lazer/tree/master/docs/TestScriptedSkin) directory contains complete runnable examples:

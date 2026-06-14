@@ -306,6 +306,8 @@ public override Drawable? GetDrawableComponent(ISkinComponentLookup lookup)
 
 Transformer 会优先处理 `GetConfig` 和 `GetDrawableComponent`，未处理的请求回退到主皮肤。
 
+完整可复制示例（EzResources BPM 帧动画 + 暂停时停/不停两种写法）：[**Mania Transformer 示例文档**](./SCRIPTED_SKIN_EXAMPLE-ManiaTransformer-中文)
+
 ## 4. SkinInfo 元数据
 
 通过 `CreateInfo()` 静态方法提供皮肤元数据。

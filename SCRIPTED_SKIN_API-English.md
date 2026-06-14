@@ -303,6 +303,8 @@ public override Drawable? GetDrawableComponent(ISkinComponentLookup lookup)
 
 The transformer prioritizes handling `GetConfig` and `GetDrawableComponent`, with unhandled requests falling back to the main skin.
 
+Full copy-paste example (EzResources BPM animation + pause/stop vs continue): [**Mania Transformer Example**](./SCRIPTED_SKIN_EXAMPLE-ManiaTransformer-English)
+
 ## 4. SkinInfo Metadata
 
 Provide skin metadata through the `CreateInfo()` static method.
