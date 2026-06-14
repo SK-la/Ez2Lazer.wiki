@@ -119,7 +119,30 @@ public class ManiaMySkinTransformer : SkinTransformer
 
     public override Drawable? GetDrawableComponent(ISkinComponentLookup lookup)
     {
-        // 自定义 Mania 组件
+        switch (lookup)
+        {
+            // Mania 玩法内各皮肤部件（列背景、Note、判定线等）
+            case ManiaSkinComponentLookup maniaLookup:
+                switch (maniaLookup.Component)
+                {
+                    case ManiaSkinComponents.ColumnBackground:
+                        return new ManiaCustomColumnBg(Skin);
+
+                    case ManiaSkinComponents.Note:
+                        return new ManiaCustomNote(Skin);
+                }
+                break;
+
+            // Mania HUD 容器（仅当 Ruleset 为 Mania 时生效）
+            case GlobalSkinnableContainerLookup containerLookup
+                when containerLookup.Lookup == GlobalSkinnableContainers.MainHUDComponents
+                     && containerLookup.Ruleset != null:
+                return new DefaultSkinComponentsContainer(_ => { })
+                {
+                    Children = new Drawable[] { new ManiaHudBadge() },
+                };
+        }
+
         return base.GetDrawableComponent(lookup);
     }
 
@@ -137,6 +160,133 @@ public class ManiaMySkinTransformer : SkinTransformer
         }
         return base.GetConfig<TLookup, TValue>(lookup);
     }
+}
+```
+
+### `GetDrawableComponent` 的 `switch` 说明
+
+Transformer 收到的 `lookup` 与主皮肤相同，常见分支如下：
+
+| `lookup` 类型 | 典型用途 |
+|---------------|----------|
+| `ManiaSkinComponentLookup` | 替换列背景、Note、LN、舞台、判定爆炸等 Mania 部件 |
+| `GlobalSkinnableContainerLookup` | 替换/布局 Mania 游玩 HUD（`MainHUDComponents`，且 `Ruleset != null`） |
+| `SkinComponentLookup<HitResult>` | 替换判定贴图（高级；多数情况用内置 Ez 组件即可） |
+
+`ManiaSkinComponents` 枚举值：
+
+`ColumnBackground`、`HitTarget`、`KeyArea`、`Note`、`HoldNoteHead`、`HoldNoteTail`、`HoldNoteBody`、`HitExplosion`、`StageBackground`、`StageForeground`、`BarLine`
+
+处理不到的 `lookup` 应 `return base.GetDrawableComponent(lookup)`，回退到主皮肤脚本。
+
+### 返回自定义 `Drawable`
+
+Transformer **只注入** `(ISkin skin, IBeatmap beatmap)`，不注入 `IStorageResourceProvider`。自定义部件通过以下方式拿资源：
+
+#### 方式 A：`[Resolved]`（推荐，Drawable 会进场景树）
+
+自定义类必须是 `Drawable` 子类，并作为 `return` 结果挂入场景（单独 `return` 或放进 `DefaultSkinComponentsContainer.Children`）。`Load()` 时框架注入 `EzResourceStore`：
+
+```csharp
+using osu.Framework.Allocation;
+using osu.Framework.Graphics;
+using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Sprites;
+using osu.Game.EzOsuGame;
+
+// 列顶装饰：从 EzResources 读图
+public partial class ManiaHudBadge : Sprite
+{
+    [Resolved]
+    private EzResourceStore ez { get; set; } = null!;
+
+    [BackgroundDependencyLoader]
+    private void load()
+    {
+        Texture = ez.Get("Modify/Tachie/badge");
+        RelativeSizeAxes = Axes.None;
+        Size = new Vector2(64);
+    }
+}
+```
+
+注意：`[Resolved]` 在 `Load` 之后才可用，**不要在构造函数里访问**；需显式 `using osu.Framework.Allocation`。
+
+#### 方式 B：构造函数传入 `ISkin`（Transformer 里 `new` 时传入 `Skin`）
+
+适合需要在构造阶段就定好贴图、或不想依赖 `[Resolved]` 的写法：
+
+```csharp
+public class ManiaCustomColumnBg : Box
+{
+    public ManiaCustomColumnBg(ISkin skin)
+    {
+        RelativeSizeAxes = Axes.Both;
+        // 走皮肤查找链：脚本目录 / skin.ini / 主皮肤 GetTexture 重写
+        // 也可在 Transformer 的 case 里：return new ManiaCustomColumnBg(Skin);
+    }
+}
+
+// 若主皮肤 GetTexture 已对接 EzResourceStore，Skin.GetTexture 即可拿到 EzResources 图
+public class ManiaCustomNote : Sprite
+{
+    public ManiaCustomNote(ISkin skin)
+    {
+        Texture = skin.GetTexture("note/custom/mynote");
+    }
+}
+```
+
+`SkinTransformer.Skin` 即底层脚本皮肤（`ScriptedSkinWrapper`），纹理查找会经过主皮肤的 `GetTexture` 实现。
+
+#### 方式 C：构造函数传入 `EzResourceStore`（主皮肤保存后传给 Transformer）
+
+主皮肤在构造时缓存 `EzResourceStore`，Transformer 通过 `Skin` 强转或主皮肤暴露的静态/共享字段获取（适合复杂资源逻辑）：
+
+```csharp
+// 主皮肤 MyScriptedSkin.csx 中：
+// protected EzResourceStore? EzResources;
+// 构造时 if (resources is EzResourceStore ez) EzResources = ez;
+
+// Transformer 中：
+case ManiaSkinComponents.StageForeground:
+    if (Skin is ScriptedSkinWrapper && /* 或通过自定义方法从主皮肤取 EzResources */)
+        return new ManiaStageOverlay(ez);
+    break;
+```
+
+更简单的做法：在 Transformer 同文件定义辅助方法，统一用 `Skin.GetTexture` / `Skin.GetAnimation`，把资源路径约定放在主皮肤 `GetTexture` 里集中处理。
+
+### 完整示例：替换列背景并挂 HUD 角标
+
+```csharp
+public override Drawable? GetDrawableComponent(ISkinComponentLookup lookup)
+{
+    switch (lookup)
+    {
+        case ManiaSkinComponentLookup maniaLookup:
+            switch (maniaLookup.Component)
+            {
+                case ManiaSkinComponents.ColumnBackground:
+                    return new ManiaCustomColumnBg(Skin)
+                    {
+                        Colour = new Color4(0.1f, 0.1f, 0.15f, 1f),
+                    };
+            }
+            break;
+
+        case GlobalSkinnableContainerLookup { Lookup: GlobalSkinnableContainers.MainHUDComponents, Ruleset: not null }:
+            return new DefaultSkinComponentsContainer(container =>
+            {
+                var badge = container.ChildrenOfType<ManiaHudBadge>().FirstOrDefault();
+                badge?.MoveTo(new Vector2(10, 10));
+            })
+            {
+                Children = new Drawable[] { new ManiaHudBadge() },
+            };
+    }
+
+    return base.GetDrawableComponent(lookup);
 }
 ```
 

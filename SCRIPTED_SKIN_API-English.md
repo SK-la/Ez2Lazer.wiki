@@ -102,7 +102,7 @@ Retrieves configuration values. Supports:
 
 ## 3. Mania Transformer
 
-For Mania mode, you can create dedicated transformers to override specific behaviors.
+For Mania mode, you can create a dedicated transformer to override specific behaviors.
 
 ### Basic Structure
 
@@ -119,7 +119,30 @@ public class ManiaMySkinTransformer : SkinTransformer
 
     public override Drawable? GetDrawableComponent(ISkinComponentLookup lookup)
     {
-        // Customize Mania components
+        switch (lookup)
+        {
+            // In-game Mania skin parts (column bg, notes, stage, etc.)
+            case ManiaSkinComponentLookup maniaLookup:
+                switch (maniaLookup.Component)
+                {
+                    case ManiaSkinComponents.ColumnBackground:
+                        return new ManiaCustomColumnBg(Skin);
+
+                    case ManiaSkinComponents.Note:
+                        return new ManiaCustomNote(Skin);
+                }
+                break;
+
+            // Mania HUD container (only when Ruleset is Mania)
+            case GlobalSkinnableContainerLookup containerLookup
+                when containerLookup.Lookup == GlobalSkinnableContainers.MainHUDComponents
+                     && containerLookup.Ruleset != null:
+                return new DefaultSkinComponentsContainer(_ => { })
+                {
+                    Children = new Drawable[] { new ManiaHudBadge() },
+                };
+        }
+
         return base.GetDrawableComponent(lookup);
     }
 
@@ -137,6 +160,116 @@ public class ManiaMySkinTransformer : SkinTransformer
         }
         return base.GetConfig<TLookup, TValue>(lookup);
     }
+}
+```
+
+### `GetDrawableComponent` switch guide
+
+The transformer receives the same `lookup` types as the main skin:
+
+| `lookup` type | Typical use |
+|---------------|-------------|
+| `ManiaSkinComponentLookup` | Replace column background, notes, LN, stage, hit explosions, etc. |
+| `GlobalSkinnableContainerLookup` | Replace/layout Mania play HUD (`MainHUDComponents` with `Ruleset != null`) |
+| `SkinComponentLookup<HitResult>` | Replace judgement sprites (advanced; built-in Ez components often suffice) |
+
+`ManiaSkinComponents` values:
+
+`ColumnBackground`, `HitTarget`, `KeyArea`, `Note`, `HoldNoteHead`, `HoldNoteTail`, `HoldNoteBody`, `HitExplosion`, `StageBackground`, `StageForeground`, `BarLine`
+
+Unhandled lookups should `return base.GetDrawableComponent(lookup)` to fall back to the main skin script.
+
+### Returning a custom `Drawable`
+
+The transformer is only injected with `(ISkin skin, IBeatmap beatmap)` — not `IStorageResourceProvider`. Custom drawables get resources as follows:
+
+#### Option A: `[Resolved]` (recommended when the drawable enters the scene tree)
+
+Your class must inherit `Drawable` and be returned (directly or inside `DefaultSkinComponentsContainer.Children`). `EzResourceStore` is injected during `Load()`:
+
+```csharp
+using osu.Framework.Allocation;
+using osu.Framework.Graphics;
+using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Sprites;
+using osu.Game.EzOsuGame;
+
+public partial class ManiaHudBadge : Sprite
+{
+    [Resolved]
+    private EzResourceStore ez { get; set; } = null!;
+
+    [BackgroundDependencyLoader]
+    private void load()
+    {
+        Texture = ez.Get("Modify/Tachie/badge");
+        RelativeSizeAxes = Axes.None;
+        Size = new Vector2(64);
+    }
+}
+```
+
+`[Resolved]` is only valid **after** `Load` — not in the constructor. Add `using osu.Framework.Allocation` explicitly.
+
+#### Option B: Pass `ISkin` via constructor (`new ... (Skin)` in the transformer)
+
+Use when you want textures resolved at construction time without `[Resolved]`:
+
+```csharp
+public class ManiaCustomColumnBg : Box
+{
+    public ManiaCustomColumnBg(ISkin skin)
+    {
+        RelativeSizeAxes = Axes.Both;
+        // Uses skin lookup chain: script folder / skin.ini / main skin GetTexture override
+    }
+}
+
+public class ManiaCustomNote : Sprite
+{
+    public ManiaCustomNote(ISkin skin)
+    {
+        Texture = skin.GetTexture("note/custom/mynote");
+    }
+}
+```
+
+`SkinTransformer.Skin` is the underlying scripted skin (`ScriptedSkinWrapper`); texture lookups go through the main skin's `GetTexture`.
+
+#### Option C: Pass `EzResourceStore` from the main skin
+
+Cache `EzResourceStore` on the main skin constructor, then use it in the transformer for complex resource logic. Simpler alternative: centralise paths in the main skin's `GetTexture` and use `Skin.GetTexture` / `Skin.GetAnimation` from the transformer.
+
+### Full example: custom column background + HUD badge
+
+```csharp
+public override Drawable? GetDrawableComponent(ISkinComponentLookup lookup)
+{
+    switch (lookup)
+    {
+        case ManiaSkinComponentLookup maniaLookup:
+            switch (maniaLookup.Component)
+            {
+                case ManiaSkinComponents.ColumnBackground:
+                    return new ManiaCustomColumnBg(Skin)
+                    {
+                        Colour = new Color4(0.1f, 0.1f, 0.15f, 1f),
+                    };
+            }
+            break;
+
+        case GlobalSkinnableContainerLookup { Lookup: GlobalSkinnableContainers.MainHUDComponents, Ruleset: not null }:
+            return new DefaultSkinComponentsContainer(container =>
+            {
+                var badge = container.ChildrenOfType<ManiaHudBadge>().FirstOrDefault();
+                badge?.MoveTo(new Vector2(10, 10));
+            })
+            {
+                Children = new Drawable[] { new ManiaHudBadge() },
+            };
+    }
+
+    return base.GetDrawableComponent(lookup);
 }
 ```
 
