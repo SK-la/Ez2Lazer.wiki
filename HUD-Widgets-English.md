@@ -85,6 +85,40 @@ HUD components specifically designed for the osu!mania ruleset, supporting multi
 - **O2JamPill**: Special component for displaying pills 💊 in O2Jam HitMode
   - Supports switching between multiple icons such as pills, emojis, thumbs up, etc.
 
+## Tournament Components (EzScoreRace)
+
+Tournament components are part of the [New Architecture - Tournament Service](./Tournament-Service-English), providing **local multi-score real-time comparison**. After pre-loading historical scores in song select, the following components compare the current play against historical ghosts during gameplay.
+
+### Component List
+
+- **EzHUDScoreCompareBars**: **Three-Pillar HUD** — BMS-style three-bar score comparison
+  - Current play + 2 historical ghosts selected by comparison criteria
+  - Each bar can bind to a different sort metric: Total Score / ACC / MaxCombo / Miss Count / Theoretical Max Score
+  - Supports direction toggle (upward/downward), acrylic background blur
+  - Auto-queries timeline per frame; ghost auto-freezes on game pause
+
+- **EzHUDScoreRaceLeaderboard**: **Leaderboard** — multi-ghost list
+  - Displays up to 10 historical scores
+  - Supports mod filtering (same mods / all)
+  - Configurable sort metrics: Theoretical Max / Total Score / ACC / Combo / Miss Count
+
+### Architecture Background (Three Pillars)
+
+The Three-Pillar HUD and Leaderboard both depend on the "Timeline + Tournament" two-layer service:
+
+| Layer | Responsibility | Related Doc |
+|---|---|---|
+| **Timeline Service** | Converts historical scores into O(log n) queryable snapshot arrays, includes sub-frame correction | [Timeline Service](./Timeline-Service-English) |
+| **Tournament Service** | Pre-loads in song select, manages cache, exposes ghost states to HUD | [Tournament Service](./Tournament-Service-English) |
+| **HUD Components** | Bind ghosts and drive display per frame via game clock | This page |
+
+**The "Three" in Three-Pillar**: The first bar is the live current play; the second and third bars are historical ghosts selected by configured metrics (e.g., highest score, highest ACC). Players can see "am I doing better or worse than last time" without any network connection.
+
+### Access Points
+- Enable "Three-Pillar Comparison" or "Leaderboard" in `Settings -> HUD`
+- Adjust position, bar height/width/corner radius in skin editor
+- Press `Ctrl+F10` in-game to open skin editor for real-time adjustment
+
 ## Access Points
 - Configure HUD components in `Settings -> HUD` page
 - Visually adjust in HUD section within skin editor
@@ -94,3 +128,4 @@ HUD components specifically designed for the osu!mania ruleset, supporting multi
 - Invalid judgement types are automatically hidden per active HitMode
 - Some components only work in specific rulesets
 - It is recommended to adjust HUD layout while the game is paused
+- Three-Pillar HUD and Leaderboard are only available for the Mania ruleset; disabled for other rulesets by default

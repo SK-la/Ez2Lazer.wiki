@@ -24,6 +24,12 @@ This page groups Ez2Lazer capabilities by feature area, so you can read docs by 
 2. Then read [Game Settings](./Game-Settings-English) and [Judgement and Health](./Judgement-and-Health-English).
 3. Continue with [Mod System](./Mod-System-English) and [Skin System](./Skin-System-English).
 
+## New Architecture
+- [Architecture Overview](./Architecture-Overview-English): Layered architecture overview — Mania Judgement Framework, Timeline Service, Tournament Service.
+- [Mania Judgement Framework](./Mania-Judgement-Framework-English): Pluggable judgement strategy registry supporting BMS/O2Jam/EZ2AC/Malody Hot-switchable HitModes.
+- [Timeline Service](./Timeline-Service-English): Score timeline O(log n) snapshot building, caching, sub-frame correction.
+- [Tournament Service](./Tournament-Service-English): Local multi-score ghost comparison, Three-Pillar HUD / Leaderboard engine.
+
 ## Version Scope
-- This wiki mainly reflects updates released from 2026-03 to 2026-05.
+- This wiki mainly reflects updates released from 2026-07.
 - For full changelog details, check [Releases](https://github.com/SK-la/Ez2Lazer/releases).
