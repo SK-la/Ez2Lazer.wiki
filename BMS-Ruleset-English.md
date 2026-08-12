@@ -14,13 +14,19 @@ BMS UI strings follow the same language as osu! (Chinese when `CurrentUICulture`
 - `Settings -> BMS`: library paths and BMS behavior; includes **Build BMS analytics database** / `构建 BMS 分析库` and **Open BMS library path wizard** / `打开 BMS 曲库设置向导`.
 - `Settings -> Ez`: analysis/extended behavior toggles (affects xxySR and analysis visibility).
 - **Standard BMS song select (Carousel):** footer **Refresh library** only.
-- **Raja-style BMS song select:** footer **Refresh library** and **Build analytics** (same pipeline as settings).
+- **BMS song select (tables / Qwilight layout):** three panes (tables·folders·filters | chart list | detail); footer **Refresh library**, **Build analytics**, **Add table URL**, **Open tables folder**.
+
+### Difficulty tables (independent of favorites)
+- Table files live under `EzBMS/tables/` (`.bmt` or beatoraja-compatible JSON). They do **not** write osu collections and are **not** mixed with Raja `FAVORITE` SQL filters.
+- Import by dropping files into `EzBMS/tables`, or paste a table URL into the search box and tap **Add table URL**.
+- Matching uses chart **content** MD5/SHA256. After upgrading, run **Refresh library** at least once so hashes are written; missing charts show as not imported.
 
 ### Recommended Setup Order
 1. In `Settings -> BMS`, use `打开 BMS 曲库设置向导` to add one or more BMS root folders (you can also maintain the path list outside the wizard).
-2. Open any BMS song select screen and run `刷新曲库` (scan + sync metadata into Realm).
-3. Run `构建 BMS 分析库` in settings, or `构建分析库` on the Raja song select screen (updates stars, xxySR, KPS, etc.).
-4. Switch several charts and confirm loading and metrics look correct.
+2. Open any BMS song select screen and run `刷新曲库` (scan + sync metadata; also writes content hashes).
+3. Run `构建 BMS 分析库` in settings, or `构建分析库` on the dedicated song select screen (updates stars, xxySR, KPS, etc.).
+4. (Optional) Import difficulty tables, then browse **table → level → chart** in the left pane.
+5. Switch several charts and confirm loading and metrics look correct.
 
 ### Initialization Notes
 - After path changes, run `刷新曲库` again.
