@@ -18,8 +18,11 @@ BMS UI strings follow the same language as osu! (Chinese when `CurrentUICulture`
 
 ### Difficulty tables (independent of favorites)
 - Table files live under `EzBMS/tables/` (`.bmt` or beatoraja-compatible JSON). They do **not** write osu collections and are **not** mixed with Raja `FAVORITE` SQL filters.
-- Import by dropping files into `EzBMS/tables`, or paste a table URL into the search box and tap **Add table URL**.
-- Matching uses chart **content** MD5/SHA256. After upgrading, run **Refresh library** at least once so hashes are written; missing charts show as not imported.
+- Import by:
+  - **Sync built-in tables** in Settings / song select (fetches the curated SP/DP/PMS table URL catalog);
+  - dropping files into `EzBMS/tables`;
+  - or pasting a table URL into the search box and tapping **Add table URL**.
+- Matching uses chart **content** MD5/SHA256. After upgrading, run **Refresh library** at least once. Missing charts show as not imported; if the table entry has a download URL, use footer **Open download** / `D` / Enter to open the publisher page (charts are **not** redistributed).
 
 ### Recommended Setup Order
 1. In `Settings -> BMS`, use `打开 BMS 曲库设置向导` to add one or more BMS root folders (you can also maintain the path list outside the wizard).
