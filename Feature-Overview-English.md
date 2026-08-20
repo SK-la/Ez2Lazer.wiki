@@ -10,6 +10,7 @@ This page groups Ez2Lazer capabilities by feature area, so you can read docs by 
 - [Skin System](./Skin-System-English): EzPro/SBI/Ez2 and other new powerful built-in skin systems with stronger editor support, visual resource switching, and enhanced customization.
 - [Mod System](./Mod-System-English): rich key conversion, PS chart generation, special gameplay, special mechanics, chart content conversion, randomization, slice loop practice, etc.
 - [HUD Widgets](./HUD-Widgets-English): judgement statistics, score components, radar charts, dynamic sprites, offset display and many other visualization controls.
+- [Desktop Pet](./Desktop-Pet-English): fullscreen pet layer outside skins, packs of frame folders, per-scene toggles and pet.json rules.
 - [Chart Editor](./Chart-Editor-English): 18K support, timeline and interaction improvements, A-B loop mode.
 - [Judgement and Health](./Judgement-and-Health-English): HitMode/HealthMode aligned with multiple rhythm game modes, with corresponding special mechanics.
 - [Local Account](./Local-Account-English): supports local accounts, any account can use local custom avatars.
