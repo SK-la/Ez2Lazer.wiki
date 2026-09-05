@@ -75,16 +75,15 @@ Export **one folder per action**; do not dump all frames in the pack root.
 
 ## Live2D (optional)
 
-- Models and `Live2DCubismCore.dll` are **not** shipped with the client; place them under `EzResources/Pets/`.
-- Set `"renderer": "live2d"` in `pet.json` and put the model under `live2d/` (`.model3.json` or `.moc3`).
-- Copy Core to `EzResources/Pets/_cubism/Live2DCubismCore.dll` from the [Cubism SDK for Native](https://www.live2d.com/download/cubism-sdk/download-native/).
-- No whitelist or registration script. Pick the pack in settings; the status line under the dropdown reports missing Core / missing model.
+- Place the pack under `EzResources/Pets/<pack>/` with `"renderer": "live2d"` and a model under `live2d/` (`.model3.json` or `.moc3`).
+- Put the Cubism Core dynamic library under `EzResources/Pets/_cubism/<platform>/` (e.g. `win-x64/Live2DCubismCore.dll`, `linux-x64/libLive2DCubismCore.so`, `osx-arm64/libLive2DCubismCore.dylib`) from [Cubism SDK for Native](https://www.live2d.com/download/cubism-sdk/download-native/) `Core/dll`.
+- Select the pack in settings; the status line under the dropdown reports missing Core / missing model.
 - Details: [Live2D测试指南.md](https://github.com/SK-la/Ez2Lazer/blob/master/docs/Pets/Live2D测试指南.md)
-- Optional Release zip layout: [Release资源包规范.md](https://github.com/SK-la/Ez2Lazer/blob/master/docs/Pets/Release资源包规范.md)
+- Optional model zip layout: [Release资源包规范.md](https://github.com/SK-la/Ez2Lazer/blob/master/docs/Pets/Release资源包规范.md)
 
 ## FAQ
 
 - **Only coloured blocks**: Default uses placeholders when frames are missing; drop PNGs into the action folders.
 - **Nothing visible**: confirm the master toggle; default is lower-right — Alt-drag to move. It never appears in editor component lists.
 - **Click does nothing**: gameplay clicks intentionally pass through; try song select, or rely on hover.
-- **Purple Live2D placeholder**: usually missing `_cubism/Live2DCubismCore.dll`, or no model entry under `live2d/`.
+- **Purple Live2D placeholder**: usually missing Core under `_cubism/<rid>/`, or no model entry under `live2d/`.
