@@ -75,11 +75,11 @@ Export **one folder per action**; do not dump all frames in the pack root.
 
 ## Live2D (optional)
 
-- Place the pack under `EzResources/Pets/<pack>/` with `"renderer": "live2d"` and a model under `live2d/` (`.model3.json` or `.moc3`).
-- Put the Cubism Core dynamic library under `EzResources/Pets/_cubism/<platform>/` (e.g. `win-x64/Live2DCubismCore.dll`, `linux-x64/libLive2DCubismCore.so`, `osx-arm64/libLive2DCubismCore.dylib`) from [Cubism SDK for Native](https://www.live2d.com/download/cubism-sdk/download-native/) `Core/dll`.
-- Select the pack in settings; the status line under the dropdown reports missing Core / missing model.
+- Place the pack under `EzResources/Pets/<pack>/` with `"renderer": "live2d"`.
+- Cubism Core under `_cubism/<platform>/` or the SDK `Core/dll` tree.
+- **Same rules as PNG**; clips can activate stacked parameter expressions (smile/wave/jump). Template: [pet.live2d.example.json](https://github.com/SK-la/Ez2Lazer/blob/master/docs/Pets/pet.live2d.example.json)
+- Settings: optional “Live2D lip-sync to music”.
 - Details: [Live2D测试指南.md](https://github.com/SK-la/Ez2Lazer/blob/master/docs/Pets/Live2D测试指南.md)
-- Optional model zip layout: [Release资源包规范.md](https://github.com/SK-la/Ez2Lazer/blob/master/docs/Pets/Release资源包规范.md)
 
 ## FAQ
 
