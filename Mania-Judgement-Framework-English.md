@@ -25,7 +25,7 @@ The Mania Judgement Framework decouples judgement logic from the Mania ruleset's
 |---|---|---|
 | Lazer | Marv→Perf→Great→Good→... | Ez-side replica of official judgement |
 | Classic | 1st→2nd→3rd→... | Ez-side replica of official Classic |
-| EZ2AC | Kool→Cool→Good→Miss→Fail | LN: head sets quality + 16th ticks combo-only; no tail release |
+| EZ2AC | Kool→Cool→Good→Miss→Fail | LN: 16th ticks combo-only; no tail release |
 | O2Jam | Cool→Good→Bad→Miss | Pill system: consecutive hits fill pill gauge → upgrade to Perfect |
 | LR2 HD | None→P→G→Gd→B→Po→KPo | BMS asymmetric windows + empty-judge routing to KPoor |
 | IIDX HD | Same as above | Same, HD judgment windows |

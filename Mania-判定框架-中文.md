@@ -25,7 +25,7 @@ Mania 判定框架将「判定逻辑」从 Mania 规则集的计分链路中剥�
 |---|---|---|
 | Lazer | Marv→Perf→Great→Good→... | 官方判定的 Ez 侧复刻版 |
 | Classic | 1st→2nd→3rd→... | 官方 Classic 的 Ez 侧复刻版 |
-| EZ2AC | Kool→Cool→Good→Miss→Fail | LN：头定品质 + 16 分 tick 只推 combo；尾无松手判定 |
+| EZ2AC | Kool→Cool→Good→Miss→Fail | LN：16 分 tick 只推 combo；尾无松手判定 |
 | O2Jam | Cool→Good→Bad→Miss | Pill 药丸系统：连续命中积满药丸数 → 升级为 Perfect |
 | LR2 HD | None→P→G→Gd→B→Po→KPo | BMS 非对称区间 + 空判路由到 KPoor |
 | IIDX HD | 同上 | 同上，HD 判定窗 |
