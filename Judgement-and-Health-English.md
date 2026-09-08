@@ -17,6 +17,7 @@ Ez2Lazer extends both judgement (HitMode) and health (HealthMode) into switchabl
 - For BMS-style and Ez2Ac-style profiles, classic combo bonus behavior is intentionally not applied by default.
 - BMS series uses EX Score approach, see [iidx.org explanation](https://iidx.org/compendium/exscore).
 - Ez2Ac reference: [namu.wiki](https://namu.wiki/w/EZ2AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88/%ED%8C%90%EC%A0%95%EA%B3%BC%20%EC%A0%90%EC%88%98%EC%B2%B4%EA%B3%84).
+- **EZ2AC LN**: 16th ticks **combo-only** (not basic Kool/Cool counts); **no tail release**; Miss does not break combo, Fail does. Details: [Mania Judgement Framework](./Mania-Judgement-Framework-English#ez2ac-long-notes-7th-20--arcade-aligned).
 - Malody reference: [moegirl](https://mzh.moegirl.org.cn/Malody#.E5.88.86.E6.95.B0).
 - O2Jam is documented with a simplified ratio in this project context due to complex mechanics; original algorithm reference: [sina](https://games.sina.com.cn/o/z/jyt/2005-01-11/197476.shtml).
 
