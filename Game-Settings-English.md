@@ -18,6 +18,24 @@ Game Settings is the central entry point for Ez2Lazer-specific systems and behav
 - `Settings -> Audio/Graphics` for latency, framerate and rendering behavior.
 - `Settings -> Background` → background source **Pixiv follow feed** (see [Pixiv Menu Background](./Pixiv-Menu-Background-English))
 
+## Audio Output Paths (Windows)
+
+In-game tooltips only show a compact path table. Details and troubleshooting live here.
+
+| Selection | Actual output path |
+| --- | --- |
+| Default device + **Use legacy audio mode** checked | **NAudio** WASAPI **shared** (Ez default: BASS mixes, NAudio writes the device) |
+| Legacy unchecked (official “experimental” WASAPI) | **BassWasapi** **shared** (upstream path) |
+| Dropdown `Device (WASAPI Exclusive)` | **BassWasapi** **exclusive** (not NAudio) |
+| Dropdown `Device (ASIO)` | **ASIO** (Ez testing) |
+
+Notes:
+
+- The Legacy checkbox only switches between “plain device / Default” and official shared WASAPI; it does **not** change an already selected Exclusive or ASIO entry.
+- Exclusive remains BassWasapi for now. If default NAudio init fails, the game falls back to classic BASS device playback.
+- **ASIO** is still experimental. For virtual drivers (e.g. VoiceMeeter), you may need to switch to a physical output first to activate the driver, then switch back to VM. Do not assume virtual ASIO is always better than WASAPI. Try restarting the game if there is no sound.
+- ASIO sample rate / buffer / external PCM options appear only when an ASIO device is selected; see the short in-game hints on those controls.
+
 ## Turbo Mode
 Location: `Settings -> Ez -> Turbo mode`. The goal is a higher in-game frame rate, and through that, lower latency.
 
