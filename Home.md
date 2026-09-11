@@ -32,6 +32,11 @@ The features here are updated periodically, but not necessarily the latest.
   - [判定与血量参数表](./HitMode-&-HealthMode-Tables)
   - [HitResultScore 分值表](./HitResultScore-Tables-中文)
 - [BMS 规则集](./BMS-规则集-中文)
+- [架构概述](./新架构说明-中文)
+  - [Mania 判定框架](./Mania-判定框架-中文)
+  - [时间线服务](./时间线服务-中文)
+  - [角逐服务](./角逐服务-中文)
+  - [Ez Client Realm 架构](./EzClientRealm-架构-中文)
 
 ### English
 - [Feature Overview](./Feature-Overview-English)
@@ -58,7 +63,13 @@ The features here are updated periodically, but not necessarily the latest.
   - [Judgement and Health Tables](./HitMode-&-HealthMode-Tables)
   - [HitResultScore Tables](./HitResultScore-Tables-English)
 - [BMS Ruleset](./BMS-Ruleset-English)
+- [Architecture Overview](./Architecture-Overview-English)
+  - [Mania Judgement Framework](./Mania-Judgement-Framework-English)
+  - [Timeline Service](./Timeline-Service-English)
+  - [Tournament Service](./Tournament-Service-English)
+  - [Ez Client Realm](./EzClientRealm-架构-中文) (中文)
 
 ## 维护说明 / Maintenance Notes
 - 每次发版后，按功能板块更新对应页面，不再在首页堆积 changelog。
 - README 仅保留安装入口和文档索引，详细内容以 Wiki 为准。
+- 当前代码基线：上游 `2026.911.0-tachyon`；Realm 磁盘版本口径见 [Ez Client Realm 架构](./EzClientRealm-架构-中文)。

@@ -31,6 +31,7 @@
   - [Mania 判定框架](./Mania-判定框架-中文)
   - [时间线服务](./时间线服务-中文)
   - [角逐服务](./角逐服务-中文)
+  - [Ez Client Realm 架构](./EzClientRealm-架构-中文)
 
 ## English
 - [Feature Overview](./Feature-Overview-English)
@@ -63,3 +64,4 @@
   - [Mania Judgement Framework](./Mania-Judgement-Framework-English)
   - [Timeline Service](./Timeline-Service-English)
   - [Tournament Service](./Tournament-Service-English)
+  - [Ez Client Realm](./EzClientRealm-架构-中文) (中文)

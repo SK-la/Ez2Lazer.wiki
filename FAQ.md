@@ -31,19 +31,16 @@ Ez2Lazer与官方使用相同的文件夹，配置文件独立，目前使用两
 * Ez2Lazer的Release/Debug端统一使用client_XX.realm作为数据归口。
 * 如果你再想把官方数据复制到Ez2Lazer中，只能删除_XX.realm，然后重新生成，这也将丢失之前对_XX.realm中的一切改动（如成绩、记录、谱面等）。
 
-## mania-analysis_vX.sqlite是什么？ 为什么我启动Ez2Lazer后看到一个谱面分析进度条？
-Ez2Lazer配有一套独立的谱面数据分析指标，基础分析结果保存在.sqlite数据库中。
+## mania-analysis_vX.sqlite / ez-analysis 是什么？ 为什么我启动Ez2Lazer后看到一个谱面分析进度条？
+Ez2Lazer 配有独立的谱面分析指标。落点已拆分（详见 [Ez Client Realm 架构](./EzClientRealm-架构-中文)）：
 
-数据分析指标包括：
-* KPS整体的平均值/峰值。在游戏中标记AVG/MAX
-* 每个Beat小节的KPS。在游戏中显示为折线趋势图。
-* (Mania独有)xxy星级（xxySR）。在游戏中显示为🌙。
-* (Mania独有)每列的note数量，LN数量。在游戏中可以选择显示为文本（列/米/面），或胶囊图。
+* **Realm（`client.realm`）**：基线 xxySR（🌙）、基线 PP、视频/故事板 Tag 三态、Mania Skills / ChartDan 等。
+* **analysis SQLite（`ez-analysis_*.sqlite`）**：KPS 均值/峰值、按拍 KPS 折线、Mania 列/米/面统计；mod 变体 xxy/PP 走分支库。
 
 因此，为了提高使用体验和速度，请找时间耐心等待进度加载完成。
 这套机制类似于官方的星级难度算法换版/PP算法换版时的后台计算。
-* 启动程序时，加载数据库文件，如果是初次加载，则运行后台分析，建立数据库文件，通知进度条。
+* 启动程序时，加载数据库文件，如果是初次加载，则运行后台分析，建立/回填数据，通知进度条。
 * 如果已有数据库，则直接加载。
-* 在选歌界面，无mod时直接读取已有数据库（内存操作，无硬盘IO）。
-* 画面可见难度会自动重新分析，并与数据库比较，写入或更新数据库。
+* 在选歌界面，无 mod 时优先读 Realm / 已有缓存（内存操作，无硬盘 IO）。
+* 画面可见难度会自动重新分析，并与数据库比较，写入或更新。
 

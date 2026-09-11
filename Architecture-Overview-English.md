@@ -53,3 +53,7 @@ Each is independently usable:
 - **Players**: Know that switching HitMode or enabling Three-Pillar comparison is backed by independent services, not scattered file changes
 - **Skin creators**: Tournament HUD components (Three-Pillar, Leaderboard) are adjustable in the skin editor like regular HUDs
 - **Mod developers**: New judgement modes just register with `ManiaJudgementRegistry`; new timeline data sources just bridge to `EzScoreTimelineBridge`
+
+## Related
+
+- [Ez Client Realm architecture](./EzClientRealm-架构-中文) (中文): single-file Realm extension, dual schema versions, Skills/analysis placement

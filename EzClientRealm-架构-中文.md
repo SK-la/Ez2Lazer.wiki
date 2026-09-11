@@ -14,11 +14,13 @@
 
 | 名称 | 示例 | 何时变化 |
 |------|------|----------|
-| **`RealmAccess.schema_version`** | `51` | 与 ppy 上游一致（变量名不改）；**仅**合并上游时更新 |
-| **`RealmAccess.EZ_REALM_SCHEMA_VERSION`** | `5` | Ez 专用；每次 Ez 加持久化字段时 +1 + `applyEzMigrationsForVersion` |
-| **磁盘 Realm 版本号** | `51005`（= schema_version×1000+EZ） | Realm SDK 写入 |
+| **`RealmAccess.schema_version`** | `52` | 与 ppy 上游一致（变量名不改）；**仅**合并上游时更新 |
+| **`RealmAccess.EZ_REALM_SCHEMA_VERSION`** | `10` | Ez 专用；每次 Ez 加持久化字段时 +1 + `applyEzMigrationsForVersion` |
+| **磁盘 Realm 版本号** | `52010`（= schema_version×1000+EZ） | Realm SDK 写入 |
 
 加字段但不提高 `EZ_REALM_SCHEMA_VERSION` → **禁止**（Realm 无法打开）。
+
+当前上游对齐标签：`2026.911.0-tachyon`（含上游 `schema_version` 52 / `RealmOnlineAsset`）。
 
 ## 数据落点（混合）
 
@@ -28,8 +30,10 @@
 | Tag | **`BeatmapInfo.HasVideo?` / `HasStoryboard?`**（`null=未计算`） |
 | 基线 xxySR | **`BeatmapInfo.XxyStarRating`**（Step 2b，已完成）；勿占用 `StarRating` |
 | 基线 PP（满分） | **`BeatmapInfo.PerformancePoints`**（Step 2c）；`BeatmapUpdater` 写入 |
+| Mania Skills / ChartDan | **`EzBeatmapChartSkillInfo` / `EzBeatmapChartDan` / `EzPlayerDanSkillsetValue` 等**（Ez v8–v10）；选歌 DualPanel / 雷达只读 Realm |
 | mod 变体 xxy / PP / SongsBranch | **分支 SQLite** |
 | kps_avg/max、kps_list、KPC | **主 analysis SQLite v7**（`ez-analysis_v7.sqlite`；仅 kps + mania 列统计） |
+| Dan clear / axis play 证据 | **`ez-local-profile.sqlite`**（与 Realm 技能摘要配合；非第二份 `client.realm`） |
 
 Tag / xxySR **不走** `BeatmapDifficultyCache`；对齐 **`BeatmapUpdater` 写 `BeatmapInfo`** + UI 直读（同 `StarRating`）。`EzAnalysisCache` 瘦身后只负责 kps/KPC 与 mod 动态重算。
 
@@ -69,8 +73,9 @@ flowchart TB
 3. **Step 2b**（已完成）：`XxyStarRating` → `BeatmapInfo`；Carousel/Panel 直读；排序/分组 **xxy SR** 下拉项；**Ez分析过滤** 仅切换分支 sqlite xxy。
 4. **Step 2c**（已完成）：`PerformancePoints` → `BeatmapInfo`；主 analysis sqlite **停写停读** 基线 PP；分支库保留 mod PP。
 5. **Step 3**（进行中）：`BackgroundDataStoreProcessor` 启动按需回填 tag/xxy/PP 到 Realm（字段级补算、分批执行）；analysis 主库 **停写停读** tag、基线 xxy、基线 PP。
-6. **持续**：主 analysis SQLite v7 留 kps/KPC/mania 列统计；mod 分支 xxy/PP 留分支库。
-7. **另立项**：同步工具。
+6. **Skills（已落地）**：Ez v8–v10 写入 ChartSkill / ChartDan / PlayerDan skillset；选歌 DualPanel 与雷达以 Realm 只读为主，重算走 Local Profile。
+7. **持续**：主 analysis SQLite v7 留 kps/KPC/mania 列统计；mod 分支 xxy/PP 留分支库。
+8. **另立项**：同步工具。
 
 ## 版本
 
@@ -80,3 +85,6 @@ flowchart TB
 | 2026-05-26 | **更正**：单文件扩展，取消「双 .realm 运行时」方案 |
 | 2026-05-27 | 主 sqlite v7：移除 tag/xxy/PP 列；自 v6 迁移 kps 数据 |
 | 2026-05-27 | Tag 改为 `bool?` 三态；本地优先补算 + 在线仅当前选中谱集轻量补全（限流） |
+| 2026-07 | 上游 `schema_version` → `52`（`RealmOnlineAsset`） |
+| 2026-09 | Ez v6–v10：Ruleset xxy 版本戳、外部托管路径规范化、Mania Skills / typed ChartSkill / ChartDan |
+| 2026-09-11 | 合并上游 `2026.911.0-tachyon`；磁盘版本口径 `52010` |

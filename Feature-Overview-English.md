@@ -30,7 +30,9 @@ This page groups Ez2Lazer capabilities by feature area, so you can read docs by 
 - [Mania Judgement Framework](./Mania-Judgement-Framework-English): Pluggable judgement strategy registry supporting BMS/O2Jam/EZ2AC/Malody Hot-switchable HitModes.
 - [Timeline Service](./Timeline-Service-English): Score timeline O(log n) snapshot building, caching, sub-frame correction.
 - [Tournament Service](./Tournament-Service-English): Local multi-score ghost comparison, Three-Pillar HUD / Leaderboard engine.
+- [Ez Client Realm architecture](./EzClientRealm-架构-中文) (中文): single-file `client.realm` extension, dual schema versions, and data placement.
 
 ## Version Scope
-- This wiki mainly reflects updates released from 2026-07.
+- Current code base merges upstream `2026.911.0-tachyon` (includes .NET 10).
+- Docs are maintained by feature area, not as a chronological changelog dump; Realm version numbers live in [Ez Client Realm architecture](./EzClientRealm-架构-中文).
 - For full changelog details, check [Releases](https://github.com/SK-la/Ez2Lazer/releases).
