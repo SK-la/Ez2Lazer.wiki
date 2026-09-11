@@ -36,6 +36,7 @@ Ez2Lazer 配有独立的谱面分析指标。落点已拆分（详见 [Ez Client
 
 * **Realm（`client.realm`）**：基线 xxySR（🌙）、基线 PP、视频/故事板 Tag 三态、Mania Skills / ChartDan 等。
 * **analysis SQLite（`ez-analysis_*.sqlite`）**：KPS 均值/峰值、按拍 KPS 折线、Mania 列/米/面统计；mod 变体 xxy/PP 走分支库。
+* **Local Profile SQLite（`ez-local-profile.sqlite`）**：Skills 的单局轴证据与 dan clear 证据（与 Realm 技能摘要配合）。玩家面说明见 [Mania 技能系统](./Mania-技能系统-中文)。
 
 因此，为了提高使用体验和速度，请找时间耐心等待进度加载完成。
 这套机制类似于官方的星级难度算法换版/PP算法换版时的后台计算。

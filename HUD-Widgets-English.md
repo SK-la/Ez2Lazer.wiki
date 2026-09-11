@@ -43,8 +43,14 @@ These include both general-purpose components and Mania-specific components.
     - Metadata mode: BPM, Star Rating, CS, OD, HP, AR
     - Xxy mode: Mania-specific, based on XxySR star rating algorithm, displaying difficulty coefficients. Bracket represents standard difficulty coefficient, indicating difficulty distribution uniformity.
     - PS mode: Mania-specific, based on PS Key Mod algorithm, displaying key type coefficients from the PS Key Mod concept, with both relative and absolute values (relative value converted to coefficient × xxySR star rating).
+    - **Skill mode**: Mania-specific player SSR / pattern axes (distinct from Xxy/PS; see [Mania Skills System](./Mania-Skills-System-English))
     - Configurable background and axis line colors
     - Supports display in both song select and gameplay
+
+- **EzHUDDanDualPanel**: Mania dan DualPanel
+    - RC | LN side headlines + skillset tiles (jack/tech/speed/…)
+    - Shared by song-select analysis wedge and HUD; chart ChartDan is Realm read-only
+    - Empty tiles are often under clear quorum (&lt; 4); see the skills page
 
 - **EzHUDSpritePlus**: Enhanced sprite component
     - Supports dynamic resource loading

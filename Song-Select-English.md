@@ -16,9 +16,11 @@ Song Select in Ez2Lazer is not only used for selecting charts, but also serves a
   - Can implement whitelist and blacklist functionality
   - Can batch hide and batch delete charts.
 - Ez analysis component supports radar charts, KPS curves, per-column note count statistics.
+- Song-select wedge hosts **DualPanel** and radar **Skill** mode; panels can show **ChartDan** chips. See [Mania Skills System](./Mania-Skills-System-English).
 - Displays storyboard availability, video background availability, and user tags.
 
 ## Notes
-- Analysis results depend on sqlite background processing; it is recommended to wait for completion during first load.
+- Analysis results depend on sqlite / Realm background processing; it is recommended to wait for completion during first load.
+- Skills (SSR / DualPanel) need a manual recompute from Experimental / Local Profile settings; song select only reads existing results.
 - In Ez settings, there are two settings: after enabling Ez recalculation, Mod calculation results will be used. When sqlite switch is off, it will use memory calculation entirely, which may have performance issues.
 - Estimated scores or real-time statistics may differ from final settlement values; this is a design choice trading accuracy for speed.

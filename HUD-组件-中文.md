@@ -43,8 +43,14 @@
     - Metadate模式：BPM、星级、CS、OD、HP、AR
     - Xxy模式：Mania专用，基于 XxySR星级 算法，显示其中的难度系数。其中Bracket指代标准难度系数，可以表示难度分布的均匀度。
     - PS模式：Mania专用，基于 PS 键型Mod 算法，显示PS键型Mod概念的键型系数，并具有相对值和绝对值(相对值转系数 × xxySR星级)两种模式。
+    - **Skill 模式**：Mania 专用，显示玩家 SSR / 图案技能轴（与 Xxy/PS 不同；详见 [Mania 技能系统](./Mania-技能系统-中文)）
     - 可配置背景色和轴线颜色
     - 支持选曲界面和游戏内显示
+
+- **EzHUDDanDualPanel**: Mania 段位 DualPanel
+    - RC | LN 双侧段位标题 + skillset 格（jack/tech/speed/…）
+    - 选歌分析楔形与 HUD 共用；图侧 ChartDan 只读 Realm
+    - 格为空常因 clear quorum（&lt; 4），见技能系统专页
 
 - **EzHUDSpritePlus**: 增强精灵组件
     - 支持动态资源加载

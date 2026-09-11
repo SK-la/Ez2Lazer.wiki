@@ -30,7 +30,7 @@
 | Tag | **`BeatmapInfo.HasVideo?` / `HasStoryboard?`**（`null=未计算`） |
 | 基线 xxySR | **`BeatmapInfo.XxyStarRating`**（Step 2b，已完成）；勿占用 `StarRating` |
 | 基线 PP（满分） | **`BeatmapInfo.PerformancePoints`**（Step 2c）；`BeatmapUpdater` 写入 |
-| Mania Skills / ChartDan | **`EzBeatmapChartSkillInfo` / `EzBeatmapChartDan` / `EzPlayerDanSkillsetValue` 等**（Ez v8–v10）；选歌 DualPanel / 雷达只读 Realm |
+| Mania Skills / ChartDan | **`EzBeatmapChartSkillInfo` / `EzBeatmapChartDan` / `EzPlayerDanSkillsetValue` 等**（Ez v8–v10）；选歌 DualPanel / 雷达只读 Realm。玩家面见 [Mania 技能系统](./Mania-技能系统-中文) |
 | mod 变体 xxy / PP / SongsBranch | **分支 SQLite** |
 | kps_avg/max、kps_list、KPC | **主 analysis SQLite v7**（`ez-analysis_v7.sqlite`；仅 kps + mania 列统计） |
 | Dan clear / axis play 证据 | **`ez-local-profile.sqlite`**（与 Realm 技能摘要配合；非第二份 `client.realm`） |
@@ -73,7 +73,7 @@ flowchart TB
 3. **Step 2b**（已完成）：`XxyStarRating` → `BeatmapInfo`；Carousel/Panel 直读；排序/分组 **xxy SR** 下拉项；**Ez分析过滤** 仅切换分支 sqlite xxy。
 4. **Step 2c**（已完成）：`PerformancePoints` → `BeatmapInfo`；主 analysis sqlite **停写停读** 基线 PP；分支库保留 mod PP。
 5. **Step 3**（进行中）：`BackgroundDataStoreProcessor` 启动按需回填 tag/xxy/PP 到 Realm（字段级补算、分批执行）；analysis 主库 **停写停读** tag、基线 xxy、基线 PP。
-6. **Skills（已落地）**：Ez v8–v10 写入 ChartSkill / ChartDan / PlayerDan skillset；选歌 DualPanel 与雷达以 Realm 只读为主，重算走 Local Profile。
+6. **Skills（已落地）**：Ez v8–v10 写入 ChartSkill / ChartDan / PlayerDan skillset；选歌 DualPanel 与雷达以 Realm 只读为主，重算走 Local Profile。详见 [Mania 技能系统](./Mania-技能系统-中文)。
 7. **持续**：主 analysis SQLite v7 留 kps/KPC/mania 列统计；mod 分支 xxy/PP 留分支库。
 8. **另立项**：同步工具。
 

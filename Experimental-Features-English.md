@@ -20,6 +20,12 @@ Helps developers and advanced users track and analyze audio/input latency issues
 
 Provides detailed monitoring of the internal game clock for diagnosing performance issues and synchronization anomalies.
 
+### Local Profile / Mania Skills recompute
+
+Experimental settings can trigger Local Profile Skills **recompute** (`ComputeAsync`): aggregate scores → SSR / clear evidence → DualPanel skillsets.
+
+Song-select DualPanel and radar Skill mode are read-only; recompute starts here. See [Mania Skills System](./Mania-Skills-System-English).
+
 ## How to Enable
 
 These features are disabled by default and need to be manually enabled in the advanced options of settings.

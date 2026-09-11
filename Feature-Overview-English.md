@@ -10,6 +10,7 @@ This page groups Ez2Lazer capabilities by feature area, so you can read docs by 
 - [Skin System](./Skin-System-English): EzPro/SBI/Ez2 and other new powerful built-in skin systems with stronger editor support, visual resource switching, and enhanced customization.
 - [Mod System](./Mod-System-English): rich key conversion, PS chart generation, special gameplay, special mechanics, chart content conversion, randomization, slice loop practice, etc.
 - [HUD Widgets](./HUD-Widgets-English): judgement statistics, score components, radar charts, dynamic sprites, offset display and many other visualization controls.
+- [Mania Skills System](./Mania-Skills-System-English): local SSR / CSI / ChartDan / DualPanel skill portrait in song select and Local Profile.
 - [Desktop Pet](./Desktop-Pet-English): fullscreen pet layer outside skins, packs of frame folders, per-scene toggles and pet.json rules.
 - [Chart Editor](./Chart-Editor-English): 18K support, timeline and interaction improvements, A-B loop mode.
 - [Judgement and Health](./Judgement-and-Health-English): HitMode/HealthMode aligned with multiple rhythm game modes, with corresponding special mechanics.
@@ -31,6 +32,7 @@ This page groups Ez2Lazer capabilities by feature area, so you can read docs by 
 - [Timeline Service](./Timeline-Service-English): Score timeline O(log n) snapshot building, caching, sub-frame correction.
 - [Tournament Service](./Tournament-Service-English): Local multi-score ghost comparison, Three-Pillar HUD / Leaderboard engine.
 - [Ez Client Realm architecture](./EzClientRealm-架构-中文) (中文): single-file `client.realm` extension, dual schema versions, and data placement.
+- [Mania Skills System](./Mania-Skills-System-English): SSR / CSI / ChartDan / DualPanel player surface and storage.
 
 ## Version Scope
 - Current code base merges upstream `2026.911.0-tachyon` (includes .NET 10).

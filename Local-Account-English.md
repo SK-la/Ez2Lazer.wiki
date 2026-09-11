@@ -21,3 +21,4 @@ Select local account mode in the settings interface to enable local features.
 
 - Local account data is only saved on the current device
 - For cross-device synchronization, please use the online account system
+- Unrelated to **Local Profile / Mania Skills**: local account is offline identity; skill recompute is documented in [Mania Skills System](./Mania-Skills-System-English).

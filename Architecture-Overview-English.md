@@ -57,3 +57,4 @@ Each is independently usable:
 ## Related
 
 - [Ez Client Realm architecture](./EzClientRealm-架构-中文) (中文): single-file Realm extension, dual schema versions, Skills/analysis placement
+- [Mania Skills System](./Mania-Skills-System-English): SSR / CSI / ChartDan / DualPanel player surface
