@@ -153,7 +153,7 @@
 对。Xxy / Bracket / PS 看谱面难度结构；Skill 看 **RC skill** 浮点（玩家 SSR / 图案评分）。**LN skill 结构雷达**尚未上线。
 
 **DualPanel LN 侧没有段位图？**
-谱面 **LN dan** 来自 ChartDan 半栏：写入条件为 hold 物件数 **&gt; 100**，**或** holdRatio 达到 hub 比例（非 7K **0.45** / 7K **0.375**）。`hold_count` 随 MSD 写入；ChartDan 重算优先读 MSD，旧 MSD 缺 count 且比例未过线时会临时加载谱面补算。RC 半栏可同时写入（Ez 不互斥）。DualPanel **不再二次门限**——没有存下来的 `LnLabel` 就不显示。旧库需跑 **数据维护 → Realm ChartDan**（或 DualPanel CSI+Dan）补算；若仍缺 `hold_count`，可再跑一次 **Realm MSD** 后重算 ChartDan。玩家侧 LN dan 仍要 Local Profile Skills 重算。LN 列 Rating 显示 `LnRawDan`（有则），不复用 RC Overall。
+谱面 **LN dan** 来自 ChartDan 半栏：写入条件为 hold 物件数 **&gt; 100**（用与选歌 `ln&gt;` 相同的 Realm 字段 `BeatmapInfo.EndTimeObjectCount`），**或** holdRatio 达到 hub 比例（非 7K **0.45** / 7K **0.375**）。不另存 MSD `hold_count`。RC 半栏可同时写入（Ez 不互斥）。DualPanel **不再二次门限**——没有存下来的 `LnLabel` 就不显示。旧库需跑 **数据维护 → Realm ChartDan**（或 DualPanel CSI+Dan）补算。玩家侧 LN dan 仍要 Local Profile Skills 重算。LN 列 Rating 显示 `LnRawDan`（有则），不复用 RC Overall。
 
 **和「本地账户」有什么关系？**  
 无关。[本地账户](./本地账户-中文) 是离线登录；Local Profile Skills 是成绩技能重算与展示。
