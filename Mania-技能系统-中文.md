@@ -20,7 +20,7 @@
 |------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
 | 选歌左侧 **<font color=skyblue>Ez分析</font>** | 里面展示了 雷达图 和 段位面板。（这两个组件也可以在HUD中找到）<br/>在下拉栏中切换数据源到 **<font color=skyblue>Skill</font>**，并搭配 <font color=skyblue>Player</font> 名选择追踪的玩家档案 |
 | HUD / **EzRadar (雷达图)**                  | 模式含 Metadata / Key Pattern / Xxy / **<font color=skyblue>Skill</font>**                                                                  |
-| HUD / **DualPanel (双栏段位)**               | 一侧 **RC dan**、一侧 **LN dan**：侧标题是段位图，格子名是 **danskill**（标签常驻；谱面 LN 段位图需 hold 物件数 &gt; 100）                                      |
+| HUD / **DualPanel (双栏段位)**               | 一侧 **RC dan**、一侧 **LN dan**：侧标题是段位图，格子名是 **danskill**（**第一列格名始终显示**；谱面 LN 段位图需 hold 物件数 &gt; 100）                                      |
 | 谱面卡左侧的 **谱面段位标签（ChartDan）**              | 当前谱面的 nomod 段位估计（只读已算好的结果） 、键型标签、Rating                                                                                                  |
 | **Local Profile → Track → Skills**       | **键位芯片**切换 key（跟 UI，不跟选歌曲面）；技能雷达、双栏面板、SSR 条、过关（Clear）列表                                                                                                         |
 
@@ -86,7 +86,7 @@
 | **4K RC**      | jack / tech / speed / stamina              |
 | **6/7/8K RC**  | jack / tech / speed / stream               |
 | **7K LN**      | lngeneral / lntech / lninverse / lnrelease |
-| **4K / 6K LN** | **没有** skillset 格（只显示侧汇总段位）                |
+| **4K / 6K LN** | 布局仍显示 lngeneral / lntech / lninverse / lnrelease **格名**（第一列常驻）；段位图/归档仍主要在 7K 有证据时亮 |
 
 ### 4K 与 6/7/8K 的直觉差异
 
