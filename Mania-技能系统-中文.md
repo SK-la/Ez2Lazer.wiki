@@ -4,101 +4,125 @@
 
 ## 这是什么
 
-本机 **osu!mania 技能画像**：用 Mina / Etterna 风格的 SSR、谱面结构标签（CSI）和段位证据分桶，在选歌、HUD 与 Local Profile 里展示。
+本地的 **osu!mania 技能树**：根据你玩过的成绩，估出「你擅长什么键型、大概什么段位」，并在选歌、HUD、本地个人档案 里展示。
 
-算法分桶与 [mania-hub](https://mania-tracker.com) 的 player-skills **对齐**，但全部在本地计算与存储，不依赖联网排行。
+算法思路与 [mania-hub](https://mania-tracker.com) 的 player-skills **对齐**，但全部在本地计算与存储，全程不使用联网数据。
 
-> **易混**：这不是 xxy 星级（🌙）、也不是官方 Star Rating。HUD 雷达里的 **Xxy / PS** 模式属于谱面分析；**Skill** 模式才是本系统的玩家 SSR / 图案轴。
+> **易混**：HUD 雷达里的数据源中， **XxySR / PS** 看的是谱面难度结构，属Ez端特有；切到 **Skill** 才是本系统的玩家技能。
+> 
+> Skill 雷达中默认展示 Player 和 Beatmap 两个向量的对比，玩家为绿色，谱面为黄色。数据源为 MSD 。
 
 ## 玩家在哪里看到
 
-| 位置 | 内容 |
-|------|------|
-| 选歌 **Ez 分析楔形** | **DualPanel**（RC \| LN 段位 + skillset 格）+ 雷达可切 **Skill** |
-| HUD **EzHUDRadarPanel** | 模式含 Metadata / Key Pattern / Xxy / **Skill** |
-| HUD / 楔形 **EzHUDDanDualPanel** | 左右（或上下）RC 与 LN：侧标题段位 + jack/tech/speed/… 格 |
-| 选歌面板 **ChartDan 标签** | 当前谱面的 nomod ChartDan（只读已算结果） |
-| **Local Profile → Track → Skills** | 键位切换、Skills 雷达、DualPanel、SSR 条、Clear 列表 |
+| 位置                                       | 你会看到什么                                                                                                                                   |
+|------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| 选歌左侧 **<font color=skyblue>Ez分析</font>** | 里面展示了 雷达图 和 段位面板。（这两个组件也可以在HUD中找到）<br/>在下拉栏中切换数据源到 **<font color=skyblue>Skill</font>**，并搭配 <font color=skyblue>Player</font> 名选择追踪的玩家档案 |
+| HUD / **EzRadar (雷达图)**                  | 模式含 Metadata / Key Pattern / Xxy / **<font color=skyblue>Skill</font>**                                                                  |
+| HUD / **DualPanel (双栏段位)**               | 一侧 RC、一侧 LN：标题是段位，格子是 jack / tech / speed 等技能方向                                                                                          |
+| 谱面卡左侧的 **谱面段位标签（ChartDan）**              | 当前谱面的 nomod 段位估计（只读已算好的结果） 、键型标签、Rating                                                                                                  |
+| **Local Profile → Track → Skills**       | 键位切换、技能雷达、双栏面板、SSR 条、过关（Clear）列表                                                                                                         |
 
-选歌侧重「这张图的 ChartDan + 你的 skillset」；Local Profile 侧重「重算后的完整玩家画像」。
+选歌侧重「这张图大概什么段位 + 你对应方向的水平」；Local Profile 侧重「重算后的完整玩家画像」。
 
-## 核心概念
+### 界面示意
 
-### SSR（玩家技能）
+![选歌：分析楔形 + DualPanel + ChartDan 标签](./images/Wedge-EzAnalysis.png)
 
-- 每局成绩 → Mina 向量 → 聚合写入玩家 SSR。
-- **4K Skill 雷达**：Stream / Jumpstream / Handstream / Stamina / Jack / Chordjack / Tech 等轴（显示门槛约 `value ≥ 1`）。
-- **6/7/8K Skill 雷达**：多用 **图案评分**（Overall SSR × 谱面 CSI patterns）；轴数量可随键位变化，属正常现象。
+*图 1 · 选歌楔形：双栏段位面板、谱面段位标签、雷达 Skill 模式入口*
 
-### CSI（Chart Skill Info）
+![HUD：雷达 Skill 模式](./images/EzHUDRadarPanel-Skill.png)
 
-- 谱面结构标签与簇（patterns、JackDemand、LeoBlack clusters 等）。
-- 用来决定「哪张过关图」归档进 DualPanel 的 jack / tech / speed / … 格。
-- **不是** xxy 星级。
+*图 2 · 游玩 HUD：雷达切到 Skill，显示玩家各图案轴*
 
-### ChartDan
+![Local Profile → Entry](./images/LocalProfile-Entry.png)
+![Local Profile → Track → Skills](./images/LocalProfile-TrackScreen.png)
 
-- 谱面段位估计：优先 **xxySR → Sunny 区间表**，否则用 MSD Overall；族信息仍可来自 MSD。
-- 选歌热路径 **只读 Realm**，不在切歌时现场跑 Mina。
+*图 3 · Local Profile：键位芯片、雷达、DualPanel、SSR 与 Clear 列表*
 
-### DualPanel skillset 格
+![设置：Local Profile 重算 / 数据维护](./images/SkillsCompute-SettingsEntry.png)
 
-| 键位 × 侧 | 格 |
-|-----------|-----|
-| **4K RC** | jack / tech / speed / stamina |
-| **6/7/8K RC** | jack / tech / speed / stream |
-| **7K LN** | lngeneral / lntech / lninverse / lnrelease |
-| **4K / 6K LN** | **无** skillset 格（仅侧汇总段位） |
+*图 4 · 设置入口：玩家技能重算，以及 Realm MSD / CSI / ChartDan 等维护目标*
 
-归档规则（与 hub 对齐，摘要）：
+## 术语与缩写
 
-- **4K jack**：本局 SSR 顶轴 ∈ {JackSpeed, Chordjack}，或 CSI `chordjack` / `speedjack`，或 `JackDemand`。
-- **4K tech / speed / stamina**：Mina 轴 argmax（含 stamina / handstream 等特例）。
-- **6/7K speed**：**仅** CSI 标签 `delay`（分数门槛 0.25）。
-- **6/7K jack / tech / stream**：CSI 标签（有 clusters 时一并参与）。
+正文后文会直接用这些词。先集中看一遍即可；细节不必一次记全。
 
-### Clear quorum（格为何是空的）
+| 术语 / 缩写                        | 白话                                                                                               |
+|--------------------------------|--------------------------------------------------------------------------------------------------|
+| **SSR**（Skillset Rating）       | **玩家**在各图案方向上的水平分数。每局成绩先拆成向量，再聚合成你的画像。来自 Mina / Etterna 传统。                                      |
+| **Overall**                    | SSR / MSD 向量里的「总难度」那一轴，不是单独另一套系统。谱面段位在缺 xxy 时也会参考 MSD 的 Overall。                                 |
+| **MSD**（Mina Skill Difficulty） | **谱面**侧的 Mina 难度向量（各图案轴 + Overall 等）。后台算好后写入 Realm，供 ChartDan、部分 6/7/8K 图案评分使用。                  |
+| **CSI**（Chart Skill Info）      | **谱面结构信息**：这张图偏 jack / delay / tech 等标签与簇。用来决定「某次过关该归档进 DualPanel 的哪一格」。**不是** xxy 星级。           |
+| **ChartDan**                   | **谱面段位估计**（这张图大概几段）。优先用基线 **xxySR → Sunny 区间表**；没有可用 xxy 时退到 MSD Overall。选歌热路径只读已缓存结果，不会切歌就现场重跑。 |
+| **DualPanel**                  | 选歌/HUD 上的 **双栏段位面板**：左（或上）RC、右（或下）LN；侧标题是段位，格子是技能方向（skillset）。                                   |
+| **skillset / 格**               | DualPanel 上的小格，如 jack、tech、speed、stamina、stream，以及 7K LN 的 lngeneral 等。表示「过关证据归档到的技能方向」。         |
+| **分桶 / 归档（filing）**            | 把一次过关归进某一个 skillset 格的规则。与 mania-hub 对齐；玩家文档不必抠实现细节。                                             |
+| **Clear**                      | 计入证据的过关成绩（用于段位侧标题与各格）。                                                                           |
+| **Clear quorum（满员门槛）**         | 某格要 **亮出来**，该方向的主归档过关数至少要达到 **4**。不到 4 就空着——这是预期，不是 UI 坏了。                                       |
+| **RC / LN**                    | Regular Clear（偏非 LN / 常规面）与 Long Note 侧。DualPanel 两侧分别汇总。                                        |
+| **Mina / Etterna**             | 本系统 SSR、MSD 所沿用的难度与技能传统（开源 MinaCalc 等）。                                                          |
+| **xxy / xxySR / 🌙**           | 另一套谱面星级分析，雷达里的 Xxy 模式。ChartDan **可以读**基线 xxy，但 Skill 雷达本身不是 xxy。                                 |
+| **Local Profile**              | 本机玩家档案页；**Track → Skills** 看完整技能画像。玩家侧 SSR / DualPanel **写入**发生在这里的重算，不是选歌按钮。                    |
+| **BDSP**（后台数据任务）               | 启动后后台补算缺失的 MSD、CSI、ChartDan 等。玩家一般只需知道「缺数据时后台会慢慢填」，不必记缩写。                                        |
 
-某格 **primary** 归档 clear 数 **&lt; 4**（`CLEAR_QUORUM`）时 **不亮格**。这是合法空位，不是 UI 接线错误。
+### DualPanel 各键位有哪些格
 
-常见例子：4K jack、6/7K speed（delay 过关太少）经常因此为空。
+| 键位 × 侧         | 格子                                         |
+|----------------|--------------------------------------------|
+| **4K RC**      | jack / tech / speed / stamina              |
+| **6/7/8K RC**  | jack / tech / speed / stream               |
+| **7K LN**      | lngeneral / lntech / lninverse / lnrelease |
+| **4K / 6K LN** | **没有** skillset 格（只显示侧汇总段位）                |
 
-侧标题段位另有 clear 窗口（`CLEAR_WINDOW = 20`）与 skillset 折叠规则。
+### 4K 与 6/7/8K 的直觉差异
 
-## 4K 与 6/7/8K 差异
+|                     | 4K                  | 6/7/8K                                      |
+|---------------------|---------------------|---------------------------------------------|
+| Skill 雷达            | 直接用 Mina 玩家 SSR 各轴  | 多用「图案评分」（总体 SSR × 谱面 CSI 图案权重）；轴数量可随键位变，属正常 |
+| DualPanel 的 speed 格 | 偏 Stream 一类 Mina 结果 | 主要靠 CSI 的 **delay** 标签过关                    |
+| DualPanel 的 jack 格  | Mina jack 相关轴 / 标签  | CSI 的 jack 类标签等                             |
 
-| | 4K | 6/7/8K |
-|--|----|--------|
-| Skill 雷达 | Mina SSR 轴 | 图案轴 `player_pattern.*`（轴数可变） |
-| DualPanel speed | Mina Stream 相关桶 | **delay** 标签 |
-| DualPanel jack | Mina jack 轴 / 标签 / JackDemand | CSI jack 等 |
+某格一直空：先看该方向过关是否够 4 次。例如 4K jack、6/7K speed（delay 过关少）经常因此为空。
 
-## 数据落点
+## 数据落在哪、对应哪次重算
 
-详见 [Ez Client Realm 架构](./EzClientRealm-架构-中文)。摘要：
+详细文件模型见 [Ez Client Realm 架构](./EzClientRealm-架构-中文)。这里只回答：**我在设置里点哪个，才会动到技能系统的哪一块。**
 
-| 数据 | 落点 |
-|------|------|
-| CSI / ChartDan / 玩家 SSR·pattern / dan skillset 缓存 | **`client.realm`**（Ez v8–v10） |
-| 单局轴证据、dan clear 证据 | **`ez-local-profile.sqlite`** |
-| 基线 xxy / Tag / 基线 PP | Realm `BeatmapInfo`（ChartDan 可读 xxy） |
-| KPS / 列统计 | `ez-analysis_*.sqlite`（**不含** Skills） |
+### 两套入口（不要混）
 
-UI **只经 `EzSkillProvider` 读**。选歌 DualPanel **图侧只读**；玩家 skillset **写**发生在 Local Profile 重算。
+| 入口                            | 路径（大致）                                         | 管什么                                                        |
+|-------------------------------|------------------------------------------------|------------------------------------------------------------|
+| **Local Profile / Skills 重算** | 设置 → 试验功能（或 Local Profile 相关）→ 选用户名后重算         | **玩家侧**：成绩聚合 → SSR → 过关证据 → DualPanel 各格。选歌界面 **没有** 这个按钮。 |
+| **数据维护**                      | 设置 → Ez → **数据维护**（选目标 → 执行；可选「补算缺失」或「强制全部重算」） | **谱面侧缓存**与其它分析库：MSD、CSI、ChartDan、xxy、Tag、KPS 等。            |
 
-## 如何重算
+启动时后台也会 **自动补算缺失** 的 Realm 项（MSD / CSI / ChartDan 等）；数据维护里的「强制全部重算」会先清再算，适合版本升级或结果明显不对时。
 
-1. 打开 **设置 → 试验功能 / Local Profile** 相关入口，选择用户名后执行 Skills / Local Profile **重算**（`ComputeAsync`）。
-2. 流水线：成绩聚合 → SSR / axis 证据 → dan clears → `RefreshDanSkillsets`。
-3. CSI 版本升高后，需要 **再跑一次** 重算，DualPanel 才会吃到新标签。
-4. ChartDan 可由后台分析 / MSD 任务回填；未算完时图侧可能暂时为空。
+### 技能相关：数据 ↔ 维护目标
 
-选歌界面本身 **没有** 重算按钮，只展示已有结果。
+| 你看到的 / 关心的               | 主要存在哪                                                              | 对应维护或重算                                                    |
+|--------------------------|--------------------------------------------------------------------|------------------------------------------------------------|
+| 谱面 MSD 向量（各轴、Overall）    | `client.realm`                                                     | 数据维护 → **Realm MSD**；启动后台也会补缺失                             |
+| 谱面结构标签 CSI               | `client.realm`                                                     | 数据维护 → **Realm ChartSkillInfo**（通常在 MSD 之后批量补）             |
+| 谱面段位 ChartDan            | `client.realm`                                                     | 数据维护 → **Realm ChartDan**；算 MSD 成功时也可能顺带写入。依赖可用的 xxy 或 MSD |
+| 玩家 SSR、图案评分、DualPanel 各格 | 摘要在 `client.realm`；单局轴证据 / Clear 证据在 **`ez-local-profile.sqlite`** | **仅** Local Profile / Skills **重算**（不是 Realm MSD 下拉项）      |
+| 基线 xxy（🌙，ChartDan 优先读）  | `client.realm` 的谱面字段                                               | 数据维护 → **Realm Xxy 星级**                                    |
+| 视频/故事板 Tag 等             | `client.realm`                                                     | 数据维护 → **Realm Tag**（与 Skills 无直接关系）                       |
+| 基线 PP                    | `client.realm`                                                     | 数据维护 → **Realm PP**（与 Skills 无直接关系）                        |
+| KPS / 列统计（选歌折线等）         | `ez-analysis_*.sqlite`                                             | 数据维护 → **SQLite 主库 kps/KPC**（**不属于** Skills）               |
+| 分支曲库预计算 xxy/PP           | 分支 sqlite                                                          | 数据维护 → **SQLite 分支曲库 xxy/PP**（**不属于** Skills）              |
+
+> CSI 算法版本升高后：谱面 CSI 会由后台 / **Realm ChartSkillInfo** 更新；玩家 DualPanel 要吃到新标签，还需再跑一次 **Local Profile 重算**。
+
+### 读与写（玩家向）
+
+- 选歌 DualPanel、雷达 Skill、ChartDan 标签：**只读已经算好的结果**。
+- 图侧（MSD / CSI / ChartDan）空着：等多启动几次后台补完，或到数据维护里对对应目标执行补算/强制重算。
+- 玩家侧格子/雷达空着或过时：到试验设置跑 **Local Profile 重算**；光重算 MSD **不会**刷新你的 SSR 画像。
 
 ## 常见问题
 
 **某格一直空？**  
-先看该 skillset 的 primary clear 是否达到 4。证据不足时空格是预期行为。
+先看该 skillset 的主归档过关是否达到 4。证据不够时空格是预期行为。
 
 **雷达 Skill 和 Xxy 模式不一样？**  
 对。Xxy / Bracket / PS 看谱面难度结构；Skill 看玩家 SSR / 图案技能。
@@ -108,6 +132,9 @@ UI **只经 `EzSkillProvider` 读**。选歌 DualPanel **图侧只读**；玩家
 
 **和 BMS / 分支库 xxy 过滤？**  
 无关。那些走 analysis / 分支 sqlite 的 xxy 路径，见 [选歌界面](./选歌界面-中文) 与 Realm 架构页。
+
+**改过空谱再保存，MSD / 段位会更新吗？**  
+会按 **谱面内容哈希** 识别。内容变了等于新哈希，会当缺数据重新补算；内容没变则不会反复弹窗重试不可评级结果。
 
 ## 相关页面
 
@@ -121,4 +148,5 @@ UI **只经 `EzSkillProvider` 读**。选歌 DualPanel **图侧只读**；玩家
 
 主要代码在 `osu.Game/EzOsuGame/Skills/`：`EzSkillProvider`、`EzSkillStore`、`EzPlayerSsrAggregator`、`EzPlayerDanAggregator`、`EzDanSkillsetFiling`、`EzChartDanEstimator`、`EzChartSkillInfo*`。  
 UI：`EzHUDDanDualPanel`、`EzHUDRadarPanel`、`BeatmapEzAnalysisWedge`、`EzLocalProfileTrackSkillsBody`。  
+数据维护枚举：`EzDataRebuildTarget`（RealmMsd / RealmChartSkillInfo / RealmChartDan 等）。  
 诊断笔记（仓库内，非玩家文档）：`artifacts/skills-evidence-map.md`。
