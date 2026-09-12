@@ -67,8 +67,8 @@
 | **Overall / Rating**             | SSR / MSD 的「总难度」；DualPanel **仅 RC 列**顶行展示，LN 列不复用同一 Overall。                                           |
 | **MSD**（Mina Skill Difficulty） | **谱面**侧的 Mina 难度向量（各图案轴 + Overall 等）。后台算好后写入 Realm，供 ChartDan、部分 6/7/8K 图案评分使用。                  |
 | **CSI**（Chart Skill Info）      | **谱面结构信息**：这张图偏 jack / delay / tech 等标签与簇。用来决定「某次过关该归档进 DualPanel 的哪一格」。**不是** xxy 星级。           |
-| **ChartDan**                   | **谱面段位估计**（这张图大概几段）。优先用基线 **xxySR → Sunny 区间表**；没有可用 xxy 时退到 MSD Overall。选歌热路径只读已缓存结果，不会切歌就现场重跑。 |
-| **DualPanel**                  | 选歌/HUD 上的 **双栏段位面板**：RC / LN 可同时有内容。侧标题是 **dan**，格子是 **danskill**。面板**只读**已存 ChartDan，无二次门限。 |
+| **ChartDan**                   | **谱面段位估计**（这张图大概几段）。优先用基线 **xxySR → Sunny 区间表**；没有可用 xxy 时退到 MSD Overall。选歌先读 Realm；**有 mods（含转 key）时对当前选中谱面异步临时重算**，不写回。 |
+| **DualPanel**                  | 选歌/HUD 上的 **双栏段位面板**：RC / LN 可同时有内容。侧标题是 **dan**，格子是 **danskill**。谱面侧同 ChartDan：Realm 先读，mods 下 live 覆盖；无二次门限。 |
 | **skillset / 格**               | 同 **danskill**。                                                                                          |
 | **分桶 / 归档（filing）**            | 把一次过关归进某一个 skillset 格的规则。与 mania-hub 对齐；玩家文档不必抠实现细节。                                             |
 | **Clear**                      | 计入证据的过关成绩（用于段位侧标题与各格）。                                                                           |
@@ -139,7 +139,7 @@
 > CSI 算法版本升高后：谱面 CSI 会由后台 / DualPanel 场景更新；玩家 DualPanel 要吃到新标签，还需再跑一次 **Local Profile 重算**。
 ### 读与写（玩家向）
 
-- 选歌 DualPanel、雷达 Skill、ChartDan 标签：**只读已经算好的结果**。
+- 选歌 DualPanel、雷达 Skill：**先读 Realm**；开 DT/HT/转 key 等 mods 时，对当前选中谱面 **异步临时重算** 覆盖显示（不写盘）。
 - 图侧（MSD / DualPanel CSI+Dan / 技能链）空着：等多启动几次后台补完，或到数据维护里对对应目标执行补算/强制重算。
 - 玩家侧格子/雷达绿层空着或过时：到试验设置跑 **Local Profile 重算**；光重算 MSD **不会**刷新你的 SSR 画像。
 - DualPanel **Rating** 不对：跑 **Realm MSD** 或 **谱面技能链**，不要只跑 DualPanel 场景。
