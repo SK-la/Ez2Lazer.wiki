@@ -12,7 +12,7 @@
 >
 > **职责**：雷达只展示 **RC skill / LN skill**（浮点指标）；**DualPanel** 展示 Overall **Rating**、**RC dan / LN dan** 与 **danskill**（段位图/格）。二者不要混用。
 >
-> Skill 雷达（当前）：玩家绿 / 谱面黄。**4K** 用 Mina SSR↔MSD；**6/7/8K** 未达 LN-primary 时用固定图案轴（RC skill）。**达 hub LN-primary 占比**时切到 **LN skill**（谱面 LN 结构浮点六轴；7K 可用 subtype 形状分替换同类轴）。轴集合跟**当前键位 + LN 占比**走，不因换玩家而改轴类型。
+> Skill 雷达（当前）：玩家绿 / 谱面黄。**4K** 用 Mina SSR↔MSD；**6/7/8K** 未达 LN 展示门时用固定图案轴（RC skill）。**与 DualPanel / ChartDan LN 半栏同一条件**（hold 物件数 &gt; **100**，或 holdRatio 达 hub LN-primary）时切到 **LN skill**（谱面 LN 结构浮点六轴；7K 可用 subtype 形状分替换同类轴）。轴集合跟**当前键位 + LN 门控**走，不因换玩家而改轴类型。
 
 ## 玩家在哪里看到
 
@@ -37,10 +37,10 @@
 
 ### Skill 雷达：RC skill vs LN skill
 
-| 条件 | 轴 |
+| 条件（与 DualPanel LN 半栏写入一致） | 轴 |
 |------|-----|
-| `holdRatio` **&lt;** hub LN-primary（非 7K **0.45**，7K **0.375**） | **RC skill**：4K = Mina；6/7/8K = 图案 Meta 七轴 |
-| `holdRatio` **≥** 该线 | **LN skill**：谱面 LN **结构**浮点（不是 MSD、不是段位） |
+| **未**满足下方 LN 门 | **RC skill**：4K = Mina；6/7/8K = 图案 Meta 七轴 |
+| hold 物件数 **&gt; 100**，**或** `holdRatio` ≥ hub LN-primary（非 7K **0.45** / 7K **0.375**） | **LN skill**：谱面 LN **结构**浮点（不是 MSD、不是段位） |
 
 **LN skill 六轴（通用）**：Hold、Density、Overlap、Release、Chord、Hold P90（各轴归一化到 0–1 再画图；标签显示归一化浮点）。绿层暂无玩家 LN 结构聚合（为 0）。
 
@@ -113,7 +113,7 @@
 |                     | 4K                  | 6/7/8K                                      |
 |---------------------|---------------------|---------------------------------------------|
 | Skill 雷达（RC skill） | Mina 玩家 SSR ↔ 谱面 MSD | **固定**图案 Meta 七轴（含 `ln`）；换玩家不改轴集合；轴上数字为玩家浮点 |
-| Skill 雷达（LN skill） | 同上：LN-primary 时切六结构轴 | 同上；**7K** 可用 subtype 替换 Hold/Overlap/Release/Chord |
+| Skill 雷达（LN skill） | 同上：与 DualPanel LN 门控一致时切六结构轴 | 同上；**7K** 可用 subtype 替换 Hold/Overlap/Release/Chord |
 | DualPanel 的 speed 格 | 偏 Stream 一类 Mina 结果 | 主要靠 CSI 的 **delay** 标签过关                    |
 | DualPanel 的 jack 格  | Mina jack 相关轴 / 标签  | CSI 的 jack 类标签等                             |
 
@@ -171,7 +171,7 @@
 先看该 skillset 的主归档过关是否达到 4。证据不够时空格是预期行为。
 
 **雷达 Skill 和 Xxy 模式不一样？**  
-对。Xxy / Bracket / PS 看谱面难度结构；Skill 看 **RC skill**（SSR/图案）或 **LN skill**（谱面 LN 结构浮点），由 holdRatio 是否达 LN-primary 切换。都是浮点，不是段位。
+对。Xxy / Bracket / PS 看谱面难度结构；Skill 看 **RC skill**（SSR/图案）或 **LN skill**（谱面 LN 结构浮点）。LN 切换条件与 DualPanel ChartDan LN 半栏相同（hold&gt;100 或 hub 占比）。都是浮点，不是段位。
 
 **DualPanel LN 侧没有段位图？**
 谱面 **LN dan** 来自 ChartDan 半栏：写入条件为 hold 物件数 **&gt; 100**（用与选歌 `ln&gt;` 相同的 Realm 字段 `BeatmapInfo.EndTimeObjectCount`），**或** holdRatio 达到 hub 比例（非 7K **0.45** / 7K **0.375**）。不另存 MSD `hold_count`。RC 半栏可同时写入（Ez 不互斥）。DualPanel **不再二次门限**——没有存下来的 `LnLabel` 就不显示。旧库需跑 **数据维护 → Realm ChartDan**（或 DualPanel CSI+Dan）补算。玩家侧 LN dan 仍要 Local Profile Skills 重算。LN 列 Rating 显示 `LnRawDan`（有则），不复用 RC Overall。
