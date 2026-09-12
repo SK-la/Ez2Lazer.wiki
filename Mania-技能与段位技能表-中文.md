@@ -46,7 +46,7 @@
 | LN Release（subtype） | LN Release | LN skill（7K 形状分） | **仅 7K** ≥0.2 时**替换 Release** | 释放墙/释放形态分 |
 | LN Tech（subtype） | LN Tech | LN skill（7K 形状分） | **7K** ≥0.2 时**替换 Chord** | tap-with-hold 等协调/tech 形状分 |
 
-**选歌 Skill 雷达（RC）**：全键 **MSD↔SSR** 同算法浮点；HUD 可切 **Dual**（共性轴）/ **Beatmap**（仅谱面有值轴）。图案多项留给 Profile。Rating 不进雷达。
+**选歌雷达**：**Skill**=MSD↔SSR 共性轴；**Beatmap**=仅谱面 MSD 有值轴。图案多项留给 Profile。Rating 不进雷达。
 
 **LN skill 切换门控**（与 DualPanel ChartDan LN 半栏一致）：hold 物件数 **> 100**，或 `holdRatio` ≥ hub LN-primary（非 7K **0.45** / 7K **0.375**）。  
 命名叫 **LN 结构 / LN feature**，不要叫「MSD LN」。

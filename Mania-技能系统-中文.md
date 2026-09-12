@@ -12,7 +12,7 @@
 >
 > **职责**：雷达只展示 **RC skill / LN skill**（浮点指标）；**DualPanel** 展示 Overall **Rating**、**RC dan / LN dan** 与 **danskill**（段位图/格）。二者不要混用。
 >
-> Skill 雷达（当前）：**全键**同一套 Mina 浮点——黄=谱面 **MSD**，绿=玩家 **SSR**（同算法）。**Dual** 源只展示两边都有值的共性轴；**Beatmap** 源只展示谱面 MSD 真实有值的轴（有多少显示多少）。Rating / Overall / 段位整数不进雷达。hold 达 LN 门时仍可切 **LN skill** 结构浮点轴。
+> Skill / Beatmap 雷达：**全键** Mina 浮点。**Skill**=黄 MSD + 绿 SSR（只亮两边都有值的共性轴）；**Beatmap**=只亮谱面 MSD 有值轴（有多少显示多少）。Rating 不进雷达。hold 达 LN 门时可切 LN 结构浮点轴。
 
 ## 玩家在哪里看到
 
@@ -41,7 +41,7 @@
 
 | 条件（与 DualPanel LN 半栏写入一致） | 轴 |
 |------|-----|
-| **未**满足下方 LN 门 | **RC skill**：全键 = Mina **MSD（黄）↔ SSR（绿）**；Dual=共性轴 / Beatmap=仅谱面有值轴 |
+| **未**满足下方 LN 门 | **Skill**=MSD↔SSR 共性轴；**Beatmap**=仅谱面 MSD 有值轴 |
 | hold 物件数 **&gt; 100**，**或** `holdRatio` ≥ hub LN-primary（非 7K **0.45** / 7K **0.375**） | **LN skill**：谱面 LN **结构**浮点（不是 MSD、不是段位） |
 
 **LN skill 六轴（通用）**：Hold、Density、Overlap、Release、Chord、Hold P90（各轴归一化到 0–1 再画图；标签显示归一化浮点）。绿层暂无玩家 LN 结构聚合（为 0）。
@@ -116,7 +116,8 @@
 
 |                     | 4K                  | 6/7/8K                                      |
 |---------------------|---------------------|---------------------------------------------|
-| Skill 雷达（RC skill） | Mina 玩家 SSR ↔ 谱面 MSD | **全键同算法**；Dual 只亮共性轴；Beatmap 只亮谱面有值轴（轴数不固定）；Rating 不进雷达 |
+| Skill 雷达 | Mina SSR ↔ MSD | 共性轴对比；Rating 不进雷达 |
+| Beatmap 雷达 | 仅谱面 MSD | 有多少真实轴显示多少；无玩家层 |
 | Skill 雷达（LN skill） | 同上：与 DualPanel LN 门控一致时切六结构轴 | 同上；**7K** 可用 subtype 替换 Hold/Overlap/Release/Chord |
 | DualPanel 的 speed 格 | 偏 Stream 一类 Mina 结果 | 主要靠 CSI 的 **delay** 标签过关                    |
 | DualPanel 的 jack 格  | Mina jack 相关轴 / 标签  | CSI 的 jack 类标签等                             |
@@ -142,8 +143,8 @@
 |----|------|------|
 | **4K 黄** | 谱面 MSD | 数据维护 → **Realm MSD** |
 | **4K 绿** | 玩家 SSR | **Local Profile → Skills 重算** |
-| **6/7/8K 绿** | 玩家 SSR（与 4K 同算法；无则该轴不进 Dual） | **Local Profile → Skills 重算** |
-| **6/7/8K 黄** | 谱面 MSD | **Realm MSD** / 选歌 live；Beatmap 源只显示有值轴 |
+| **6/7/8K 绿** | 玩家 SSR（无则该轴不进 Skill 共性） | **Local Profile → Skills 重算** |
+| **6/7/8K 黄 / Beatmap 模式** | 谱面 MSD | **Realm MSD** / 选歌 live |
 | **Local Profile 雷达** | 仅玩家（应亮**绿**层；无当前谱面则黄空） | 同上 Local Profile 重算 |
 
 ### 技能相关：数据 ↔ 维护目标
