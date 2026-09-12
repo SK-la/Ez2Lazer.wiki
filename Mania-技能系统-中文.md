@@ -12,7 +12,7 @@
 >
 > **职责**：雷达只展示 **RC skill / LN skill**（浮点指标）；**DualPanel** 展示 Overall **Rating**、**RC dan / LN dan** 与 **danskill**（段位图/格）。二者不要混用。
 >
-> Skill 雷达（当前）：玩家绿 / 谱面黄。**4K** 用 Mina SSR↔MSD；**6/7/8K** 未达 LN 展示门时用固定 **6 轴**（去掉 LN）：**4** 项图案 Overall 桶（chordstream/bracket/delay/stream）+ **2** 项 Mina（jack/tech SSR↔MSD）；每轴绿黄同算法。**与 DualPanel / ChartDan LN 半栏同一条件**（hold 物件数 &gt; **100**，或 holdRatio 达 hub LN-primary）时切到 **LN skill**（谱面 LN 结构浮点六轴；7K 可用 subtype 形状分替换同类轴）。轴集合跟**当前键位 + LN 门控**走，不因换玩家而改轴类型。
+> Skill 雷达（当前）：**全键**同一套 Mina 浮点——黄=谱面 **MSD**，绿=玩家 **SSR**（同算法）。**Dual** 源只展示两边都有值的共性轴；**Beatmap** 源只展示谱面 MSD 真实有值的轴（有多少显示多少）。Rating / Overall / 段位整数不进雷达。hold 达 LN 门时仍可切 **LN skill** 结构浮点轴。
 
 ## 玩家在哪里看到
 
@@ -41,7 +41,7 @@
 
 | 条件（与 DualPanel LN 半栏写入一致） | 轴 |
 |------|-----|
-| **未**满足下方 LN 门 | **RC skill**：4K = Mina；6/7/8K = 固定 6 轴（4 图案 Overall + 2 Mina，无 LN） |
+| **未**满足下方 LN 门 | **RC skill**：全键 = Mina **MSD（黄）↔ SSR（绿）**；Dual=共性轴 / Beatmap=仅谱面有值轴 |
 | hold 物件数 **&gt; 100**，**或** `holdRatio` ≥ hub LN-primary（非 7K **0.45** / 7K **0.375**） | **LN skill**：谱面 LN **结构**浮点（不是 MSD、不是段位） |
 
 **LN skill 六轴（通用）**：Hold、Density、Overlap、Release、Chord、Hold P90（各轴归一化到 0–1 再画图；标签显示归一化浮点）。绿层暂无玩家 LN 结构聚合（为 0）。
@@ -116,7 +116,7 @@
 
 |                     | 4K                  | 6/7/8K                                      |
 |---------------------|---------------------|---------------------------------------------|
-| Skill 雷达（RC skill） | Mina 玩家 SSR ↔ 谱面 MSD | **固定 6 轴**（无 LN）：chordstream/bracket/delay/stream = 图案 Overall 桶（绿=玩家图案评分，黄=谱面带标签则 Overall MSD）；jack/tech = Mina SSR↔MSD |
+| Skill 雷达（RC skill） | Mina 玩家 SSR ↔ 谱面 MSD | **全键同算法**；Dual 只亮共性轴；Beatmap 只亮谱面有值轴（轴数不固定）；Rating 不进雷达 |
 | Skill 雷达（LN skill） | 同上：与 DualPanel LN 门控一致时切六结构轴 | 同上；**7K** 可用 subtype 替换 Hold/Overlap/Release/Chord |
 | DualPanel 的 speed 格 | 偏 Stream 一类 Mina 结果 | 主要靠 CSI 的 **delay** 标签过关                    |
 | DualPanel 的 jack 格  | Mina jack 相关轴 / 标签  | CSI 的 jack 类标签等                             |
@@ -142,8 +142,8 @@
 |----|------|------|
 | **4K 黄** | 谱面 MSD | 数据维护 → **Realm MSD** |
 | **4K 绿** | 玩家 SSR | **Local Profile → Skills 重算** |
-| **6/7/8K 绿** | 图案四轴：玩家图案评分；jack/tech：玩家 SSR | **Local Profile → Skills 重算** |
-| **6/7/8K 黄** | 图案四轴：谱面 CSI/live 标签 → Overall MSD；jack/tech：谱面 MSD | 与绿同算法，可直接对比 |
+| **6/7/8K 绿** | 玩家 SSR（与 4K 同算法；无则该轴不进 Dual） | **Local Profile → Skills 重算** |
+| **6/7/8K 黄** | 谱面 MSD | **Realm MSD** / 选歌 live；Beatmap 源只显示有值轴 |
 | **Local Profile 雷达** | 仅玩家（应亮**绿**层；无当前谱面则黄空） | 同上 Local Profile 重算 |
 
 ### 技能相关：数据 ↔ 维护目标
