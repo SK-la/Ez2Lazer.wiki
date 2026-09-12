@@ -116,7 +116,7 @@
 
 |                     | 4K                  | 6/7/8K                                      |
 |---------------------|---------------------|---------------------------------------------|
-| Skill 雷达（RC skill） | Mina 玩家 SSR ↔ 谱面 MSD | **固定**图案 Meta 七轴（含 `ln`）；换玩家不改轴集合；轴上数字为玩家浮点 |
+| Skill 雷达（RC skill） | Mina 玩家 SSR ↔ 谱面 MSD | **固定**图案 Meta 七轴（含 `ln`）；换玩家不改轴集合；绿=玩家图案浮点；黄=谱面 MSD 映射（live 可用图案分×Overall 细化） |
 | Skill 雷达（LN skill） | 同上：与 DualPanel LN 门控一致时切六结构轴 | 同上；**7K** 可用 subtype 替换 Hold/Overlap/Release/Chord |
 | DualPanel 的 speed 格 | 偏 Stream 一类 Mina 结果 | 主要靠 CSI 的 **delay** 标签过关                    |
 | DualPanel 的 jack 格  | Mina jack 相关轴 / 标签  | CSI 的 jack 类标签等                             |
@@ -143,7 +143,7 @@
 | **4K 黄** | 谱面 MSD | 数据维护 → **Realm MSD** |
 | **4K 绿** | 玩家 SSR | **Local Profile → Skills 重算** |
 | **6/7/8K 绿** | 玩家图案评分（RC skill） | **Local Profile → Skills 重算**（CSI 非硬前置，缺则可内存现算） |
-| **6/7/8K 黄** | 尚无对齐的谱面浮点层 | 选歌 HUD 黄空是预期；后续才做 |
+| **6/7/8K 黄** | 谱面常规难度：Realm/live **MSD** 映射到 Meta 七轴；live 有图案分析分时用 score×Overall 细化 | 选歌即有黄层（需该图 MSD）；与 4K 同属谱面浮点 |
 | **Local Profile 雷达** | 仅玩家（应亮**绿**层；无当前谱面则黄空） | 同上 Local Profile 重算 |
 
 ### 技能相关：数据 ↔ 维护目标
