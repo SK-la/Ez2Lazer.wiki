@@ -28,13 +28,13 @@
 | `chordjack` | 大叠 / Chordjack | RC skill（Mina） | **4K** 雷达 | 多键同时叠（chordjack） |
 | `tech`（Mina `technical`） | 技 / Tech | RC skill（Mina） | **4K** 雷达 | 节奏/列变化等技术向 |
 | `overall` | 综合 / Overall | Rating（非雷达轴） | DualPanel **RC Rating**；MSD/SSR 总分 | 总难度分，**不是**雷达一臂 |
-| `chordstream` | 大切 / Chordstream | RC skill（图案） | **6/7/8K** 雷达（未进 LN skill） | 多键流转类图案评分 |
-| `bracket` | 衩 / Bracket | RC skill（图案） | **6/7/8K** | 括号/跨列类图案评分 |
-| `delay` | 延迟 / Delay | RC skill（图案） | **6/7/8K** | 离拍/延迟类图案评分 |
-| `stream`（图案） | 切 / Stream | RC skill（图案） | **6/7/8K** | 切向图案评分（与 Mina stream 同名不同源） |
-| `jack`（图案） | 叠 / Jack | RC skill（图案） | **6/7/8K** | 叠向图案评分 |
-| `tech`（图案） | 技 / Tech | RC skill（图案） | **6/7/8K** | 技向图案评分 |
-| `ln`（图案） | LN | RC skill（图案轴上的 LN 项） | **6/7/8K** Meta 七轴之一；其它键可嫁接 | 玩家在 **LN 身份图**上的 Overall-SSR 聚合浮点（**一条** LN skill 浮点，不是四子 danskill） |
+| `chordstream` | 大切 / Chordstream | RC skill（图案 Overall） | **6/7/8K** 雷达 | 绿=玩家图案评分；黄=谱面带该标签则 **Overall MSD**（同算法） |
+| `bracket` | 衩 / Bracket | RC skill（图案 Overall） | **6/7/8K** | 同上 |
+| `delay` | 延迟 / Delay | RC skill（图案 Overall） | **6/7/8K** | 同上 |
+| `stream`（图案桶） | 切 / Stream | RC skill（图案 Overall） | **6/7/8K** | 同上（雷达用图案桶，不用 Mina stream） |
+| `jack`（Mina） | 叠 / Jack | RC skill（Mina） | **6/7/8K** 雷达 | 绿=玩家 SSR jack；黄=谱面 MSD jack |
+| `tech`（Mina） | 技 / Tech | RC skill（Mina） | **6/7/8K** 雷达 | 绿=玩家 SSR tech；黄=谱面 MSD tech |
+| `ln`（图案） | LN | 图案评分（非雷达轴） | Local Profile / 非图案键嫁接；**不进** 6/7/8K Skill 雷达 | 玩家在 LN 身份图上的 Overall-SSR 聚合；雷达 LN 见下方 LN skill |
 | Hold | Hold | LN skill（结构） | LN 门控后的 Skill 雷达 | hold 占比（`holdRatio`） |
 | Density | Density | LN skill（结构） | 同上 | LN 时间密度（`lnDensity`） |
 | Overlap | Overlap | LN skill（结构） | 同上 | 叠 hold 压力（`lnOverlapPressure`） |
@@ -45,6 +45,8 @@
 | LN Inverse（subtype） | LN Inverse | LN skill（7K 形状分） | **7K** ≥0.2 时**替换 Overlap** | Inverse 形状分 |
 | LN Release（subtype） | LN Release | LN skill（7K 形状分） | **仅 7K** ≥0.2 时**替换 Release** | 释放墙/释放形态分 |
 | LN Tech（subtype） | LN Tech | LN skill（7K 形状分） | **7K** ≥0.2 时**替换 Chord** | tap-with-hold 等协调/tech 形状分 |
+
+**6/7/8K Skill 雷达（RC）**：固定 **6 轴**（无 LN）= **4** 图案 Overall（chordstream/bracket/delay/stream）+ **2** Mina（jack/tech）；每轴绿黄同算法。LN 浮点见下方 LN skill 门控切换。
 
 **LN skill 切换门控**（与 DualPanel ChartDan LN 半栏一致）：hold 物件数 **> 100**，或 `holdRatio` ≥ hub LN-primary（非 7K **0.45** / 7K **0.375**）。  
 命名叫 **LN 结构 / LN feature**，不要叫「MSD LN」。
