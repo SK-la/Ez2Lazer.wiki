@@ -8,9 +8,11 @@
 
 算法思路与 [mania-hub](https://mania-tracker.com) 的 player-skills **对齐**，但全部在本地计算与存储，全程不使用联网数据。
 
-> **易混**：HUD 雷达里的数据源中， **XxySR / PS** 看的是谱面难度结构，属Ez端特有；切到 **Skill** 才是本系统的玩家技能。
-> 
-> Skill 雷达中默认展示 Player 和 Beatmap 两个向量的对比，玩家为绿色，谱面为黄色。数据源为 MSD 。
+> **易混**：HUD 雷达里的数据源中， **XxySR / PS** 看的是谱面难度结构，属Ez端特有；切到 **Skill** 才是本系统的技能指标（浮点）。
+>
+> **职责**：雷达只展示 **RC skill / LN skill**（浮点指标）；**DualPanel** 展示 Overall **Rating**、**RC dan / LN dan** 与 **danskill**（段位图/格）。二者不要混用。
+>
+> Skill 雷达（当前）：玩家绿 / 谱面黄。**4K** 用 Mina SSR↔MSD；**6/7/8K** 用固定图案轴（RC skill，含 `ln` 轴名）。轴集合跟**当前键位**走，不因换玩家而改轴类型。**LN skill 结构雷达**（结构浮点轴等）为后续步骤，尚未上线。
 
 ## 玩家在哪里看到
 
@@ -18,11 +20,20 @@
 |------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
 | 选歌左侧 **<font color=skyblue>Ez分析</font>** | 里面展示了 雷达图 和 段位面板。（这两个组件也可以在HUD中找到）<br/>在下拉栏中切换数据源到 **<font color=skyblue>Skill</font>**，并搭配 <font color=skyblue>Player</font> 名选择追踪的玩家档案 |
 | HUD / **EzRadar (雷达图)**                  | 模式含 Metadata / Key Pattern / Xxy / **<font color=skyblue>Skill</font>**                                                                  |
-| HUD / **DualPanel (双栏段位)**               | 一侧 RC、一侧 LN：标题是段位，格子是 jack / tech / speed 等技能方向                                                                                          |
+| HUD / **DualPanel (双栏段位)**               | 一侧 **RC dan**、一侧 **LN dan**：侧标题是段位图，格子名是 **danskill**（标签常驻；谱面 LN 段位图需 hold 物件数 &gt; 100）                                      |
 | 谱面卡左侧的 **谱面段位标签（ChartDan）**              | 当前谱面的 nomod 段位估计（只读已算好的结果） 、键型标签、Rating                                                                                                  |
-| **Local Profile → Track → Skills**       | 键位切换、技能雷达、双栏面板、SSR 条、过关（Clear）列表                                                                                                         |
+| **Local Profile → Track → Skills**       | **键位芯片**切换 key（跟 UI，不跟选歌曲面）；技能雷达、双栏面板、SSR 条、过关（Clear）列表                                                                                                         |
 
 选歌侧重「这张图大概什么段位 + 你对应方向的水平」；Local Profile 侧重「重算后的完整玩家画像」。
+
+### 键位从哪来
+
+| 场景 | key |
+|------|-----|
+| 选歌楔形 / HUD | 当前谱面 CS（无效时才用同图 ChartDan.KeyCount） |
+| Local Profile → Skills | UI **键位芯片** |
+
+该键没有玩家数据时显示空/0，**不会**拿别的键的数据顶上。Ez 的 **RC 与 LN 可同时展示**（不强制 hub 式互斥只亮一侧）。
 
 ### 界面示意
 
@@ -49,17 +60,20 @@
 
 | 术语 / 缩写                        | 白话                                                                                               |
 |--------------------------------|--------------------------------------------------------------------------------------------------|
+| **RC skill / LN skill**          | 雷达上的**浮点**技能指标（如 Mina 轴、图案评分）。不是段位。                                                                      |
+| **RC dan / LN dan**              | DualPanel 侧栏的**段位**（段位图/标签）。                                                                                |
+| **danskill**（段位技能）             | DualPanel 格子方向（jack、lngeneral…）；格**名常驻**，段位图按数据/条件显隐。                                                    |
 | **SSR**（Skillset Rating）       | **玩家**在各图案方向上的水平分数。每局成绩先拆成向量，再聚合成你的画像。来自 Mina / Etterna 传统。                                      |
-| **Overall**                    | SSR / MSD 向量里的「总难度」那一轴，不是单独另一套系统。谱面段位在缺 xxy 时也会参考 MSD 的 Overall。                                 |
+| **Overall / Rating**             | SSR / MSD 的「总难度」；DualPanel **仅 RC 列**顶行展示，LN 列不复用同一 Overall。                                           |
 | **MSD**（Mina Skill Difficulty） | **谱面**侧的 Mina 难度向量（各图案轴 + Overall 等）。后台算好后写入 Realm，供 ChartDan、部分 6/7/8K 图案评分使用。                  |
 | **CSI**（Chart Skill Info）      | **谱面结构信息**：这张图偏 jack / delay / tech 等标签与簇。用来决定「某次过关该归档进 DualPanel 的哪一格」。**不是** xxy 星级。           |
 | **ChartDan**                   | **谱面段位估计**（这张图大概几段）。优先用基线 **xxySR → Sunny 区间表**；没有可用 xxy 时退到 MSD Overall。选歌热路径只读已缓存结果，不会切歌就现场重跑。 |
-| **DualPanel**                  | 选歌/HUD 上的 **双栏段位面板**：左（或上）RC、右（或下）LN；侧标题是段位，格子是技能方向（skillset）。                                   |
-| **skillset / 格**               | DualPanel 上的小格，如 jack、tech、speed、stamina、stream，以及 7K LN 的 lngeneral 等。表示「过关证据归档到的技能方向」。         |
+| **DualPanel**                  | 选歌/HUD 上的 **双栏段位面板**：RC / LN；侧标题是 **dan**，格子是 **danskill**。谱面 **LN dan** 需 hold 物件数 &gt; 100 才显示段位图。 |
+| **skillset / 格**               | 同 **danskill**。                                                                                          |
 | **分桶 / 归档（filing）**            | 把一次过关归进某一个 skillset 格的规则。与 mania-hub 对齐；玩家文档不必抠实现细节。                                             |
 | **Clear**                      | 计入证据的过关成绩（用于段位侧标题与各格）。                                                                           |
-| **Clear quorum（满员门槛）**         | 某格要 **亮出来**，该方向的主归档过关数至少要达到 **4**。不到 4 就空着——这是预期，不是 UI 坏了。                                       |
-| **RC / LN**                    | Regular Clear（偏非 LN / 常规面）与 Long Note 侧。DualPanel 两侧分别汇总。                                        |
+| **Clear quorum（满员门槛）**         | 某格要 **亮出段位图**，该方向的主归档过关数至少要达到 **4**。不到 4 则格名仍在、段位图空——这是预期。                                       |
+| **RC / LN**                    | Regular Clear 与 Long Note。Ez **可同时展示**两侧（与 hub「主身份互斥」不同）。                                              |
 | **Mina / Etterna**             | 本系统 SSR、MSD 所沿用的难度与技能传统（开源 MinaCalc 等）。                                                          |
 | **xxy / xxySR / 🌙**           | 另一套谱面星级分析，雷达里的 Xxy 模式。ChartDan **可以读**基线 xxy，但 Skill 雷达本身不是 xxy。                                 |
 | **Local Profile**              | 本机玩家档案页；**Track → Skills** 看完整技能画像。玩家侧 SSR / DualPanel **写入**发生在这里的重算，不是选歌按钮。                    |
@@ -78,7 +92,7 @@
 
 |                     | 4K                  | 6/7/8K                                      |
 |---------------------|---------------------|---------------------------------------------|
-| Skill 雷达            | 直接用 Mina 玩家 SSR 各轴  | 多用「图案评分」（总体 SSR × 谱面 CSI 图案权重）；轴数量可随键位变，属正常 |
+| Skill 雷达（RC skill） | Mina 玩家 SSR ↔ 谱面 MSD | **固定**图案 Meta 七轴（含 `ln`）；换玩家不改轴集合；轴上数字为玩家浮点 |
 | DualPanel 的 speed 格 | 偏 Stream 一类 Mina 结果 | 主要靠 CSI 的 **delay** 标签过关                    |
 | DualPanel 的 jack 格  | Mina jack 相关轴 / 标签  | CSI 的 jack 类标签等                             |
 
@@ -125,7 +139,10 @@
 先看该 skillset 的主归档过关是否达到 4。证据不够时空格是预期行为。
 
 **雷达 Skill 和 Xxy 模式不一样？**  
-对。Xxy / Bracket / PS 看谱面难度结构；Skill 看玩家 SSR / 图案技能。
+对。Xxy / Bracket / PS 看谱面难度结构；Skill 看 **RC skill** 浮点（玩家 SSR / 图案评分）。**LN skill 结构雷达**尚未上线。
+
+**DualPanel LN 侧没有段位图？**  
+谱面 LN 段位图需要当前图 hold（LN）物件数 **&gt; 100**；格名（danskill）仍常驻。玩家侧 LN dan 有重算证据才会亮。Overall Rating 只在 RC 列。
 
 **和「本地账户」有什么关系？**  
 无关。[本地账户](./本地账户-中文) 是离线登录；Local Profile Skills 是成绩技能重算与展示。
