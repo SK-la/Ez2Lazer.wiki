@@ -139,7 +139,7 @@
 > CSI 算法版本升高后：谱面 CSI 会由后台 / DualPanel 场景更新；玩家 DualPanel 要吃到新标签，还需再跑一次 **Local Profile 重算**。
 ### 读与写（玩家向）
 
-- 选歌 DualPanel、雷达 Skill：**先读 Realm**，再对当前选中谱面 **始终异步 live 重算**（含 nomod / DT / 转 key，对齐 xxySR），覆盖显示、不写盘。
+- 选歌 DualPanel、雷达 Skill：**先读 Realm**，再对当前选中谱面异步 live（对齐 xxySR）。DualPanel 谱面段位：nomod 且 Realm 已完整时保留 Sunny 段位图；有 mods 或缺半栏时用 live 覆盖（nomod live 仍带 xxy）。不写盘。
 - 图侧（MSD / DualPanel CSI+Dan / 技能链）空着：等多启动几次后台补完，或到数据维护里对对应目标执行补算/强制重算。
 - 玩家侧格子/雷达绿层空着或过时：到试验设置跑 **Local Profile 重算**；光重算 MSD **不会**刷新你的 SSR 画像。
 - DualPanel **Rating** 不对：跑 **Realm MSD** 或 **谱面技能链**，不要只跑 DualPanel 场景。
