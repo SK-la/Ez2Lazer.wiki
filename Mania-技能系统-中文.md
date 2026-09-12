@@ -52,7 +52,7 @@
 
 ![设置：Local Profile 重算 / 数据维护](./images/SkillsCompute-SettingsEntry.png)
 
-*图 4 · 设置入口：玩家技能重算，以及 realm MSD (雷达图) / CSI (技能标签) / ChartDan (Dan) 等维护目标*
+*图 4 · 设置入口：玩家技能重算，以及 realm MSD / DualPanel谱面 / 谱面技能链 等维护目标*
 
 ## 术语与缩写
 
@@ -111,27 +111,38 @@
 
 启动时后台也会 **自动补算缺失** 的 Realm 项（MSD / CSI / ChartDan 等）；数据维护里的「强制全部重算」会先清再算，适合版本升级或结果明显不对时。
 
+### 雷达色层（黄=谱面 / 绿=玩家）
+
+| 层 | 数据 | 入口 |
+|----|------|------|
+| **4K 黄** | 谱面 MSD | 数据维护 → **Realm MSD** |
+| **4K 绿** | 玩家 SSR | **Local Profile → Skills 重算** |
+| **6/7/8K 绿** | 玩家图案评分（RC skill） | **Local Profile → Skills 重算**（CSI 非硬前置，缺则可内存现算） |
+| **6/7/8K 黄** | 尚无对齐的谱面浮点层 | 选歌 HUD 黄空是预期；后续才做 |
+| **Local Profile 雷达** | 仅玩家（应亮**绿**层；无当前谱面则黄空） | 同上 Local Profile 重算 |
+
 ### 技能相关：数据 ↔ 维护目标
 
 | 你看到的 / 关心的               | 主要存在哪                                                              | 对应维护或重算                                                    |
 |--------------------------|--------------------------------------------------------------------|------------------------------------------------------------|
-| 谱面 MSD 向量（各轴、Overall）    | `client.realm`                                                     | 数据维护 → **realm MSD (雷达图)**；启动后台也会补缺失                             |
-| 谱面结构标签 CSI               | `client.realm`                                                     | 数据维护 → **realm CSI (技能标签)**（通常在 MSD 之后批量补）             |
-| 谱面段位 ChartDan            | `client.realm`                                                     | 数据维护 → **realm ChartDan (Dan)**；算 MSD 成功时也可能顺带写入。依赖可用的 xxy 或 MSD |
-| 玩家 SSR、图案评分、DualPanel 各格 | 摘要在 `client.realm`；单局轴证据 / Clear 证据在 **`ez-local-profile.sqlite`** | **仅** Local Profile / Skills **重算**（不是 Realm MSD 下拉项）      |
+| 谱面 MSD（4K 雷达黄、DualPanel **Rating**、Dan 供料） | `client.realm`                                                     | 数据维护 → **Realm MSD**；启动后台也会补缺失                             |
+| DualPanel 谱面侧（CSI 分格 + ChartDan 段位/stamp；**不含 Rating**） | `client.realm`                                                     | 数据维护 → **Realm DualPanel谱面 (CSI+Dan)**（假定 MSD 已齐）             |
+| 冷库一键（MSD+CSI+Dan，含 Rating） | `client.realm`                                                     | 数据维护 → **Realm 谱面技能链 (MSD+CSI+Dan)**                          |
+| 玩家 SSR、图案评分、DualPanel **玩家**格 | 摘要在 `client.realm`；单局轴证据 / Clear 证据在 **`ez-local-profile.sqlite`** | **仅** Local Profile / Skills **重算**（不是上述 Realm 下拉项）      |
 | 基线 xxy（🌙，ChartDan 优先读）  | `client.realm` 的谱面字段                                               | 数据维护 → **Realm Xxy 星级**                                    |
 | 视频/故事板 Tag 等             | `client.realm`                                                     | 数据维护 → **Realm Tag**（与 Skills 无直接关系）                       |
 | 基线 PP                    | `client.realm`                                                     | 数据维护 → **Realm PP**（与 Skills 无直接关系）                        |
 | KPS / 列统计（选歌折线等）         | `ez-analysis_*.sqlite`                                             | 数据维护 → **SQLite 主库 kps/KPC**（**不属于** Skills）               |
 | 分支曲库预计算 xxy/PP           | 分支 sqlite                                                          | 数据维护 → **SQLite 分支曲库 xxy/PP**（**不属于** Skills）              |
 
-> CSI 算法版本升高后：谱面 CSI 会由后台 / **realm CSI (技能标签)** 更新；玩家 DualPanel 要吃到新标签，还需再跑一次 **Local Profile 重算**。
-
+> Rating 不对请跑 **MSD** 或 **谱面技能链**，不要指望 DualPanel 场景修 Rating。  
+> CSI 算法版本升高后：谱面 CSI 会由后台 / DualPanel 场景更新；玩家 DualPanel 要吃到新标签，还需再跑一次 **Local Profile 重算**。
 ### 读与写（玩家向）
 
 - 选歌 DualPanel、雷达 Skill、ChartDan 标签：**只读已经算好的结果**。
-- 图侧（MSD / CSI / ChartDan）空着：等多启动几次后台补完，或到数据维护里对对应目标执行补算/强制重算。
-- 玩家侧格子/雷达空着或过时：到试验设置跑 **Local Profile 重算**；光重算 MSD **不会**刷新你的 SSR 画像。
+- 图侧（MSD / DualPanel CSI+Dan / 技能链）空着：等多启动几次后台补完，或到数据维护里对对应目标执行补算/强制重算。
+- 玩家侧格子/雷达绿层空着或过时：到试验设置跑 **Local Profile 重算**；光重算 MSD **不会**刷新你的 SSR 画像。
+- DualPanel **Rating** 不对：跑 **Realm MSD** 或 **谱面技能链**，不要只跑 DualPanel 场景。
 
 ## 常见问题
 
@@ -165,5 +176,5 @@
 
 主要代码在 `osu.Game/EzOsuGame/Skills/`：`EzSkillProvider`、`EzSkillStore`、`EzPlayerSsrAggregator`、`EzPlayerDanAggregator`、`EzDanSkillsetFiling`、`EzChartDanEstimator`、`EzChartSkillInfo*`。  
 UI：`EzHUDDanDualPanel`、`EzHUDRadarPanel`、`BeatmapEzAnalysisWedge`、`EzLocalProfileTrackSkillsBody`。  
-数据维护枚举：`EzDataRebuildTarget`（RealmMsd / RealmChartSkillInfo / RealmChartDan 等）。  
+数据维护枚举：`EzDataRebuildTarget`（RealmMsd / DualPanel CSI+Dan / 谱面技能链 MSD+CSI+Dan 等）。  
 诊断笔记（仓库内，非玩家文档）：`artifacts/skills-evidence-map.md`。
