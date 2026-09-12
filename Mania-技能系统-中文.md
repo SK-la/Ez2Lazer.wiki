@@ -52,7 +52,7 @@
 
 ![设置：Local Profile 重算 / 数据维护](./images/SkillsCompute-SettingsEntry.png)
 
-*图 4 · 设置入口：玩家技能重算，以及 Realm MSD / CSI / ChartDan 等维护目标*
+*图 4 · 设置入口：玩家技能重算，以及 realm MSD (雷达图) / CSI (技能标签) / ChartDan (Dan) 等维护目标*
 
 ## 术语与缩写
 
@@ -115,9 +115,9 @@
 
 | 你看到的 / 关心的               | 主要存在哪                                                              | 对应维护或重算                                                    |
 |--------------------------|--------------------------------------------------------------------|------------------------------------------------------------|
-| 谱面 MSD 向量（各轴、Overall）    | `client.realm`                                                     | 数据维护 → **Realm MSD**；启动后台也会补缺失                             |
-| 谱面结构标签 CSI               | `client.realm`                                                     | 数据维护 → **Realm ChartSkillInfo**（通常在 MSD 之后批量补）             |
-| 谱面段位 ChartDan            | `client.realm`                                                     | 数据维护 → **Realm ChartDan**；算 MSD 成功时也可能顺带写入。依赖可用的 xxy 或 MSD |
+| 谱面 MSD 向量（各轴、Overall）    | `client.realm`                                                     | 数据维护 → **realm MSD (雷达图)**；启动后台也会补缺失                             |
+| 谱面结构标签 CSI               | `client.realm`                                                     | 数据维护 → **realm CSI (技能标签)**（通常在 MSD 之后批量补）             |
+| 谱面段位 ChartDan            | `client.realm`                                                     | 数据维护 → **realm ChartDan (Dan)**；算 MSD 成功时也可能顺带写入。依赖可用的 xxy 或 MSD |
 | 玩家 SSR、图案评分、DualPanel 各格 | 摘要在 `client.realm`；单局轴证据 / Clear 证据在 **`ez-local-profile.sqlite`** | **仅** Local Profile / Skills **重算**（不是 Realm MSD 下拉项）      |
 | 基线 xxy（🌙，ChartDan 优先读）  | `client.realm` 的谱面字段                                               | 数据维护 → **Realm Xxy 星级**                                    |
 | 视频/故事板 Tag 等             | `client.realm`                                                     | 数据维护 → **Realm Tag**（与 Skills 无直接关系）                       |
@@ -125,7 +125,7 @@
 | KPS / 列统计（选歌折线等）         | `ez-analysis_*.sqlite`                                             | 数据维护 → **SQLite 主库 kps/KPC**（**不属于** Skills）               |
 | 分支曲库预计算 xxy/PP           | 分支 sqlite                                                          | 数据维护 → **SQLite 分支曲库 xxy/PP**（**不属于** Skills）              |
 
-> CSI 算法版本升高后：谱面 CSI 会由后台 / **Realm ChartSkillInfo** 更新；玩家 DualPanel 要吃到新标签，还需再跑一次 **Local Profile 重算**。
+> CSI 算法版本升高后：谱面 CSI 会由后台 / **realm CSI (技能标签)** 更新；玩家 DualPanel 要吃到新标签，还需再跑一次 **Local Profile 重算**。
 
 ### 读与写（玩家向）
 
