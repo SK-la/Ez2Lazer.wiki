@@ -20,7 +20,7 @@
 |------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
 | 选歌左侧 **<font color=skyblue>Ez分析</font>** | 里面展示了 雷达图 和 段位面板。（这两个组件也可以在HUD中找到）<br/>在下拉栏中切换数据源到 **<font color=skyblue>Skill</font>**，并搭配 <font color=skyblue>Player</font> 名选择追踪的玩家档案 |
 | HUD / **EzRadar (雷达图)**                  | 模式含 Metadata / Key Pattern / Xxy / **<font color=skyblue>Skill</font>**                                                                  |
-| HUD / **DualPanel (双栏段位)**               | 一侧 **RC dan**、一侧 **LN dan**：侧标题是段位图，格子名是 **danskill**（**第一列格名始终显示**；谱面 LN 段位图需 hold 物件数 &gt; 100）                                      |
+| HUD / **DualPanel (双栏段位)**               | 一侧 **RC dan**、一侧 **LN dan**：侧标题是段位图，格子名是 **danskill**（格名常驻）。谱面 LN 有 ChartDan 半栏数据才显示（写入见下）                                      |
 | 谱面卡左侧的 **谱面段位标签（ChartDan）**              | 当前谱面的 nomod 段位估计（只读已算好的结果） 、键型标签、Rating                                                                                                  |
 | **Local Profile → Track → Skills**       | **键位芯片**切换 key（跟 UI，不跟选歌曲面）；技能雷达、双栏面板、SSR 条、过关（Clear）列表                                                                                                         |
 
@@ -68,7 +68,7 @@
 | **MSD**（Mina Skill Difficulty） | **谱面**侧的 Mina 难度向量（各图案轴 + Overall 等）。后台算好后写入 Realm，供 ChartDan、部分 6/7/8K 图案评分使用。                  |
 | **CSI**（Chart Skill Info）      | **谱面结构信息**：这张图偏 jack / delay / tech 等标签与簇。用来决定「某次过关该归档进 DualPanel 的哪一格」。**不是** xxy 星级。           |
 | **ChartDan**                   | **谱面段位估计**（这张图大概几段）。优先用基线 **xxySR → Sunny 区间表**；没有可用 xxy 时退到 MSD Overall。选歌热路径只读已缓存结果，不会切歌就现场重跑。 |
-| **DualPanel**                  | 选歌/HUD 上的 **双栏段位面板**：RC / LN；侧标题是 **dan**，格子是 **danskill**。谱面 **LN dan** 需 hold 物件数 &gt; 100 才显示段位图。 |
+| **DualPanel**                  | 选歌/HUD 上的 **双栏段位面板**：RC / LN 可同时有内容。侧标题是 **dan**，格子是 **danskill**。面板**只读**已存 ChartDan，无二次门限。 |
 | **skillset / 格**               | 同 **danskill**。                                                                                          |
 | **分桶 / 归档（filing）**            | 把一次过关归进某一个 skillset 格的规则。与 mania-hub 对齐；玩家文档不必抠实现细节。                                             |
 | **Clear**                      | 计入证据的过关成绩（用于段位侧标题与各格）。                                                                           |
@@ -153,7 +153,7 @@
 对。Xxy / Bracket / PS 看谱面难度结构；Skill 看 **RC skill** 浮点（玩家 SSR / 图案评分）。**LN skill 结构雷达**尚未上线。
 
 **DualPanel LN 侧没有段位图？**  
-谱面 LN 段位图需要当前图 hold（LN）物件数 **&gt; 100**；格名（danskill）仍常驻。玩家侧 LN dan 有重算证据才会亮。Overall Rating 只在 RC 列。
+谱面 **LN dan** 来自 ChartDan 半栏：写入条件为 hold 物件数 **&gt; 100**，**或** holdRatio 达到 hub 比例（非 7K **0.45** / 7K **0.375**）。RC 半栏可同时写入（Ez 不互斥）。DualPanel **不再二次门限**——没有存下来的 `LnLabel` 就不显示。旧库需跑 **数据维护 → Realm ChartDan** 补算。玩家侧 LN dan 仍要 Local Profile Skills 重算。LN 列 Rating 显示 `LnRawDan`（有则），不复用 RC Overall。
 
 **和「本地账户」有什么关系？**  
 无关。[本地账户](./本地账户-中文) 是离线登录；Local Profile Skills 是成绩技能重算与展示。
