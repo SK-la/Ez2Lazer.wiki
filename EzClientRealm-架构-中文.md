@@ -32,7 +32,7 @@
 | 基线 PP（满分） | **`BeatmapInfo.PerformancePoints`**（Step 2c）；`BeatmapUpdater` 写入 |
 | Mania Skills / ChartDan | **`EzBeatmapChartSkillInfo` / `EzBeatmapChartDan` / `EzPlayerDanSkillsetValue` 等**（Ez v8–v10）；选歌 DualPanel / 雷达只读 Realm。玩家面见 [Mania 技能系统](./Mania-技能系统-中文) |
 | mod 变体 xxy / PP / SongsBranch | **分支 SQLite** |
-| kps_avg/max、kps_list、KPC | **主 analysis SQLite v7**（`ez-analysis_v7.sqlite`；仅 kps + mania 列统计） |
+| kps_avg/max、kps_list、KPC | **主 analysis SQLite v8**（`ez-analysis_v8.sqlite`；仅 kps + mania 列统计；v8 起 KPC 列统计为 dense，末尾空列补 0 到真实 N） |
 | Dan clear / axis play 证据 | **`ez-local-profile.sqlite`**（与 Realm 技能摘要配合；非第二份 `client.realm`） |
 
 Tag / xxySR **不走** `BeatmapDifficultyCache`；对齐 **`BeatmapUpdater` 写 `BeatmapInfo`** + UI 直读（同 `StarRating`）。`EzAnalysisCache` 瘦身后只负责 kps/KPC 与 mod 动态重算。
