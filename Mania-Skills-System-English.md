@@ -27,6 +27,7 @@ Song select emphasizes “this chart’s dan + your matching skillsets”. Local
 ### UI screenshots
 
 ![Song select: Ez analysis wedge](./images/Wedge-EzAnalysis.png)
+![Song select: Panel Skill](./images/Panel-Skill.png)
 
 *Fig. 1 · Song-select wedge: DualPanel, ChartDan chip, Skill radar entry*
 

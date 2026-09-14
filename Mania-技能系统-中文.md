@@ -60,6 +60,7 @@
 ### 界面示意
 
 ![选歌：分析楔形 + DualPanel + ChartDan 标签](./images/Wedge-EzAnalysis.png)
+![选歌：Panel 标签](./images/Panel-Skill.png)
 
 *图 1 · 选歌楔形：双栏段位面板、谱面段位标签、雷达 Skill 模式入口*
 
