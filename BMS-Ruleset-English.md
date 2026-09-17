@@ -109,7 +109,7 @@ flowchart LR
 **Symptom:** no BGM ("main audio") in gameplay and possibly a silent song-select preview; charts show garbled titles, artists or keysound filenames (typically Chinese destroyed while Japanese looks fine).
 **Cause:** BMS charts are authored in legacy encodings, and Chinese libraries are mostly GBK(936) or UTF-8. If keysounds are not preloaded, or the detected encoding disagrees with the real file names on disk, sample lookups fail and are skipped silently. Reading GBK bytes as Shift-JIS renders Chinese as half-width katakana that looks like Japanese; mojibake metadata already written to Realm can only be corrected by a rescan.
 **Fix:**
-1. Run `刷新曲库` so imported titles/artists/filenames are rewritten with the encoding detection result (existing data is only fixed by a rescan).
+1. Run `刷新曲库`: the first scan after this update re-parses every chart indexed by older parsing logic (a stale parse version forces a re-parse), rewriting imported titles/artists/filenames with the new encoding decision. That pass is slower than the usual incremental scan; later scans are incremental again.
 2. Confirm `AutoPreloadKeysounds` is enabled in `设置 -> BMS` (with it off, audio still plays but every lookup reads from disk on demand, which can stutter on entering a chart or starting a preview).
 3. If only one chart is silent, check that the files its `#WAV` directives point at actually exist in the chart folder (including case and `WAV/` / `RES/` subfolders).
 4. If it still fails, attach the chart filename and the `[BMS]`-prefixed runtime log for the maintainer.
