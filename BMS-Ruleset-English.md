@@ -67,7 +67,8 @@ flowchart LR
 
 ### BMS-Specific Components
 - External library path and file-mapping sync.
-- Keysound/background audio event handling.
+- Keysound/background audio event handling. BMS has **no separate main track**: channel `01` BGM and note keysounds are both samples fired at a point in time, so the "main audio" is just the BGM events along the timeline. It is presented by `BmsKeysoundManager` (preload before play, then event-driven) and the chart's BGM events are also merged into the storyboard audio layer `BMSBackgroundSamples`.
+- Legacy chart text-encoding detection (Shift-JIS / GBK / system ANSI / UTF-8+BOM): decoded titles, artists and `#WAV`/`#BMP` filenames have to match the real file names on disk, or keysounds go silent.
 - BMS-side analysis aggregation (xxySR/KPS, etc.).
 
 ## Common Issues and How to Fix Them
@@ -102,6 +103,15 @@ flowchart LR
 1. Use a build that includes preview scheduling caps.
 2. Leave and re-enter BMS song select.
 3. If it persists, attach performance log snippets for maintainers.
+
+### 5) Note sounds play but there is no BGM, or titles show as mojibake
+**Symptom:** no BGM ("main audio") in gameplay and possibly a silent song-select preview; Japanese charts show garbled titles, artists or keysound filenames.  
+**Cause:** BMS charts are usually authored in legacy encodings such as Shift-JIS or GBK. If keysounds are not preloaded, or the detected encoding disagrees with the real file names on disk, sample lookups fail and are skipped silently; mojibake metadata already written to Realm can only be corrected by a rescan.  
+**Fix:**
+1. Run `刷新曲库` so imported titles/artists/filenames are rewritten with the encoding detection result.
+2. Confirm `AutoPreloadKeysounds` is enabled in `设置 -> BMS` (with it off, audio still plays but every lookup reads from disk on demand).
+3. If only one chart is silent, check that the files its `#WAV` directives point at actually exist in the chart folder (including case and `WAV/` / `RES/` subfolders).
+4. If it still fails, attach the chart filename and the `[BMS]`-prefixed runtime log for the maintainer.
 
 ## Maintenance Checklist (After Upstream Merge/Rebase)
 Minimal validation after each merge:
