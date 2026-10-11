@@ -16,6 +16,10 @@ Provides more precise judgement timing, reducing judgement errors caused by fram
 
 Helps developers and advanced users track and analyze audio/input latency issues for optimizing gameplay experience.
 
+### Camera HUD
+
+**Enable Camera HUD** is off by default. While off, the capture backend is not loaded and frame rate is unaffected. **EzHUDCamera** in a skin enumerates devices and shows a picture only after it is on. See [HUD Widgets](./HUD-Widgets-English).
+
 ### Game Clock Investigation
 
 Provides detailed monitoring of the internal game clock for diagnosing performance issues and synchronization anomalies.

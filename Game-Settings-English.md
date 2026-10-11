@@ -26,6 +26,27 @@ Location: `Settings -> User interface -> Main menu`.
 - **Logo background**: Solid, Acrylic, or Clear. Default is Acrylic. Solid exposes a colour (including alpha); Acrylic exposes blur strength (0–40). Menu pictures and videos are no longer sampled for a linked fill.
 - **Ez background only**: song select keeps the main menu background and does not load the current beatmap background. Picture, video, and Pixiv sources match the menu.
 - Menu video is centred by default.
+- **Visualizer**: long-press the main-menu logo. Move the pointer under the logo to show the control bar and open the playlist on the right. Loop cycles through single, sequential, and shuffle. The now-playing bar can favourite the current beatmap set or jump to that beatmap. The bar and playlist follow the acrylic UI switch.
+
+## Score Bonus
+
+Location: `Settings -> Ez`. At the end of a play, a temporary score is computed from hit offset and the KPS of that interval. It does not change the main score or sort order. It applies to every ruleset. KPS comes from the Ez analysis cache for the current beatmap and mods.
+
+- **Score bonus tendency**: High Judge Ratio, Low Error Rate (default), or Hidden. Hidden skips the bonus; the score is still saved.
+- **Bonus boundary**: offsets at or within this value count as timing bonus; beyond it they count as error malus. Default 44ms, 1ms steps. Offsets at or within 6ms take the full timing bonus.
+- Hit and error KPS weights are separate by key count (clamped to 4–18). Hit weight is 0 when KPS is at or below 5. Error weight is the hit weight times 0.75, so misses on high-KPS charts can be discounted on their own.
+- Song-select score hover shows the timing bonus and error malus under the score. The results card shows the formula line. The main score and sorting stay on the original score.
+
+## Turntable Axis
+
+Location: `Settings -> Ez`. Off by default.
+
+- When on, the L/R turntables drive Mania and Catch, sharing bindings, deadzone, stop threshold, and invert. In Mania a spin presses the matching edge column and a stop releases it. In Catch, counter-clockwise moves left and clockwise moves right, with a wider hit window while spinning.
+- Song-select stepping has no switch of its own. It runs when **Ez2Ac 10k2s1p** is also on and L or R is bound. A spin is the same as ↑/↓.
+
+## Server
+
+New installs default to the **g0v0** server preset (`lazer.g0v0.top`). The server settings can switch back to official.
 
 ## Audio Output Paths (Windows)
 

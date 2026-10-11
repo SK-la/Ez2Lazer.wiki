@@ -48,7 +48,7 @@
 
 **选歌雷达**：**Skill**=MSD↔SSR 共性轴；**Beatmap**=仅谱面 MSD 有值轴。图案多项留给 Profile。Rating 不进雷达。
 
-**LN skill 切换门控**（与 DualPanel ChartDan LN 半栏一致）：hold 物件数 **> 100**，或 `holdRatio` ≥ hub LN-primary（非 7K **0.45** / 7K **0.375**）。  
+**LN skill 切换门控**（与 DualPanel ChartDan LN 半栏一致）：hold 物件数大于 **LN 谱面最小 Hold 数**（默认 **150**，`设置 -> Ez -> Ez 技能`），或 `holdRatio` ≥ hub LN-primary（非 7K **0.45** / 7K **0.375**）。  
 命名叫 **LN 结构 / LN feature**，不要叫「MSD LN」。
 
 ---

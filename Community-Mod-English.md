@@ -24,7 +24,13 @@ Long note judgement adjustment mod
 ### NtoM - Nk to Mk Converter
 Key count conversion mod
 - Supports conversion between different key counts
-- Maintains chart rhythm and structural integrity
+- Each added column is cleaned with NoteCleanup. Overlapping notes are no longer moved to another column
+- 1/8 beats only relax long-note heads. Taps and column changes are still removed at 1/4, so adding keys does not double the density
+
+### TI - True Inverse
+- Welds taps into long notes and turns long notes into gaps
+- Minimum hold length, tail gap, and minijack avoidance, in beats or milliseconds
+- A long note shorter than the minimum hold length is treated as a tap
 
 ### NtMA - Nk to Mk Converter Another
 Enhanced key count conversion mod

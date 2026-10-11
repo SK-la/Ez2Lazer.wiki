@@ -24,7 +24,13 @@ CommunityMod 是由社区贡献的扩展模组集合。这些模组由开发者�
 ### NtoM - Nk to Mk Converter
 键数转换模组
 - 支持不同键数之间的转换
-- 保持谱面节奏和结构完整性
+- 每轮加列后用 NoteCleanup 清重叠，不再把重叠 note 挪到别的列
+- 1/8 拍只放宽长条头；单点和换列仍按 1/4 拍删，避免加键后密度翻倍
+
+### TI - True Inverse
+- 把普通 note 焊成长 note，把长 note 变成空隙
+- 可调最短面长、面尾空隙、防小叠，单位为节拍或毫秒
+- 短于最短面长的长 note 当作普通 note
 
 ### NtMA - Nk to Mk Converter Another
 增强版键数转换模组

@@ -18,6 +18,8 @@ Ez2Lazer provides an independent skin system separate from the original, focusin
 
 ### Improvements
 - When entering the skin editor, the scene maintains the original display aspect ratio scaling for better layout organization.
+- Opening the official skin editor from the main menu picks a preview beatmap for the active ruleset, so the intro does not switch the ruleset to osu!.
+- Shared HUD settings include position sliders and a uniform scale slider (about 0.01–10).
 - Added deserialization protection during skin loading to reduce failure prompts after version changes.
 
 ### Ez Pro Skin Tab (New Left Tab)
@@ -27,7 +29,7 @@ Ez2Lazer provides an independent skin system separate from the original, focusin
 ### Ez Skin Settings Tab (New Right Tab)
 - Custom dynamic dropdown: Dynamically refreshes dropdown options based on resource pack content.
 - Dedicated/global judgement line position, lane width, special lane width multiplier, etc.
-- Throw skin toggle for quick throw skin effects, with customizable distance for LN tail throw.
+- Throw-skin tail: enable the pseudo tail first, then pick a distance step (UI 0–8, `(step / 32) × BPM`). 0 is off. The choice is locked when entering play. With dynamic throw off, the whole play uses the main BPM beat length; with it on, the distance follows the live beat length.
 
 ### Ez Skin Custom Tab (New Right Tab)
 - Provides better custom skin color mechanisms, used in conjunction with column types.

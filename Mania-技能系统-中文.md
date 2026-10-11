@@ -42,7 +42,7 @@
 | 条件（与 DualPanel LN 半栏写入一致） | 轴 |
 |------|-----|
 | **未**满足下方 LN 门 | **Skill**=MSD↔SSR 共性轴；**Beatmap**=仅谱面 MSD 有值轴 |
-| hold 物件数 **&gt; 100**，**或** `holdRatio` ≥ hub LN-primary（非 7K **0.45** / 7K **0.375**） | **LN skill**：谱面 LN **结构**浮点（不是 MSD、不是段位） |
+| hold 物件数大于 **LN 谱面最小 Hold 数**（`设置 -> Ez -> Ez 技能`，默认 **150**），**或** `holdRatio` ≥ hub LN-primary（非 7K **0.45** / 7K **0.375**） | **LN skill**：谱面 LN **结构**浮点（不是 MSD、不是段位） |
 
 **LN skill 六轴（通用）**：Hold、Density、Overlap、Release、Chord、Hold P90（各轴归一化到 0–1 再画图；标签显示归一化浮点）。绿层暂无玩家 LN 结构聚合（为 0）。
 
@@ -180,7 +180,7 @@
 对。Xxy / Bracket / PS 看谱面难度结构；Skill 看 **RC skill**（SSR/图案）或 **LN skill**（谱面 LN 结构浮点）。LN 切换条件与 DualPanel ChartDan LN 半栏相同（hold&gt;100 或 hub 占比）。都是浮点，不是段位。
 
 **DualPanel LN 侧没有段位图？**
-谱面 **LN dan** 来自 ChartDan 半栏：写入条件为 hold 物件数 **&gt; 100**（用与选歌 `ln&gt;` 相同的 Realm 字段 `BeatmapInfo.EndTimeObjectCount`），**或** holdRatio 达到 hub 比例（非 7K **0.45** / 7K **0.375**）。不另存 MSD `hold_count`。RC 半栏可同时写入（Ez 不互斥）。DualPanel **不再二次门限**——没有存下来的 `LnLabel` 就不显示。旧库需跑 **数据维护 → Realm ChartDan**（或 DualPanel CSI+Dan）补算。玩家侧 LN dan 仍要 Local Profile Skills 重算。LN 列 Rating 显示 `LnRawDan`（有则），不复用 RC Overall。
+谱面 **LN dan** 来自 ChartDan 半栏：写入条件为 hold 物件数大于 **LN 谱面最小 Hold 数**（`设置 -> Ez -> Ez 技能`，默认 **150**，范围 0–1000；用与选歌 `ln>` 相同的 Realm 字段 `BeatmapInfo.EndTimeObjectCount`），**或** holdRatio 达到 hub 比例（非 7K **0.45** / 7K **0.375**）。不另存 MSD `hold_count`。改这个滑条不会追溯已落盘的 ChartDan，需要 **数据维护 → Realm 谱面技能链** 重算。RC 半栏可同时写入（Ez 不互斥）。DualPanel **不再二次门限**——没有存下来的 `LnLabel` 就不显示。旧库需跑 **数据维护 → Realm ChartDan**（或 DualPanel CSI+Dan）补算。玩家侧 LN dan 仍要 Local Profile Skills 重算。LN 列 Rating 显示 `LnRawDan`（有则），不复用 RC Overall。
 
 **和「本地账户」有什么关系？**  
 无关。[本地账户](./本地账户-中文) 是离线登录；Local Profile Skills 是成绩技能重算与展示。

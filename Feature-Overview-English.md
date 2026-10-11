@@ -6,7 +6,7 @@ This page groups Ez2Lazer capabilities by feature area, so you can read docs by 
 
 ## Core Areas
 - [Song Select](./Song-Select-English): chart preview, analysis charts, song branch library, enhanced filtering/sorting, full sound preview.
-- [Game Settings](./Game-Settings-English): Ez chart analysis, display enhancements, virtual latency correction, custom grade thresholds, unique speed adjustment, turbo mode, the main-menu logo fill, and song select keeping the menu background.
+- [Game Settings](./Game-Settings-English): Ez chart analysis, score bonus, turntable axis, turbo mode, the main-menu logo fill, the visualizer, and song select keeping the menu background.
 - [Skin System](./Skin-System-English): EzPro/SBI/Ez2, plus Stage `layout.json`, Panel, ColumnLight, and per-slot GameTheme picks.
 - [Mod System](./Mod-System-English): rich key conversion, PS chart generation, special gameplay, special mechanics, chart content conversion, randomization, slice loop practice, etc.
 - [HUD Widgets](./HUD-Widgets-English): judgement statistics, score components, radar charts, dynamic sprites, offset display and many other visualization controls.

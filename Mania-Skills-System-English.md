@@ -98,6 +98,8 @@ File-level detail: [Ez Client Realm architecture](./EzClientRealm-架构-中文)
 
 On startup the background also **auto-backfills missing** Realm items (MSD / CSI / ChartDan, …). “Force full recalculation” in data maintenance clears then recomputes — useful after version bumps or obviously wrong results.
 
+**LN chart min hold objects** (`Settings -> Ez -> Ez Skill`, default **150**, range 0–1000) is the absolute ChartDan LN-half gate: hold count above it counts as LN even when the hold ratio is under the ratio line (45%, or 37.5% on 7K). Saved ChartDan is not rewritten until **Data maintenance → Realm chart skill chain** is run.
+
 ### Skills-related: data ↔ maintenance target
 
 | What you care about | Main store | Matching recompute |

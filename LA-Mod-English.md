@@ -19,11 +19,11 @@ LA Mod refers to mods created by me, focusing on providing sophisticated chart p
 - Locked hand LN supports advanced health penalty
 
 ### NC - NoteCleanup: Note Cleaning
-- Standalone cleanup for overlapping, overly dense notes and LN release gaps (same engine as PS series built-in cleanup)
-- Supports BPM-aware beat divisor and fixed millisecond floor
-- Each cleanup step can be toggled independently (overlap / min gaps / LN gap)
-- Supports keeping older or newer note when density conflicts occur
-- Usable without PS/PSX; former Community Mod Cleaner (MC) has moved here
+- Drops overlapping taps. The earlier tap is kept unless the keep strategy is turned on, which can keep the older or the newer tap.
+- A tap inside an LN is one of three choices: drop the tap, truncate the LN, or truncate and continue the LN from the tap. The default is truncate and continue. A dense run keeps the closing note.
+- Note density and long-note density are separate switches and share one gap. The default is 16ms. With beat gap on, the gap is `BeatLength / beat divisor`.
+- Cleanup can cover one slice of objects or one time window. N2N, NtoM, and Pattern Shift finish through this cleanup. Overlapping notes are no longer moved to another column, and a long note that sits too close is no longer dropped as a whole.
+- Usable without PS/PSX; former Community Mod Cleaner (MC) has moved here.
 
 ### SB - SpaceBody: Convert to Reverse Keys by Gaps
 - Converts to Full LN charts

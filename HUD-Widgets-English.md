@@ -11,7 +11,7 @@ These include both general-purpose components and Mania-specific components.
 > When sharing skins exported from Ez2Lazer, please mention this limitation.
 
 ## Implemented Features
-- **Global Coordinate Sliders**: All EzHUD components support precise position adjustment via sliders in the skin editor
+- **Global Coordinate Sliders** and a **uniform scale slider**: every EzHUD component can be positioned in the skin editor, with scale about 0.01–10
 - **Theme System**: Supports multiple font themes and color schemes (EzEnumGameThemeName)
 - **Blend Modes**: Judgement graphics and score components support various BlendingMode settings
 - **Animation Effects**: Components like combo counters support customizable animation types and parameters
@@ -59,7 +59,7 @@ These include both general-purpose components and Mania-specific components.
     - Configurable path modification (ModifyPath)
     - Supports frame templates (FrameTemplate)
     - Suitable for custom animations and effects
-    - Can synchronize animation speed with BPM
+    - Can sync animation speed to the beat, including the final playback rate from rate-changing mods
 
 ## Mania Ruleset Components (EzMania/HUD)
 
@@ -79,6 +79,7 @@ HUD components specifically designed for the osu!mania ruleset, supporting multi
 
 - **EzHUDKeyCounterDisplay**: Key counter
   - Automatically adapts to lane width and special key ratios. Created directly based on total stage panel width and adapts to setting changes.
+  - Default height lines up with the Mania judgement line.
 
 - **EzHUDHitTimingColumns**: Judgement timing column chart
   - Automatically adapts to lane width and special key ratios. Created directly based on total stage panel width and adapts to setting changes.
@@ -94,6 +95,8 @@ HUD components specifically designed for the osu!mania ruleset, supporting multi
 
 - **O2JamPill**: Special component for displaying pills 💊 in O2Jam HitMode
   - Supports switching between multiple icons such as pills, emojis, thumbs up, etc.
+
+- **EzHUDCamera**: local camera preview. `Settings -> Experimental -> Enable Camera HUD` is off by default. While off, devices are not enumerated and no frames are captured or uploaded. Skin camera components do nothing until it is on. Source can be physical or virtual, with focus, exposure, white balance, target frame rate, and corner radius. A platform without a camera backend shows no picture.
 
 ## Tournament Components (EzScoreRace)
 
