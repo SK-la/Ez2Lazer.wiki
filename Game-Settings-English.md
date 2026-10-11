@@ -16,7 +16,16 @@ Game Settings is the central entry point for Ez2Lazer-specific systems and behav
 ## Where to Use
 - `Settings -> Ez` for Ez-specific controls.
 - `Settings -> Audio/Graphics` for latency, framerate and rendering behavior.
+- `Settings -> User interface -> Main menu` for the logo fill and whether song select keeps the menu background.
 - `Settings -> Background` → background source **Pixiv follow feed** (see [Pixiv Menu Background](./Pixiv-Menu-Background-English))
+
+## Main Menu
+
+Location: `Settings -> User interface -> Main menu`.
+
+- **Logo background**: Solid, Acrylic, or Clear. Default is Acrylic. Solid exposes a colour (including alpha); Acrylic exposes blur strength (0–40). Menu pictures and videos are no longer sampled for a linked fill.
+- **Ez background only**: song select keeps the main menu background and does not load the current beatmap background. Picture, video, and Pixiv sources match the menu.
+- Menu video is centred by default.
 
 ## Audio Output Paths (Windows)
 

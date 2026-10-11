@@ -22,10 +22,12 @@ These include both general-purpose components and Mania-specific components.
 ### Core Display Components
 - **EzHUDHitResultScore**: Judgement result score display
   - Jumping scale effect replicated from Ez2Ac arcade judgement animations
-  - Configurable animation frame templates (AnimationFrameTemplate)
+  - The path template defaults to `{result}/{000}` and only looks for the sequence starting at `000.png` under `GameTheme/{theme}/judgement/`. A miss then tries `{result}.gif` and `{result}.png` only. An empty template probes subdirectory frames, same-level hyphen frames, gif, then png. Frame indices accept `{0}` and `{000}` only.
+  - **Force deform** is on by default. Multiple frames loop for the deform, and the deform decides when playback ends. The deform template is chosen separately from the judgement font: Built-in is the handwritten squash; other entries are that theme's extracted judgement curves, and a theme with no curves still uses the handwritten squash. When force deform is off, the clip plays as authored and ends when it finishes.
   - Supports template naming for various HitMode judgement classifications (Lazer/Classic/EZ2AC/IIDX, etc.) with dynamic downgrade texture searching
   - Supports full combo effects (FullComboEffectEnabled)
   - Adjustable blend mode (HitResultBlendModeSetting)
+  - The skin editor's left judgement picker writes this widget's theme and leaves the global GameTheme unchanged.
 
 - **EzHUDScoreCounter**: Score counter
     - Supports theme font selection (ThemeName)
@@ -66,7 +68,9 @@ HUD components specifically designed for the osu!mania ruleset, supporting multi
 ### Core Display Components
 - **EzHUDComboCounter**: Combo counter
   - Configurable scale and jump animation effect types
+  - Combo travel is applied after the glyph is scaled, so source-image pixels are not laid onto an already-shrunk digit
   - Supports external custom resources
+  - Combo digits and the combo title each have an animation template. Changing the global GameTheme applies a matching template to both. The skin editor's left combo picker writes the font theme on both widgets.
 
 - **EzHUDComboTitle**: Combo title display
   - Used to implement O2Jam-style combo title display

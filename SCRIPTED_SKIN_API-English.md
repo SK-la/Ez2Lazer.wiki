@@ -509,7 +509,7 @@ public partial class MyEzSprite : Sprite
         Texture? note = ez.GetNote("whitenote");
         Texture? stage = ez.GetStage("StageLeft");
         Texture? any   = ez.Get("GameTheme/foo/bar");
-        Drawable? anim = ez.GetAnimation("Column/ColumnLight");
+        Drawable? anim = ez.GetAnimation("ColumnLight/EzColumnLight");
     }
 }
 ```

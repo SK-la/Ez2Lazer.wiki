@@ -6,7 +6,8 @@
 Song Select in Ez2Lazer is not only used for selecting charts, but also serves as a workspace for chart analysis, preview, and branch library management.
 
 ## Implemented Features
-- Chart preview supports static/dynamic modes, scroll wheel and progress bar seeking. Window size is adjustable.
+- Chart preview supports static/dynamic modes, scroll wheel and progress bar seeking. Window size is adjustable. Preview density is a milliseconds-to-pixels scale (about 0.1–5): raising it stretches the time axis only, and note thickness stays at the density-1 screen size. A full-map fill stops at the top of the footer. Border thickness and colour are separate from the drag range.
+- With `Settings -> User interface -> Main menu -> Ez background only`, song select keeps the menu background and does not load the current beatmap background.
 - Supports KeySound enhanced preview, with optimized playback logic for different chart scenarios.
   - Mainly used for full key sound charts.
 - Supports filtering/grouping by `pp` (depends on local analysis database).

@@ -21,7 +21,8 @@ Ez2Lazer provides an independent skin system separate from the original, focusin
 - Added deserialization protection during skin loading to reduce failure prompts after version changes.
 
 ### Ez Pro Skin Tab (New Left Tab)
-- Left-side tab for visually switching EzPro skin notes and stage panels. More visualizable resources will be gradually added in the future.
+- The left picker writes the current skin config by component type: Note, Stage, Panel, EarlyLate, judgement, combo, ColumnLight.
+- EarlyLate, judgement, and combo write that HUD widget's theme. They do not change the global GameTheme. The global theme remains the apply-to-all entry.
 
 ### Ez Skin Settings Tab (New Right Tab)
 - Custom dynamic dropdown: Dynamically refreshes dropdown options based on resource pack content.
@@ -40,11 +41,33 @@ Ez2Lazer provides an independent skin system separate from the original, focusin
 
 ### Ez Pro Skin Custom Features
 
-- Supports custom notes, judgement images, stage panels, and lane key lights (instant lighting on press).
-- `EzResources/note` for custom notes. At minimum, you need one white note image when creating custom skins, such as `EzResources\note\air\whitenote\000.png`. Internal processing mechanisms can nearly perfectly generate matching Long Notes. Combined with custom color schemes, you can quickly create your own skin.
-- `EzResources/Stage` for stage panels (will be enhanced with more user-friendly dynamic extensions in the future).
-- `EzResources/GameTheme` for judgement images, combo numbers, score numbers, etc.
-- For Ez Pro-based custom skin features, see [Video Introduction](https://www.bilibili.com/video/BV14GDXBXEcg/?spm_id_from=333.1387.homepage.video_card.click)
+- Custom notes, judgement images, the stage plate, a Panel background, and column key lights.
+- `EzResources/note` for notes. At minimum, one white note such as `EzResources/note/air/whitenote/000.png`. EzPro builds the long note from it, then applies column colours.
+- `EzResources/Stage/{stage}/` is one foreground set. Folders directly under `Stage/` can be renamed; nested folder and file names must match a built-in set. The list refreshes when settings open.
+- `EzResources/Panel/{name}.png` is one image for the whole stage. Only png is listed. When selected, it scales to the total column width, sits with its bottom on the judgement line, and draws under column blur. Column blur above 0 blurs the beatmap background and this image together; 0 draws it sharp. The colour setting includes alpha and is multiplied onto the image before blur. Default is opaque white. **None** draws nothing.
+- `EzResources/ColumnLight/{set}/` is the key light. The old `Column/` path is no longer used. Lookup stays inside the selected subfolder: the column type first, then S, E, P, B, A, then `ColumnLight`. If none of those exist, nothing is shown. Built-in art is used only when `EzColumnLight` still has no match.
+- `EzResources/GameTheme/{theme}/` holds judgement, combo, and Early/Late art. Frame templates are on [HUD Widgets](./HUD-Widgets-English).
+- Column width and the special-column factor also size the panel columns, the key counter, and the timing columns.
+- For Ez Pro-based custom skins, see [Video Introduction](https://www.bilibili.com/video/BV14GDXBXEcg/?spm_id_from=333.1387.homepage.video_card.click)
+
+### Stage `layout.json`
+
+Each stage set has `EzResources/Stage/{stage}/Stage/layout.json`. Without that file, or without `meter`, the stage plate is not drawn.
+
+Coordinates are source pixels with Y up. Both X and Y are flipped when drawn.
+
+| Field | Role |
+| --- | --- |
+| `body` / `back` / `grooveLight` / `overObject` / `character` | Fixed slots. `path` is relative to `Stage/{stage}/Stage`. Omit it to keep that slot's original file. |
+| `meter` | Health gauge. Includes `gauge`, `bright`, and `mask`, in the same coordinates as the body. |
+| `parts` | Extra images outside the fixed slots. `path` is required. Names are not branched by skin. |
+| `score` / `combo` | Score and max combo printed on the stage (not the HUD live combo). Each has its own `enabled`. |
+
+`score` / `combo` `path` is relative to `Stage/{stage}`. A shared glyph set uses `number`; split sets use `number/score` and `number/combo`. Glyphs are resolved by the body name. The units digit shares the body's coordinate space; the next digit is at `x + spacing`.
+
+Key-count folders: use the folder that matches the current key count. If it is missing, search the same odd/even group first (down to 4K, then upward), and only then the other parity. 7K therefore falls back to 5K before 6K.
+
+A single-frame GrooveLight or gauge light breathes in alpha. Multi-frame art still plays as a sequence.
 
 ### HUD Component Custom Features
 

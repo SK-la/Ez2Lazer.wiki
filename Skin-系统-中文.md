@@ -21,7 +21,8 @@ Ez2Lazer 提供独立于原版的皮肤体系，重点覆盖 Mania 场景表现�
 - 皮肤读取加入反序列化保护，减小换版后读取失败提示。
 
 ### Ez Pro Skin Tab (左侧新增)
-- 左侧 Tab，可视化切换 EzPro 皮肤的 note、stage面板。未来会逐步增加更多可视化切换的资源。
+- 左侧按组件类型点选，写回当前皮肤配置。类型为：Note、Stage、Panel、EarlyLate、judgement、combo、ColumnLight。
+- EarlyLate、judgement、combo 点选时写入对应 HUD 组件的主题，不改全局 GameTheme。全局主题仍是「套用到全部」的入口。
 
 ### Ez Skin Settings Tab (右侧新增)
 - 自定义动态下拉栏: 可根据资源包内容动态刷新下拉栏选项。
@@ -40,11 +41,33 @@ Ez2Lazer 提供独立于原版的皮肤体系，重点覆盖 Mania 场景表现�
 
 ### Ez Pro Skin 的自定义功能
 
-- 支持自定义 note、判定图片、stage面板、轨道按键光(即按即亮)，
-- `EzResources/note` 自定义 note，自定义皮肤时最低限度需要一个白色 note 图片，如 `EzResources\note\air\whitenote\000.png`，内部有处理机制能够近乎完美的制作出匹配的 Long Note, 搭配自定义颜色架构，快速实现你的皮肤。
-- `EzResources/Stage` stage面板(在未来会增强更多方便使用的动态拓展)
-- `EzResources/GameTheme` 判定图片、combo数字、score数字等
-- 基于Ez Pro的自定义皮肤功能，见 [视频简介](https://www.bilibili.com/video/BV14GDXBXEcg/?spm_id_from=333.1387.homepage.video_card.click)
+- 支持自定义 note、判定图片、stage 面板、Panel 背景、轨道按键光（即按即亮）。
+- `EzResources/note` 自定义 note。最低限度需要一张白色 note，如 `EzResources/note/air/whitenote/000.png`。EzPro 会据此生成 Long Note，再配合列颜色使用。
+- `EzResources/Stage/{舞台名}/` 整套前景。`Stage/` 下的文件夹可以改名；子文件夹和文件名必须与内置套装一致。选项在打开设置时重新读取。
+- `EzResources/Panel/{名字}.png` 整段舞台背景，只认 png。选中后按列总宽等比缩放，底边对齐判定线，画在列虚化下面。列虚化大于 0 时，谱面背景和这张图一起虚化；为 0 时按原图画。颜色设置含透明度，先乘到图上再进入虚化，默认不透明白。选「无」则不画。
+- `EzResources/ColumnLight/{套装名}/` 按键光。旧路径 `Column/` 不再使用。只在选中的子文件夹里查找：先按列类型，没有再按 S、E、P、B、A、`ColumnLight`。这一串都没有就不显示。内置图只在 `EzColumnLight` 仍找不到时使用。
+- `EzResources/GameTheme/{主题}/` 判定图、连击、Early/Late 等。判定帧模板见 [HUD 组件](./HUD-组件-中文)。
+- 列宽、特殊列倍率会作用到面板列宽，以及按键计数、判定时间柱。
+- 基于 Ez Pro 的自定义皮肤功能，见 [视频简介](https://www.bilibili.com/video/BV14GDXBXEcg/?spm_id_from=333.1387.homepage.video_card.click)
+
+### Stage `layout.json`
+
+每个舞台套装在 `EzResources/Stage/{舞台名}/Stage/layout.json`。没有这份文件，或缺少 `meter`，整块舞台板不画。
+
+坐标是源图像素、Y 朝上。画到游戏里时 X、Y 都取反。
+
+| 字段 | 作用 |
+| --- | --- |
+| `body` / `back` / `grooveLight` / `overObject` / `character` | 固定槽位。`path` 相对 `Stage/{舞台名}/Stage`；不写则用该槽位原来的文件名。 |
+| `meter` | 血条。含 `gauge`、`bright`、`mask`，与 body 同一套相对坐标。 |
+| `parts` | 固定槽位之外的图，必须写 `path`，不按皮肤名分支。 |
+| `score` / `combo` | 舞台上的分数和最大连击（不是 HUD 当前连击）。各自有 `enabled`。 |
+
+`score` / `combo` 的 `path` 相对 `Stage/{舞台名}`。共用一套字形时写 `number`；分开时写 `number/score` 与 `number/combo`。字形按 body 名查找。个位锚点与 body 同一坐标系，高一位在 `x + spacing`。
+
+键数文件夹：先用与当前键数同名的目录。没有则先在同奇偶里找（先往下、不低于 4K，再往上），同奇偶耗尽后再找异奇偶。因此 7K 会先落到 5K，而不是 6K。
+
+单帧的 GrooveLight 和血条光按透明度呼吸；多帧仍播序列。
 
 ### HUD组件的自定义功能
 

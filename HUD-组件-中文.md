@@ -22,10 +22,12 @@
 ### 核心显示组件
 - **EzHUDHitResultScore**: 判定结果分数显示
   - 按 Ez2Ac 街机判定动画复刻的跳动缩放效果
-  - 可配置动画帧模板（AnimationFrameTemplate）
+  - 动画路径模板默认 `{result}/{000}`，只查 `GameTheme/{theme}/judgement/` 下从 `000.png` 起的一组。找不到时只再试 `{result}.gif`、`{result}.png`。留空则按子目录帧、同层连字符帧、gif、png 的顺序探测。帧号只认 `{0}` 和 `{000}`。
+  - **强制变形动画**默认开启。多帧在变形期间循环，结束时机由变形动画决定。变形模板与判定字体分开选：内置是手写压扁；其余项是该主题提取出的判定曲线，没有曲线时仍用手写压扁。关闭后按资源本身播放，播完即结束。
   - 支持多种HitMode（Lazer/Classic/EZ2AC/IIDX等）判定分类的模版命名，以及动态降级寻找贴图。
   - 支持全连特效（FullComboEffectEnabled）
   - 可调节混合模式（HitResultBlendModeSetting）
+  - 皮肤编辑器左侧 judgement 预览写入本组件的主题，不改全局 GameTheme。
 
 - **EzHUDScoreCounter**: 分数计数器
     - 支持主题字体选择（ThemeName）
@@ -65,8 +67,10 @@
 
 ### 核心显示组件
 - **EzHUDComboCounter**: 连击计数器
-  - 可配置 缩放、跳动 动画效果类型 
+  - 可配置 缩放、跳动 动画效果类型
+  - 连击位移按字形缩放后再播，避免原图像素直接套在缩小后的数字上
   - 支持外部自定义资源
+  - 连击数字和连击标题各自有动画模板。改全局 GameTheme 时，能对上名字的模板会套到这两个组件上。皮肤编辑器左侧 combo 预览同时写入这两个组件的字体主题。
 
 - **EzHUDComboTitle**: 连击标题显示
   - 用来实现类 O2Jam 的连击标题显示
