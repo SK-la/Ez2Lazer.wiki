@@ -48,7 +48,39 @@ Ez2Lazer provides an independent skin system separate from the original, focusin
 - `EzResources/Stage/{stage}/` is one foreground set. Folders directly under `Stage/` can be renamed; nested folder and file names must match a built-in set. The list refreshes when settings open.
 - `EzResources/Panel/{name}.png` is one image for the whole stage. Only png is listed. When selected, it scales to the total column width, sits with its bottom on the judgement line, and draws under column blur. Column blur above 0 blurs the beatmap background and this image together; 0 draws it sharp. The colour setting includes alpha and is multiplied onto the image before blur. Default is opaque white. **None** draws nothing.
 - `EzResources/ColumnLight/{set}/` is the key light. The old `Column/` path is no longer used. Lookup stays inside the selected subfolder: the column type first, then S, E, P, B, A, then `ColumnLight`. If none of those exist, nothing is shown. Built-in art is used only when `EzColumnLight` still has no match.
-- `EzResources/GameTheme/{theme}/` holds judgement, combo, and Early/Late art. Frame templates are on [HUD Widgets](./HUD-Widgets-English).
+- `EzResources/GameTheme/{theme}/` holds judgement, combo, and Early/Late art. Theme names are a built-in enum. A new folder does not add a theme. Frame lookup is below.
+
+### Frame lookup
+
+With no frame template, lookup stops at the first hit. Notes, stage sequences, column lights, judgement, combo, and the full-combo clip all use this order.
+
+1. Bare frames in a subdirectory: `{name}/000` (three digits), then `{name}/0` (one digit).
+2. Hyphen frames inside that subdirectory: `{name}-`, then `{name}_`, three digits before one digit.
+3. Same-level hyphen frames in the parent directory: `{name}-`, then `{name}_`, with the same digit order.
+4. One still image under the resource name. For the same stem, png wins over jpg, jpeg, then gif. A gif keeps its extension, because the texture loader does not probe gif on its own.
+
+Frame indices accept `{0}` and `{000}` only. `{00}` is not a frame index. Separators are `-` and `_` only.
+
+A non-empty frame template skips the four steps and looks up that one pattern. On a miss it takes one still image by resource name. A `/` before the placeholder is a subdirectory, so `{result}/{000}` only loads the sequence starting at `name/000`.
+
+Judgement art has one name step before that: the current HitMode resource name is probed first, then the fallback name.
+
+### Lists you can add to
+
+The list is read from disk when that settings section opens. A folder created while the game is running shows up after the section is opened again.
+
+| List | Path | Can you add or remove entries? |
+| --- | --- | --- |
+| Note Set | One folder level under `EzResources/note/` | Yes. The folder name is the entry. |
+| Stage Set | One folder level under `EzResources/Stage/` | Yes, including renames. Files inside the set must still match a built-in set. |
+| Panel | `EzResources/Panel/*.png` | Yes. Only png is listed. The file name without the extension is the entry. |
+| Column Set | One folder level under `EzResources/ColumnLight/` | Yes. |
+| Modify path | Every subdirectory under `EzResources/Modify/` | Yes. Read when `EzHUDSpritePlus` settings open. |
+| Modify sprite name | Images in the current Modify directory | Yes. Reread when the path or frame template changes. |
+
+Lists that do not grow from a new folder:
+
+- **GameTheme / judgement, combo, and EarlyLate fonts**: the dropdown is a built-in enum. A folder under `EzResources/GameTheme/` whose name the program does not already know does not become a theme. The left picker only shows enum names that also exist on disk.
 - Column width and the special-column factor also size the panel columns, the key counter, and the timing columns.
 - For Ez Pro-based custom skins, see [Video Introduction](https://www.bilibili.com/video/BV14GDXBXEcg/?spm_id_from=333.1387.homepage.video_card.click)
 

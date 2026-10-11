@@ -22,7 +22,7 @@ These include both general-purpose components and Mania-specific components.
 ### Core Display Components
 - **EzHUDHitResultScore**: Judgement result score display
   - Jumping scale effect replicated from Ez2Ac arcade judgement animations
-  - The path template defaults to `{result}/{000}` and only looks for the sequence starting at `000.png` under `GameTheme/{theme}/judgement/`. A miss then tries `{result}.gif` and `{result}.png` only. An empty template probes subdirectory frames, same-level hyphen frames, gif, then png. Frame indices accept `{0}` and `{000}` only.
+  - The path template defaults to `{result}/{000}`. An empty template uses the four-step frame lookup on [Skin System](./Skin-System-English). A filled template looks up only that pattern, then one still image by resource name, and does not walk the four steps again. The current HitMode resource name is probed first, then the fallback name.
   - **Force deform** is on by default. Multiple frames loop for the deform, and the deform decides when playback ends. The deform template is chosen separately from the judgement font: Built-in is the handwritten squash; other entries are that theme's extracted judgement curves, and a theme with no curves still uses the handwritten squash. When force deform is off, the clip plays as authored and ends when it finishes.
   - Supports template naming for various HitMode judgement classifications (Lazer/Classic/EZ2AC/IIDX, etc.) with dynamic downgrade texture searching
   - Supports full combo effects (FullComboEffectEnabled)
