@@ -121,6 +121,7 @@ Every part accepts these fields. Omit any of them and the default is used.
 | --- | --- |
 | `designWidth` | Design width of the stage art, default 412. Column width is mapped to stage scale through it, so custom stages may use another width. |
 | `keyPressFps` | Key animation frame rate (FPS), shared by keybase and keypress. Default 3.75, equivalent to the old fixed frame length. |
+| `keysColumnWidth` | Per-key-mode switch that scales key art to the column width, e.g. `{ "7": true, "9": true, "10": true }`. Enabled modes use the in-game column width as the key art width and keep the source height; undeclared modes keep the source pixel size. |
 
 #### Judgement line
 
@@ -149,6 +150,8 @@ Artwork lookup order: the stage's own `path` → the one selected under `EzResou
 - Key folders are named like the body (`_8key`, `_8tkey`, …) and contain `keybase` / `keypress`. If the current key count has no folder, other `*key` folders are searched, which is how 7/9/10 reuse the 5K art.
 
 Key-count folders: use the folder that matches the current key count. If it is missing, search the same odd/even group first (down to 4K, then upward), and only then the other parity. 7K therefore falls back to 5K before 6K.
+
+Borrowed key art is sized for the source key count's column spacing and overlaps when drawn as-is: declare the key count in `keysColumnWidth` as `true` to take the in-game column width as the key art width, keeping the source height. Do not enable it for full-canvas stages (every column `x` identical).
 
 #### Score / combo
 
