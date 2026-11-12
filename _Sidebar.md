@@ -1,7 +1,5 @@
 # Ez2Lazer Wiki
 
-> 游戏内 Wiki 按语言加载 [`_Sidebar.zh.md`](./_Sidebar.zh.md) / [`_Sidebar.en.md`](./_Sidebar.en.md)。本页保留双语索引供 GitHub 浏览。
-
 ## 中文
 - [功能总览](./功能总览-中文)
 - [安装指南（中文）](./安装指南-(中文))
