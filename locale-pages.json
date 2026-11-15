@@ -32,6 +32,6 @@
   "timeline-service": { "zh": "时间线服务-中文", "en": "Timeline-Service-English" },
   "tournament-service": { "zh": "角逐服务-中文", "en": "Tournament-Service-English" },
   "ez-client-realm": { "zh": "EzClientRealm-架构-中文", "en": "EzClientRealm-架构-中文" },
-  "skin-editor": { "zh": "Skin-系统-中文", "en": "Skin-Editor-English" },
+  "skin-editor": { "zh": "Ez-皮肤编辑器-中文", "en": "Ez-Skin-Editor-English" },
   "misc": { "zh": "FAQ", "en": "FAQ" }
 }

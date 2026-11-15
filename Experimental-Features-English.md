@@ -24,6 +24,14 @@ Helps developers and advanced users track and analyze audio/input latency issues
 
 Provides detailed monitoring of the internal game clock for diagnosing performance issues and synchronization anomalies.
 
+### GC type (Server / Workstation)
+
+Location: `Settings -> Experimental`.
+
+- **Server GC** (default): multi-heap, background collection; shorter main-thread pauses under heavy allocation, higher memory use.
+- **Workstation GC**: single heap, lower memory, but more frequent gen0/gen1 pauses on the main thread.
+- Requires a **game restart**; the desktop `runtimeconfig` default remains Server; Ez applies your choice early at process start.
+
 ### Local Profile / Mania Skills recompute
 
 Experimental settings can trigger Local Profile Skills **recompute** (`ComputeAsync`): aggregate scores → SSR / clear evidence → DualPanel skillsets.

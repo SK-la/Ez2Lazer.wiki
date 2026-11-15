@@ -17,6 +17,7 @@ The features here are updated periodically, but not necessarily the latest.
   - [LA Mod](./@la-mod)
   - [Community Mod](./@community-mod)
 - [Skin System](./@skin)
+  - [Ez Skin Editor](./@skin-editor)
   - [Scripted Skin](./@scripted-skin)
     - [Overview](./@scripted-skin-overview)
     - [API Reference](./@scripted-skin-api)
@@ -39,4 +40,4 @@ The features here are updated periodically, but not necessarily the latest.
 
 - After each release, update pages by feature area instead of stacking changelog on the home page.
 - The README keeps install entry points and doc index; details live in the Wiki.
-- Current code baseline: upstream `2026.911.0-tachyon`; on-disk Realm versioning is described in [Ez Client Realm](./@ez-client-realm).
+- Current code baseline: Ez2Lazer `2026.1115.0-ez2lazer`, merged upstream `2026.1115.0-lazer`; on-disk Realm `52012` — see [Ez Client Realm](./@ez-client-realm).

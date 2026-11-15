@@ -39,6 +39,11 @@ Enhanced key count conversion mod
 
 > **Cleaner (formerly CL/MC) has been removed.** Use LA Mod **NC - NoteCleanup** for beatmap note cleaning.
 
+### EXT - Extend Keys
+Mania extended key-count mod (community contribution @zzzzv)
+- Extends visible/playable columns without rewriting chart semantics
+- When stacking with key-conversion mods, check **processing order** first
+
 ### NJ - New Judgement
 New judgement system mod
 - Supports BPM-based dynamic judgement windows

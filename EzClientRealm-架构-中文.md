@@ -15,12 +15,14 @@
 | 名称 | 示例 | 何时变化 |
 |------|------|----------|
 | **`RealmAccess.schema_version`** | `52` | 与 ppy 上游一致（变量名不改）；**仅**合并上游时更新 |
-| **`RealmAccess.EZ_REALM_SCHEMA_VERSION`** | `10` | Ez 专用；每次 Ez 加持久化字段时 +1 + `applyEzMigrationsForVersion` |
-| **磁盘 Realm 版本号** | `52010`（= schema_version×1000+EZ） | Realm SDK 写入 |
+| **`RealmAccess.EZ_REALM_SCHEMA_VERSION`** | `12` | Ez 专用；每次 Ez 加持久化字段时 +1 + `applyEzMigrationsForVersion` |
+| **磁盘 Realm 版本号** | `52012`（= schema_version×1000+EZ） | Realm SDK 写入 |
 
 加字段但不提高 `EZ_REALM_SCHEMA_VERSION` → **禁止**（Realm 无法打开）。
 
-当前上游对齐标签：`2026.911.0-tachyon`（含上游 `schema_version` 52 / `RealmOnlineAsset`）。
+当前上游对齐标签：`2026.1115.0-lazer`（含上游 `schema_version` 52 / `RealmOnlineAsset`）。
+
+**Ez v12**：`BeatmapInfo` 侧星级/PP 等收口进嵌入式 `EzRatingData`；玩家技能聚合落库（wire #272）在既有 `EzPlayerDanSkillsetValue` 等模型上继续扩展。
 
 ## 数据落点（混合）
 
@@ -88,3 +90,5 @@ flowchart TB
 | 2026-07 | 上游 `schema_version` → `52`（`RealmOnlineAsset`） |
 | 2026-09 | Ez v6–v10：Ruleset xxy 版本戳、外部托管路径规范化、Mania Skills / typed ChartSkill / ChartDan |
 | 2026-09-11 | 合并上游 `2026.911.0-tachyon`；磁盘版本口径 `52010` |
+| 2026-11-02 | 合并上游 `2026.1026.0-lazer`；Ez 皮肤编辑器与 Aspire 等大版本 |
+| 2026-11-15 | 合并上游 `2026.1115.0-lazer`；Ez v12、`52012`；玩家技能落库与 Mina 域 ABCD 命名整理 |

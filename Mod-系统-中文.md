@@ -5,6 +5,11 @@
 ## 简介
 Mod 是 Ez2Lazer 中的一个浓厚的特色板块，提供了大量、全新的Mod。
 
+## 规则集补充（近期）
+
+- **Catch**：**触摸移动** Mod，在触摸屏上拖动控制接果位置（与 Relax / MovingFast 等互斥，见游戏内说明）。
+- **osu!**：**Aspire** Mod，用于游玩 Aspire 特殊滑条谱面（导入 `.osu` 后选择；判定口径与 StableClassic 对齐）。
+
 ## Mod 分类
 - 新增分类：[LA Mod(我做的)](./LA-Mod-中文)
 - 新增分类：[Community Mod(贡献者提交的)](./Community-Mod-中文)

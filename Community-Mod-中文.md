@@ -39,6 +39,11 @@ CommunityMod 是由社区贡献的扩展模组集合。这些模组由开发者�
 
 > **Cleaner（原 CL/MC）已移除**，谱面音符清理请使用 LA Mod **NC - NoteCleanup**。
 
+### EXT - Extend Keys
+Mania 扩展键数 Mod（社区贡献 @zzzzv）
+- 在不变换谱面语义的前提下扩展可视/ playable 键数
+- 与转 key 类 Mod 搭配时注意 **处理顺序**
+
 ### NJ - New Judgement
 新判定系统模组
 - 支持基于 BPM 的动态判定窗口

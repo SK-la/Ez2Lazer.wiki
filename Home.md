@@ -21,6 +21,7 @@ The features here are updated periodically, but not necessarily the latest.
   - [LA Mod](./LA-Mod-中文)
   - [Community Mod](./Community-Mod-中文)
 - [Skin 系统](./Skin-系统-中文)
+  - [Ez 皮肤编辑器](./Ez-皮肤编辑器-中文)
   - [脚本皮肤](./SCRIPTED_SKIN_README-中文)
     - [说明文档](./SCRIPTED_SKIN_OVERVIEW-中文)
     - [API 文档](./SCRIPTED_SKIN_API-中文)
@@ -53,6 +54,7 @@ The features here are updated periodically, but not necessarily the latest.
   - [LA Mod](./LA-Mod-English)
   - [Community Mod](./Community-Mod-English)
 - [Skin System](./Skin-System-English)
+  - [Ez Skin Editor](./Ez-Skin-Editor-English)
   - [Scripted Skin](./SCRIPTED_SKIN_README-English)
     - [Overview](./SCRIPTED_SKIN_OVERVIEW-English)
     - [API Reference](./SCRIPTED_SKIN_API-English)
@@ -74,4 +76,4 @@ The features here are updated periodically, but not necessarily the latest.
 ## 维护说明 / Maintenance Notes
 - 每次发版后，按功能板块更新对应页面，不再在首页堆积 changelog。
 - README 仅保留安装入口和文档索引，详细内容以 Wiki 为准。
-- 当前代码基线：上游 `2026.911.0-tachyon`；Realm 磁盘版本口径见 [Ez Client Realm 架构](./EzClientRealm-架构-中文)。
+- 当前代码基线：Ez2Lazer `2026.1115.0-ez2lazer`，已合并上游 `2026.1115.0-lazer`；Realm 磁盘版本口径见 [Ez Client Realm 架构](./EzClientRealm-架构-中文)（`52012`）。

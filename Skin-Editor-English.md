@@ -1,9 +1,9 @@
 # Skin Editor (English)
 
-[中文](./谱面编辑器-中文) | [English](./Skin-Editor-English)
+[中文](./Ez-皮肤编辑器-中文) | [English](./Skin-Editor-English)
 
-This page is kept as a navigation compatibility entry for the sidebar.
+This page is a navigation alias. Full documentation:
 
-For current editor documentation, use:
-- [Chart Editor (English)](./Chart-Editor-English)
-- [Scripted Skin Documentation Index](./SCRIPTED_SKIN_README-English)
+- [Ez Skin Editor (English)](./Ez-Skin-Editor-English)
+- [Skin System](./Skin-System-English)
+- [Scripted Skin](./SCRIPTED_SKIN_README-English)

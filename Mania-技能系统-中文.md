@@ -6,7 +6,7 @@
 
 本地的 **osu!mania 技能树**：根据你玩过的成绩，估出「你擅长什么键型、大概什么段位」，并在选歌、HUD、本地个人档案 里展示。
 
-算法思路与 [mania-hub](https://mania-tracker.com) 的 player-skills **对齐**，但全部在本地计算与存储，全程不使用联网数据。
+算法思路与 [mania-hub](https://mania-tracker.com) 的 player-skills **对齐**，但全部在本地计算与存储，全程不使用联网数据。近期版本将玩家技能摘要进一步 **落库到 Realm（Ez v12）**，并对 Mina 技能域采用 **A/B/C/D 命名** 便于对照代码与表。
 
 > **易混**：HUD 雷达里的数据源中， **XxySR / PS** 看的是谱面难度结构，属Ez端特有；切到 **Skill** 才是本系统的技能指标（浮点）。
 >

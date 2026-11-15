@@ -16,11 +16,7 @@ Ez2Lazer provides an independent skin system separate from the original, focusin
 
 ## Skin Editor
 
-### Improvements
-- When entering the skin editor, the scene maintains the original display aspect ratio scaling for better layout organization.
-- Opening the official skin editor from the main menu picks a preview beatmap for the active ruleset, so the intro does not switch the ruleset to osu!.
-- Shared HUD settings include position sliders and a uniform scale slider (about 0.01–10).
-- Added deserialization protection during skin loading to reduce failure prompts after version changes.
+The full **Ez Skin Editor** (scene library, HUD blueprints, beatmap preview layers, colour previewer, etc.) is documented in **[Ez Skin Editor](./Ez-Skin-Editor-English)**. This section keeps Ez Pro / SBI built-in parameter tabs inside the official editor.
 
 ### Ez Pro Skin Tab (New Left Tab)
 - The left picker writes the current skin config by component type: Note, Stage, Panel, EarlyLate, judgement, combo, ColumnLight.

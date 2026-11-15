@@ -13,6 +13,11 @@ Game Settings is the central entry point for Ez2Lazer-specific systems and behav
 - Local account flow supports login-state persistence for offline usage.
 - Stability protections were added in multiple modules (deserialization/guard handling).
 
+## Startup and preload
+
+- The first visit to **Settings** preloads sections in the background to reduce later open cost; section timing is visible in logs (developer/diagnostic use).
+- **Settings sub-navigation** stays visible; scroll highlight aligns with anchors for faster jumps in long lists.
+
 ## Where to Use
 - `Settings -> Ez` for Ez-specific controls.
 - `Settings -> Audio/Graphics` for latency, framerate and rendering behavior.

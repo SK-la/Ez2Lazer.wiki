@@ -6,7 +6,7 @@
 
 A **local osu!mania skill tree**: from scores you have played, estimate which key-pattern strengths and roughly which dan band you sit in — shown in song select, HUD, and Local Profile.
 
-The approach aligns with [mania-hub](https://mania-tracker.com) player-skills, but everything is computed and stored on-device with **no online data**.
+The approach aligns with [mania-hub](https://mania-tracker.com) player-skills, but everything is computed and stored on-device with **no online data**. Recent builds persist more of the player skill summary in **Realm (Ez v12)** and use **A/B/C/D domain names** for Mina skill axes where helpful.
 
 > **Easy to confuse**: among HUD radar data sources, **XxySR / PS** describe chart difficulty structure (Ez-side). Switch to **Skill** for this system’s player skill.
 >

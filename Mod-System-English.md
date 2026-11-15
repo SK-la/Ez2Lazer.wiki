@@ -5,6 +5,11 @@
 ## Introduction
 Mods are a distinctive feature of Ez2Lazer, providing a wide variety of brand-new mods.
 
+## Ruleset extras (recent)
+
+- **Catch**: **Touch move** mod — drag on touch screens to move the catcher (incompatible with Relax / MovingFast, etc.; see in-game tooltips).
+- **osu!**: **Aspire** mod — play Aspire slider charts after import (StableClassic-aligned judgement semantics).
+
 ## Mod Categories
 - New category: [LA Mod (Created by me)](./LA-Mod-English)
 - New category: [Community Mod (Submitted by contributors)](./Community-Mod-English)

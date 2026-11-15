@@ -22,6 +22,7 @@ Song Select in Ez2Lazer is not only used for selecting charts, but also serves a
 - Ez analysis component supports radar charts, KPS curves, per-column note count statistics.
 - Song-select wedge hosts **DualPanel** and radar **Skill** mode; panels can show **ChartDan** chips. See [Mania Skills System](./Mania-Skills-System-English).
 - Displays storyboard availability, video background availability, and user tags.
+- **Quick navigation** between song select, the main menu, and the music player is improved; the skin editor can preview **results** and **music player HUD** scenes.
 
 ## Notes
 - Analysis results depend on sqlite / Realm background processing; it is recommended to wait for completion during first load.
