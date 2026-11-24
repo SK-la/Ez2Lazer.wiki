@@ -2,13 +2,11 @@
 
 [中文](./Ez-皮肤编辑器-中文) | [English](./Ez-Skin-Editor-English)
 
-## What it is
-
-The **Ez Skin Editor** is a visual layout tool separate from the official HUD skin editor. It adjusts Ez HUD widgets, scene appearance, beatmap preview layers, and some skin parameters. It can hand off to the official editor, but only one editor session is active at a time.
+Use the **Ez Skin Editor** to adjust Ez HUD widgets, scene appearance, beatmap preview layers, and skin parameters in a visual workspace. You can switch between the Ez and official HUD skin editors, with one editor session open at a time.
 
 Built-in skin assets and `EzResources` are still documented under [Skin System](./Skin-System-English). For scripted skins, see [Scripted Skin](./SCRIPTED_SKIN_README-English).
 
-## How to open
+## Opening the Editor
 
 - Open the **official skin editor** from settings or gameplay, then use the scene bar and menus to reach **Ez Skin** scene groups.
 - In-game **`Ctrl+F10`** still opens skin editing quickly (same mutual-exclusion rules as the official entry).

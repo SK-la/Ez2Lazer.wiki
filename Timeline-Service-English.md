@@ -2,11 +2,9 @@
 
 [中文](./时间线服务-中文) | [English](./Timeline-Service-English) | [Architecture Overview](./Architecture-Overview-English)
 
-## What It Is
+## Replay Snapshots and Queries
 
-The Timeline Service converts "a score replay" into a binary-searchable array of snapshots. When a historical score is loaded in song select, the service immediately builds its timeline and caches it. During gameplay, Tournament HUD components query the timeline at the current game clock time to retrieve the score, ACC, combo, and miss count at that moment.
-
-It is the **data foundation for the Tournament Service** — without timelines, ghost comparison cannot function.
+The Timeline Service converts historical scores loaded in song select into cached, binary-searchable arrays of replay snapshots. During play, the Tournament HUD queries these snapshots using the current game clock to retrieve score, accuracy, combo, and misses for live comparison.
 
 ## Differences from Official Lazer
 

@@ -2,8 +2,7 @@
 
 [中文](./判定与血量-中文) | [English](./Judgement-and-Health-English)
 
-## What It Is
-Ez2Lazer extends both judgement (HitMode) and health (HealthMode) into switchable rule profiles, progressively aligning with mechanics from multiple rhythm games.
+HitMode and HealthMode define the judgement and health rules used during play. Ez2Lazer provides selectable profiles based on several rhythm games.
 
 ## Implemented Features
 - HitMode internals were rewritten for cleaner type/range representation, supporting more complete judgement types and interval displays.

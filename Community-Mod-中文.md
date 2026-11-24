@@ -2,11 +2,11 @@
 
 [中文](./Community-Mod-中文) | [English](./Community-Mod-English)
 
-## 简介
-CommunityMod 是由社区贡献的扩展模组集合。这些模组由开发者社区提交、维护，持续增加新特性。
+Community Mod 收录由社区开发者提交和维护的扩展模组。
 
-## 贡献者(YuLiangSSS/HeavenUsurper) Mod
-以下Mod由[YuLiangSSS](https://github.com/YuLiangSSS)([osu! Profile](https://osu.ppy.sh/users/15889644))开发，经过了我的算法优化和代码重构。
+## YuLiangSSS / HeavenUsurper
+
+以下模组由 YuLiangSSS 开发，Ez2Lazer 对算法和实现作了调整。 [GitHub](https://github.com/YuLiangSSS) · [osu! 档案](https://osu.ppy.sh/users/15889644)
 由于文件没有经过PR，因此git上没有他的提交记录，在此处注明原作者。
 
 ### Judgments Adjust

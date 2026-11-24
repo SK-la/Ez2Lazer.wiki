@@ -2,13 +2,14 @@
 
 [中文](./BMS-规则集-中文) | [English](./BMS-Ruleset-English)
 
-## 这是什么
-BMS 规则集用于在 Ez2Lazer 中加载和游玩 `.bms/.bme/.bml/.pms` 外部曲库。
+BMS 规则集支持加载和游玩 `.bms`、`.bme`、`.bml` 与 `.pms` 格式的外部曲库。
 
 它依赖 Ez2Lazer 的扩展接口（外部曲库同步、分析写回、键音预览与规则集扩展），因此需要使用 Ez2Lazer 对应版本。
 
-## 设置方法与设置入口
+## 设置
+
 ### 设置入口
+
 - `设置 -> BMS`：曲库路径与 BMS 相关行为设置；含 `构建 BMS 分析库`、`打开 BMS 曲库设置向导`。
 - `设置 -> Ez`：分析与扩展行为开关（影响 xxySR、分析展示）。
 - **标准 BMS 选歌（Carousel）**：footer `刷新曲库`。
@@ -57,7 +58,8 @@ flowchart LR
 - 同步层：`BMSOsuLibrarySynchronizer` 写入 Realm（`ext:set`、`ExternalContentRoot`、`Files` 相对路径）。
 - 加载层：`BeatmapManager.GetWorkingBeatmap` -> `WorkingBeatmapCache` -> `ExternalBeatmapCompositeFileStore` -> `Decoder`。
 
-## 进入游戏后哪些能力直接使用 mania
+## 共用的 Mania 功能
+
 ### 直接复用 mania 的部分
 - 难度计算主链路（mania difficulty path）。
 - 判定/计分链路中的 mania 基础组件（BMS 在此基础上做规则集扩展）。

@@ -2,13 +2,10 @@
 
 [中文](./HUD-组件-中文) | [English](./HUD-Widgets-English)
 
-## Introduction
-Many new HUD components have been added, including Ez HUD, Yu HUD, and others.
-These include both general-purpose components and Mania-specific components.
+Ez2Lazer provides general-purpose and Mania-specific HUD components, including Ez HUD and Yu HUD.
 
-> **Note**: These are Ez2Lazer-exclusive HUD components. The original lazer cannot read or recognize them, which may cause the entire JSON configuration file to fail.
->
-> When sharing skins exported from Ez2Lazer, please mention this limitation.
+> [!IMPORTANT]
+> Skin layouts that use Ez2Lazer-specific HUD components require Ez2Lazer. Include this requirement when sharing the skin.
 
 ## Implemented Features
 - **Global Coordinate Sliders** and a **uniform scale slider**: every EzHUD component can be positioned in the skin editor, with scale about 0.01–10

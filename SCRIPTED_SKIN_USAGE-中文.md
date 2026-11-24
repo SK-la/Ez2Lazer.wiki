@@ -1,4 +1,4 @@
-# 脚本皮肤使用文档
+# 脚本皮肤使用指南（中文）
 
 本页是当前版本的实际使用流程，基于最新实现（直接继承 `Skin` 类）。
 
@@ -169,7 +169,7 @@ public MySkin(SkinInfo skin, IStorageResourceProvider resources, IResourceStore<
 3. `Skin.csx`
 4. 其他 `.csx`（排除 `*Transformer.csx`）
 
-## 4. 如何把现有 C# 皮肤改成脚本
+## 4. 从 C# 皮肤迁移
 
 如果你已有 `.cs` 文件的皮肤项目，可以快速转换为脚本皮肤。
 
@@ -275,9 +275,9 @@ await SkinManager.TriggerScriptReload(scriptPath);
 - 遇到错误时查看日志定位问题
 - 可以使用 `Logger.Log()` 输出调试信息
 
-## 8. 常见问题排查
+## 8. 故障排查
 
-### 看不到皮肤
+### 皮肤未出现在选择列表
 
 检查清单：
 
@@ -309,7 +309,7 @@ await SkinManager.TriggerScriptReload(scriptPath);
 - 构造函数签名为 `(ISkin skin, IBeatmap beatmap)`
 - 重写了需要的方法（`GetDrawableComponent`、`GetConfig`）
 
-### 选择后回退默认皮肤
+### 选择后回退到默认皮肤
 
 通常是脚本加载异常：
 
@@ -326,7 +326,7 @@ await SkinManager.TriggerScriptReload(scriptPath);
 3. 查看日志中是否有重载相关消息
 4. 尝试重启游戏重新扫描
 
-### 资源文件找不到
+### 资源文件缺失
 
 1. 确认资源文件与 `.csx` 在同一目录
 2. 检查文件名拼写（区分大小写）

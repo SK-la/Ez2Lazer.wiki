@@ -2,11 +2,11 @@
 
 [中文](./Mania-判定框架-中文) | [English](./Mania-Judgement-Framework-English) | [架构总览](./新架构说明-中文)
 
-## 它是什么
+## 判定策略
 
 Mania 判定框架将「判定逻辑」从 Mania 规则集的计分链路中剥离为一套 **可插拔的策略注册表**。每条 HitMode 对应一组独立的单点判定策略（`IManiaNoteJudgementStrategy`）和长条判定策略（`IManiaHoldJudgementStrategy`），框架在运行期根据玩家当前选择的 HitMode 自动切换。
 
-## 和官方 lazer 的差异对比
+## 与 osu!lazer 的判定差异
 
 | 方面 | 官方 lazer | Ez2Lazer 判定框架 |
 |---|---|---|

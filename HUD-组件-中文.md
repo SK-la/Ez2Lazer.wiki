@@ -2,13 +2,10 @@
 
 [中文](./HUD-组件-中文) | [English](./HUD-Widgets-English)
 
-## 简介
-这里新增了许多HUD组件，包括 Ez HUD、Yu HUD 等。
-主要包含了通用组件和Mania专用组件。
+Ez2Lazer 提供通用和 Mania 专用 HUD 组件，包括 Ez HUD 和 Yu HUD。
 
-> **注意**：这些是Ez2Lazer专属HUD组件，原版lazer是无法读取识别的，可能引起整个json配置文件出错。
-> 
-> 分享Ez2lazer导出的皮肤时，请注明这一点。
+> [!IMPORTANT]
+> 包含 Ez2Lazer 专用 HUD 组件的皮肤布局需要 Ez2Lazer。分享皮肤时请注明兼容性。
 
 ## 已实现能力
 - **全局坐标滑条**与**等比缩放滑条**：皮肤编辑器里所有 EzHUD 组件可调位置，缩放约 0.01–10

@@ -2,11 +2,11 @@
 
 [中文](./Mania-判定框架-中文) | [English](./Mania-Judgement-Framework-English) | [Architecture Overview](./Architecture-Overview-English)
 
-## What It Is
+## Judgement Strategies
 
 The Mania Judgement Framework decouples judgement logic from the Mania ruleset's scoring pipeline into a **pluggable strategy registry**. Each HitMode corresponds to an independent note judgement strategy (`IManiaNoteJudgementStrategy`) and hold judgement strategy (`IManiaHoldJudgementStrategy`), with the framework automatically switching between them at runtime based on the player's selected HitMode.
 
-## Differences from Official Lazer
+## Judgement Differences from osu!lazer
 
 | Aspect | Official Lazer | Ez2Lazer Judgement Framework |
 |---|---|---|

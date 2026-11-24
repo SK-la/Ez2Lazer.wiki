@@ -3,7 +3,7 @@
 > **状态**：架构约定 / 逐步落地  
 > **核心**：继续用现有 **`client.realm`**（或 `client_{上游标签}.realm`），**不**另建第二份 `.realm` 给游戏运行时。
 
-## 原则（修订）
+## 设计原则
 
 1. **一个 Realm 文件**：Ez2Lazer 仍通过现有 [`RealmAccess`](../../osu/osu.Game/Database/RealmAccess.cs) 打开 `client.realm`，谱面/成绩/收藏与官方模型同库。
 2. **扩展官方模型**：在 `BeatmapInfo`、`ScoreInfo` 等上增加 Ez 持久化字段（或少量新 `RealmObject`），部分原 SQLite 数据迁回此文件。
@@ -24,7 +24,7 @@
 
 **Ez v12**：`BeatmapInfo` 侧星级/PP 等收口进嵌入式 `EzRatingData`；玩家技能聚合落库（wire #272）在既有 `EzPlayerDanSkillsetValue` 等模型上继续扩展。
 
-## 数据落点（混合）
+## 数据存储
 
 | 数据 | 落点 |
 |------|------|
@@ -68,7 +68,7 @@ flowchart TB
   Tool <-->|"Ez↔官方 diff"| Realm
 ```
 
-## 落地阶段
+## 实现阶段
 
 1. **Step 1**（已完成）：`ScoreInfo` 持久化 `ManiaHitMode` / `ManiaHealthMode`。
 2. **Step 2a**（已完成）：Tag → `BeatmapInfo`；`BeatmapUpdater` 写入；UI 直读 Realm。

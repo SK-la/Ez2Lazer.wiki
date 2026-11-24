@@ -1,4 +1,4 @@
-# Scripted Skin Usage Guide -English
+# Scripted Skin User Guide (English)
 
 This page describes the actual usage process for the current version, based on the latest implementation (directly inheriting the `Skin` class).
 
@@ -169,7 +169,7 @@ System searches for main script in following order:
 3. `Skin.csx`
 4. Other `.csx` files (excluding `*Transformer.csx`)
 
-## 4. Converting Existing C# Skins to Scripts
+## 4. Migrating Existing C# Skins
 
 If you already have a skin project with `.cs` files, you can quickly convert to scripted skin.
 
@@ -275,9 +275,9 @@ await SkinManager.TriggerScriptReload(scriptPath);
 - Check logs to locate problems when encountering errors
 - Can use `Logger.Log()` to output debug information
 
-## 8. Common Troubleshooting
+## 8. Troubleshooting
 
-### Cannot See Skin
+### Skin Missing from the Picker
 
 Checklist:
 
@@ -309,7 +309,7 @@ Ensure:
 - Constructor signature is `(ISkin skin, IBeatmap beatmap)`
 - Overridden necessary methods (`GetDrawableComponent`, `GetConfig`)
 
-### Falls Back to Default Skin After Selection
+### Default Skin Loads After Selection
 
 Usually script loading exception:
 
@@ -326,7 +326,7 @@ Usually script loading exception:
 3. Check logs for reload-related messages
 4. Try restarting game to rescan
 
-### Resource Files Not Found
+### Missing Resource Files
 
 1. Confirm resource files are in same directory as `.csx`
 2. Check filename spelling (case-sensitive)

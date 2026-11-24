@@ -2,7 +2,7 @@
 
 [中文](./Pixiv-主菜单背景-中文) | [English](./Pixiv-Menu-Background-English)
 
-## Overview
+## Background Source and Cache
 
 Ez2Lazer can use illustrations from your **Pixiv follow feed** as the main menu background. On song change, a random cached image from `EzResources/BG_PIXIV` is shown immediately while one new illustration may download in the background. A badge in the lower-left shows the artist and work ID; click it to open the artwork on Pixiv.
 

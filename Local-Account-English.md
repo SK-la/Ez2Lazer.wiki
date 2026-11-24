@@ -2,9 +2,7 @@
 
 [中文](./本地账户-中文) | [English](./Local-Account-English)
 
-## What is this
-
-The local account system allows players to use Ez2Lazer without an internet connection, supporting custom avatars and local data saving.
+Local accounts support offline sign-in, custom avatars, and local data storage.
 
 ## Implemented Features
 

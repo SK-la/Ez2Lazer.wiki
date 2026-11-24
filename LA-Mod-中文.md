@@ -2,8 +2,7 @@
 
 [中文](./LA-Mod-中文) | [English](./LA-Mod-English)
 
-## 简介
-LA Mod 是我做的 Mod，专注于提供富有高级感的谱面处理功能。
+LA Mod 提供谱面转换与进阶谱面处理功能。
 
 ## Mod 列表
 

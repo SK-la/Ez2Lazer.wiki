@@ -2,10 +2,6 @@
 
 [中文](./谱面编辑器-中文) | [English](./Chart-Editor-English)
 
-## What is this
-
-Enhancements to the original chart editor.
-
 ## Implemented Features
 
 - Removed old Mania dual-panel limitations, supporting higher keycounts (up to 18K) editing workflow

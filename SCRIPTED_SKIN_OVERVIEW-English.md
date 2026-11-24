@@ -1,4 +1,4 @@
-# Scripted Skin Overview Documentation -English
+# Scripted Skin Overview (English)
 
 This document describes the actual behavior of the scripted skin feature in the current branch (code is authoritative).
 

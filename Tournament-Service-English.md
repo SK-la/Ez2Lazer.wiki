@@ -2,11 +2,11 @@
 
 [中文](./角逐服务-中文) | [English](./Tournament-Service-English) | [Architecture Overview](./Architecture-Overview-English)
 
-## What It Is
+## Local Score Comparison
 
-The Tournament Service provides **local multi-score real-time comparison**. It pre-loads historical scores in the song select screen, builds timeline caches, and during gameplay drives the Three-Pillar HUD or Leaderboard to compare the current play against historical "ghosts" in real-time — no network connection, no spectate room needed.
+The Tournament Service preloads historical scores and caches their timelines in song select. During play, the Three-Pillar HUD or Leaderboard compares the current score with historical scores (ghosts) in real time. The comparison runs locally.
 
-## Comparison with Official Lazer / Other Solutions
+## Comparison with Other Score Comparison Methods
 
 | Aspect | Official Lazer | Traditional BMS (e.g. LR2) | Ez2Lazer Tournament Service |
 |---|---|---|---|

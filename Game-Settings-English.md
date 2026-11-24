@@ -2,8 +2,7 @@
 
 [中文](./游戏设置-中文) | [English](./Game-Settings-English)
 
-## What It Is
-Game Settings is the central entry point for Ez2Lazer-specific systems and behavior toggles.
+Configure Ez2Lazer performance, graphics, audio, and gameplay options in Settings.
 
 ## Implemented Features
 - **Turbo mode**: a single switch that suppresses per-frame cost outside the skin to raise frame rate. See below.

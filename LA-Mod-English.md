@@ -2,8 +2,7 @@
 
 [中文](./LA-Mod-中文) | [English](./LA-Mod-English)
 
-## Introduction
-LA Mod refers to mods created by me, focusing on providing sophisticated chart processing features.
+LA Mod provides chart conversion and advanced chart processing options.
 
 ## Mod List
 

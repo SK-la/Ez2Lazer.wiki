@@ -2,11 +2,11 @@
 
 [中文](./Community-Mod-中文) | [English](./Community-Mod-English)
 
-## Introduction
-CommunityMod is a collection of extension mods contributed by the community. These mods are submitted and maintained by the developer community, continuously adding new features.
+Community Mod collects extensions submitted and maintained by community developers.
 
-## Contributor (YuLiangSSS/HeavenUsurper) Mod
-The following mods were developed by [YuLiangSSS](https://github.com/YuLiangSSS)([osu! Profile](https://osu.ppy.sh/users/15889644)), with algorithm optimization and code refactoring by me.
+## YuLiangSSS / HeavenUsurper
+
+YuLiangSSS developed the following mods. Ez2Lazer refined their algorithms and implementation. [GitHub](https://github.com/YuLiangSSS) · [osu! profile](https://osu.ppy.sh/users/15889644)
 Since the files were not submitted through PR, his commit records are not on git, so the original author is noted here.
 
 ### Judgments Adjust

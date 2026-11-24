@@ -2,7 +2,7 @@
 
 [中文](./Pixiv-主菜单背景-中文) | [English](./Pixiv-Menu-Background-English)
 
-## 这是什么
+## 背景来源与缓存
 
 Ez2Lazer 支持将 **Pixiv 关注流** 中的插画用作主菜单背景。切歌时会从本机缓存 `EzResources/BG_PIXIV` 随机选图显示，并在后台从关注流追加下载新图；左下角显示画师与作品 ID 角标，点击可在浏览器打开 Pixiv 作品页。
 

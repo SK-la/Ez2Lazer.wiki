@@ -2,9 +2,7 @@
 
 [中文](./Mania-技能系统-中文) | [English](./Mania-Skills-System-English)
 
-## What this is
-
-A **local osu!mania skill tree**: from scores you have played, estimate which key-pattern strengths and roughly which dan band you sit in — shown in song select, HUD, and Local Profile.
+The local osu!mania skill system estimates key-pattern strengths and dan levels from played scores. Results appear in song select, the HUD, and Local Profile.
 
 The approach aligns with [mania-hub](https://mania-tracker.com) player-skills, but everything is computed and stored on-device with **no online data**. Recent builds persist more of the player skill summary in **Realm (Ez v12)** and use **A/B/C/D domain names** for Mina skill axes where helpful.
 
@@ -12,7 +10,7 @@ The approach aligns with [mania-hub](https://mania-tracker.com) player-skills, b
 >
 > The Skill radar defaults to comparing **Player** (green) and **Beatmap** (yellow) vectors. The data source is **MSD**.
 
-## Where players see it
+## Where Skills Appear
 
 | Surface | What you get |
 |---------|----------------|
@@ -92,7 +90,7 @@ Everything below uses these words. Skim once; you do not need every detail on fi
 
 Empty forever? Check whether that direction has ≥ 4 clears. Common empties: 4K jack, 6/7K speed (few delay clears).
 
-## Where data lives, and which rebuild updates it
+## Data Storage and Recalculation
 
 File-level detail: [Ez Client Realm architecture](./EzClientRealm-架构-中文) (中文). Here: **which settings action touches which Skills piece.**
 
@@ -154,7 +152,7 @@ Yes, keyed by **beatmap content hash**. Content change ⇒ new hash ⇒ treated 
 - [Experimental Features](./Experimental-Features-English)
 - [FAQ](./FAQ)
 
-## Maintainer pointers (short)
+## Implementation Reference
 
 Code under `osu.Game/EzOsuGame/Skills/`: `EzSkillProvider`, `EzSkillStore`, `EzPlayerSsrAggregator`, `EzPlayerDanAggregator`, `EzDanSkillsetFiling`, `EzChartDanEstimator`, `EzChartSkillInfo*`.  
 UI: `EzHUDDanDualPanel`, `EzHUDRadarPanel`, `BeatmapEzAnalysisWedge`, `EzLocalProfileTrackSkillsBody`.  

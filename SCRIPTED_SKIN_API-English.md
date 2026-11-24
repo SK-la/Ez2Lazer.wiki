@@ -339,7 +339,7 @@ In-game display name format: `[Script] {Name} {Creator}`
 
 Scripted skins **do not** use a standalone DI container (unlike ASP.NET auto-wiring). `SandboxedScriptRunner` compiles the script, then creates instances by **matching constructor parameters**.
 
-### What the main skin script receives
+### Main Skin Script Parameters
 
 The game loads the primary `.csx` via:
 
@@ -363,7 +363,7 @@ The loader tries compatible constructor signatures in order:
 
 `fallbackStore` is injected automatically and maps to `EzResources/ScriptedSkin/<FolderName>/`. Pass it to `base(skin, resources, fallbackStore)` so the `Skin` base class merges it into the internal resource chain.
 
-### What the Mania Transformer receives
+### Mania Transformer Parameters
 
 ```csharp
 LoadScriptAsync<SkinTransformer>(transformerPath, sourceSkin, beatmap)
@@ -376,7 +376,7 @@ LoadScriptAsync<SkinTransformer>(transformerPath, sourceSkin, beatmap)
 
 Transformers **do not** receive a separate `IStorageResourceProvider`. Use `Skin.GetTexture(...)` or pass a `Resources` field saved on the main skin.
 
-### Passing dependencies to custom helper classes
+### Dependency Injection in Helper Classes
 
 New classes in your script (custom `Drawable`, utilities, etc.) are **not** auto-injected. Common patterns:
 
@@ -438,7 +438,7 @@ When inheriting `Skin`, besides overrides you can use:
 
 ---
 
-## 8. Loading images and animations: which API to use
+## 8. Image and Animation Loading
 
 From narrowest to widest lookup scope:
 
@@ -594,7 +594,7 @@ GlobalConfigStore.Config = LocalConfig;
 GlobalConfigStore.EzConfig = Ez2ConfigManager;
 ```
 
-### How to read
+### Reading Global Configuration
 
 Both inherit framework `ConfigManager<T>`:
 

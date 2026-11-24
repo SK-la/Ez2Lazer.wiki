@@ -2,12 +2,9 @@
 
 [中文](./Skin-系统-中文) | [English](./Skin-System-English)
 
-## What It Is
-Ez2Lazer provides an independent skin system separate from the original, focusing on Mania scene performance and highly customizable HUD resources.
+The Ez2Lazer skin system supports custom Mania stages and HUD resources.
 
-- More features can be explored in-game. These features are subject to continuous improvement. This page only describes some of the key features.
-
-## New Built-in Skins
+## Built-in Skins
 
 - **Built-in EzPro Skin**: The most comprehensive skin foundation with high customization capabilities, maintaining performance while offering rich extended features.
 - **Built-in SBI Skin**: (Pure code-generated graphics) Power Bond skin, a solid-color skin suitable for top-tier minimalist players. Everything pursues simplicity and high performance, retaining only basic corner radius adjustment and note size adjustment capabilities.
@@ -38,7 +35,8 @@ The full **Ez Skin Editor** (scene library, HUD blueprints, beatmap preview laye
 - Background color blur and darkening for better background adaptation.
 - Panel skew transformation for skewed track effects (usage results are not optimal yet; detailed tuning needed in the future).
 
-## [EzResources Library]() — Custom Features
+## EzResources Library
+
 > Skin resource pack path is located in the `EzResources` folder within the data directory.
 > If you cannot find the `EzResources` folder, refer to [Installation Guide (English)](./Installation-Guide-(English))
 
@@ -166,12 +164,13 @@ Unity's `SortingOrder` differs per stage (`GrooveLight` ranges from 10 to 15), s
 
 A single-frame GrooveLight or gauge light breathes in alpha. Multi-frame art still plays as a sequence.
 
-### HUD Component Custom Features
+### Custom HUD Components
 
 - For example, `EzHUDSpritePlus` allows custom sprite sheets with customizable dynamic frame filename templates, BPM-synchronized animation speed, etc.
 - This is just an example. Please check components starting with EzHUD in-game for more widgets. More customizable components will be gradually added in the future.
 
-### C# Scripting Skin Custom Features
+### C# Scripted Skins
+
 > README：[Scripted Skin Documentation Index](./SCRIPTED_SKIN_README-English)
 >
 > System Description and Naming/Loading Rules (Required Reading): [Scripted Skin Overview Documentation](./SCRIPTED_SKIN_OVERVIEW-English)

@@ -342,7 +342,7 @@ public static SkinInfo CreateInfo() => new SkinInfo
 
 脚本皮肤**没有**独立的 DI 容器（不像 ASP.NET 那样自动解析任意类）。加载器 `SandboxedScriptRunner` 在编译脚本后，用**构造函数参数匹配**创建实例。
 
-### 主皮肤脚本注入什么
+### 主皮肤脚本的注入参数
 
 游戏加载主 `.csx` 时调用：
 
@@ -366,7 +366,7 @@ LoadScriptAsync<IScriptedSkin>(scriptPath, skinInfo, resources)
 
 `fallbackStore` 由加载器自动注入，对应 `EzResources/ScriptedSkin/<FolderName>/` 目录下的文件。把它传给 `base(skin, resources, fallbackStore)` 后，基类会把它并入 `Skin` 内部的资源链。
 
-### Mania Transformer 注入什么
+### Mania Transformer 的注入参数
 
 ```csharp
 LoadScriptAsync<SkinTransformer>(transformerPath, sourceSkin, beatmap)
@@ -379,7 +379,7 @@ LoadScriptAsync<SkinTransformer>(transformerPath, sourceSkin, beatmap)
 
 Transformer **不会**再单独注入 `IStorageResourceProvider`；需要资源时通过 `Skin.GetTexture(...)` 或把主皮肤里保存的 `Resources` 字段自行传下去。
 
-### 自定义辅助类怎么拿依赖
+### 辅助类的依赖注入
 
 脚本里新建的类（自定义 `Drawable`、工具类等）**不会**被自动注入。常见做法：
 
@@ -441,7 +441,7 @@ return new Container
 
 ---
 
-## 8. 加载图片与动画：该用哪个 API
+## 8. 图片与动画加载
 
 按查找范围从窄到宽：
 
@@ -598,7 +598,7 @@ GlobalConfigStore.Config = LocalConfig;      // 官方 OsuConfigManager
 GlobalConfigStore.EzConfig = Ez2ConfigManager;
 ```
 
-### 读取方式
+### 读取全局配置
 
 两者均继承框架 `ConfigManager<T>`，常用 API：
 

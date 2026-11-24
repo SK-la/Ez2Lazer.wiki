@@ -2,9 +2,7 @@
 
 [中文](./试验功能-中文) | [English](./Experimental-Features-English)
 
-## What is this
-
-Experimental features are new capabilities in Ez2Lazer that are currently being tested. They may be unstable or adjusted in future versions.
+These features are available for testing. Their behaviour may change between releases.
 
 ## Current Experimental Features
 

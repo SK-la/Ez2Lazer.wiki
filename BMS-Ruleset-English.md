@@ -2,7 +2,6 @@
 
 [中文](./BMS-规则集-中文) | [English](./BMS-Ruleset-English)
 
-## What This Is
 The BMS ruleset enables loading and playing external `.bms/.bme/.bml/.pms` libraries in Ez2Lazer.
 
 It relies on Ez2Lazer extension interfaces (external library sync, analysis writeback, keysound preview, and ruleset extensions), so use a compatible Ez2Lazer build.
