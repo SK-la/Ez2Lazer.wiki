@@ -14,6 +14,11 @@ Ez2Lazer provides an independent skin system separate from the original, focusin
 - **Built-in Ez2 Skin**: (Pure code-generated graphics) The original Ez2Lazer built-in skin.
 - All three built-in skins feature unique event subscription mechanisms that effectively reduce performance pressure in high KPS scenarios (e.g., 10k full key sound, Full LN charts, at peak 80 KPS, frame drop situations can be reduced by more than 50%).
 
+## Legacy and External Skins
+
+- Importing legacy skin folders deduplicates archives and persists folder metadata. Edits to external skin folders can be saved and written back.
+- External skins store instantiation information per folder, so separate folders do not overwrite each other. Retro external skins support loading and write-back, with compatibility for legacy types.
+
 ## Skin Editor
 
 The full **Ez Skin Editor** (scene library, HUD blueprints, beatmap preview layers, colour previewer, etc.) is documented in **[Ez Skin Editor](./Ez-Skin-Editor-English)**. This section keeps Ez Pro / SBI built-in parameter tabs inside the official editor.

@@ -6,6 +6,8 @@
 
 脚本皮肤允许通过 `.csx` C# 脚本文件自定义游戏皮肤，放置在 `EzResources/ScriptedSkin/` 目录下，游戏内自动发现并加载。同一目录可同时放置与传统皮肤相同的 `skin.ini`、图层 `*.json` 与素材文件。
 
+**安全提示：**脚本会在游戏进程内以当前用户权限运行，可以读写文件、启动进程并访问网络，没有沙箱。只启用你信任的脚本；修改开关后需要重启游戏。关闭时不会扫描脚本目录；启用后列表显示目录名，选中皮肤时才编译并运行脚本。
+
 **核心特点：**
 - 直接继承 `Skin` 类，无需实现特殊接口
 - 支持热重载，修改脚本后自动生效
@@ -45,52 +47,13 @@ EzResources/
 
 ## 3. 发现与加载流程
 
-对应实现：`osu.Game/Skinning/SkinManager.cs`
+启用脚本皮肤并重启后，游戏扫描 `EzResources/ScriptedSkin/`，在每个子目录查找主脚本。匹配顺序为同名 `<DirectoryName>.csx`、`*Skin.csx`、`Skin.csx`，然后是其他非 Transformer 的 `.csx`。
 
-### 扫描阶段
-
-1. 扫描 `EzResources/ScriptedSkin/*` 子目录
-2. 每个子目录寻找主脚本（优先级从高到低）：
-   - `<DirectoryName>.csx`（按目录名匹配的脚本）
-   - `*Skin.csx`（按文件名排序取第一个）
-   - `Skin.csx`
-   - 其他 `.csx`（排除 `*Transformer.csx`）
-3. 读取脚本元数据：
-   - 优先调用 `CreateInfo()` 静态方法
-   - 其次通过类型反射推断
-4. 生成虚拟 `SkinInfo`：
-   - `ID`：按目录名稳定生成（MD5 哈希）
-   - `Hash`：保存目录名用于路径反查
-   - `InstantiationInfo`：指向 `Skin` 子类类型
-
-### 加载阶段
-
-5. 在皮肤选择列表显示，名称格式：`[Script] {Name} {Creator}`
-6. 用户选择时：
-   - 用 Roslyn 编译 `.csx` 脚本
-   - 通过反射实例化 `Skin` 子类
-   - 自动注入脚本目录的 fallback resource store
-7. 加载同目录的资源文件：
-   - `skin.ini`：解析为 `Configuration`
-   - `{GlobalSkinnableContainers}.json`：如 `MainHUDComponents.json`
-   - 贴图、音效等素材文件
+选中皮肤时，游戏用 Roslyn 编译脚本，读取 `CreateInfo()`，实例化 `Skin` 子类并从同目录读取 `skin.ini`、HUD 布局和素材。
 
 ## 4. 游戏内显示名规则
 
-对应实现：`osu.Game/Skinning/SkinInfo.cs`
-
-脚本皮肤显示名固定模板：
-
-```
-[Script] {Name} {Creator}
-```
-
-其中：
-
-- 仅脚本皮肤使用该模板
-- `Name`、`Creator` 来自脚本的 `CreateInfo()` 返回的 `SkinInfo`
-- `Creator` 为空时自动 `TrimEnd()`，不会残留尾部空格
-- 示例：`[Script] MySkin AuthorName` 或 `[Script] MySkin`（无作者时）
+选择列表显示 `[Script] <目录名>`，例如 `[Script] MySkin`。脚本里的 `CreateInfo()` 在加载时提供皮肤元数据。要修改选择列表的名称，请重命名文件夹并刷新列表。
 
 ## 5. Protected 保护模式
 

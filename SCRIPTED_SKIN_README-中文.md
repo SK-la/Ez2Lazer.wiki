@@ -4,6 +4,8 @@
 
 ## 文档清单
 
+> 脚本皮肤会在游戏进程内以当前用户权限运行，可以读写文件、启动进程和访问网络，**没有沙箱**。只启用你信任的脚本；修改开关后重启游戏生效。
+
 - 系统说明与命名/加载规则（必读）：[**脚本皮肤说明文档**](./SCRIPTED_SKIN_OVERVIEW-中文)
 
 - 接口与关键类 API 参考：[**脚本皮肤 API 文档**](./SCRIPTED_SKIN_API-中文)
@@ -33,7 +35,7 @@
 1. 在 `EzResources/ScriptedSkin/<FolderName>/` 创建目录
 2. 创建 `<FolderName>.csx` 主脚本文件
 3. 继承 `Skin` 类并提供 `CreateInfo()` 静态方法
-4. 启动游戏，选择 `[Script] <Name> <Creator>` 皮肤
+4. 在皮肤设置启用脚本皮肤并重启，再选择 `[Script] <目录名>`
 
 ### 关键规则
 
@@ -43,7 +45,7 @@
 - **兼容旧命名**：`Skin.csx`、`ManiaTransformer.csx`
 - **不要写 namespace**：`.csx` 使用全局命名空间
 - **必须提供 CreateInfo()**：返回 `SkinInfo` 元数据
-- **游戏显示名模板**：`[Script] {Name} {Creator}`（`Creator` 为空时自动省略尾部空格）
+- **选择列表标签**为 `[Script] <目录名>`。`CreateInfo()` 在脚本加载时提供皮肤元数据
 
 ## 下一步
 

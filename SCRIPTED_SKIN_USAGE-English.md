@@ -2,6 +2,8 @@
 
 This page describes the actual usage process for the current version, based on the latest implementation (directly inheriting the `Skin` class).
 
+> **Security warning:** scripts run in the game process with your user privileges. They can read and write files, start processes, and access the network. There is no sandbox. Run only scripts you trust. Restart the game after enabling scripted skins.
+
 ## 1. Quick Start
 
 ### Step 1: Create Directory
@@ -104,7 +106,7 @@ Combo4: 242,24,57
 
 1. Launch game
 2. Open skin selection menu
-3. Find and select `[Script] MySkin Your Name`
+3. Enable scripted skins and restart, then select `[Script] MySkin`
 4. Enter gameplay to see effects
 
 ## 2. Resource File Management
@@ -212,37 +214,9 @@ If you already have a skin project with `.cs` files, you can quickly convert to 
    - Select scripted skin
    - Check display and behavior
 
-## 5. Display Name and Author Information
+## 5. Picker Label and Author Information
 
-Scripted skin display template is fixed:
-
-```
-[Script] {Name} {Creator}
-```
-
-### Description
-
-- `Name` and `Creator` come from `SkinInfo` returned by script's `CreateInfo()`
-- No trailing space when `Creator` is empty
-- Examples:
-  - `Name = "MySkin"`, `Creator = "Author"` → `[Script] MySkin Author`
-  - `Name = "MySkin"`, `Creator = ""` → `[Script] MySkin`
-
-### Modifying Display Name
-
-Modify in `CreateInfo()`:
-
-```csharp
-public static SkinInfo CreateInfo() => new SkinInfo
-{
-    Name = "New Name",           // Modify here
-    Creator = "New Author",      // Modify here
-    Protected = false,
-    InstantiationInfo = typeof(MySkin).GetInvariantInstantiationInfo(),
-};
-```
-
-Save file after modification, wait for hot reload to take effect.
+The picker shows `[Script] <folder name>`. To change the label, rename the folder and refresh the list. The game reads `Name` and `Creator` from `CreateInfo()` after you select the skin and its script loads.
 
 ## 6. Protected Mode
 
@@ -341,7 +315,7 @@ Usually script loading exception:
 
 - **Syntax errors**: Check braces, semicolons, etc.
 - **Constructor signature mismatch**: Must have `(SkinInfo, IStorageResourceProvider, IResourceStore<byte[]>)` constructor
-- **References sandbox-restricted APIs**: Avoid using filesystem, network, and other dangerous APIs
+- **Script permissions**: Scripts have no sandbox and may access files, processes, and network resources allowed to the current user. Run only scripts from sources you trust.
 - **Missing using references**: Supplement namespaces based on compilation errors
 - **Type name conflicts**: Ensure class names are unique, don't conflict with system types
 

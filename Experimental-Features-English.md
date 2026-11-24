@@ -38,6 +38,10 @@ Experimental settings can trigger Local Profile Skills **recompute** (`ComputeAs
 
 Song-select DualPanel and radar Skill mode are read-only; recompute starts here. See [Mania Skills System](./Mania-Skills-System-English).
 
+### Audio Driver Latency Check
+
+Choose **Run audio driver latency check** in Experimental Features. The test screen lets you select an audio device and trigger a built-in sample to validate input-to-playback timing through the active output driver. Leaving the screen restores the previous device. Measurement ends at the PCM threshold in the output path and does not include the time until sound reaches the speakers.
+
 ## How to Enable
 
 These features are disabled by default and need to be manually enabled in the advanced options of settings.

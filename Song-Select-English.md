@@ -24,6 +24,12 @@ Song Select in Ez2Lazer is not only used for selecting charts, but also serves a
 - Displays storyboard availability, video background availability, and user tags.
 - **Quick navigation** between song select, the main menu, and the music player is improved; the skin editor can preview **results** and **music player HUD** scenes.
 
+## Chart Analysis and Skill Axes
+
+- Sunny SR4 persists six skill axes and displays them on the song-select skill panel. Skill stars follow the active analysis system. Column counts appear in the summary, while star ratings appear in the rating panel.
+- **KeyPattern (EKP)** is a separate chart-analysis system with five axes quantized from Sunny stars. It reads Sunny star ratings and PP. Pattern slots and player skill tags are managed independently.
+- Skill-axis sorting and grouping follow the radar on the right side of the wedge. Inventory analysis axes also have a radar view, and batch analysis does not run inside the song-select session.
+
 ## Notes
 - Analysis results depend on sqlite / Realm background processing; it is recommended to wait for completion during first load.
 - Skills (SSR / DualPanel) need a manual recompute from Experimental / Local Profile settings; song select only reads existing results.

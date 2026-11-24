@@ -2,6 +2,8 @@
 
 本页是当前版本的实际使用流程，基于最新实现（直接继承 `Skin` 类）。
 
+> **安全提醒：**脚本会在游戏进程内以当前用户权限运行，可以读写文件、启动进程和访问网络，没有沙箱。只运行你信任的脚本；启用脚本皮肤后需要重启游戏。
+
 ## 1. 快速开始
 
 ### 第一步：创建目录
@@ -104,7 +106,7 @@ Combo4: 242,24,57
 
 1. 启动游戏
 2. 打开皮肤选择菜单
-3. 找到并选择 `[Script] MySkin Your Name`
+3. 启用脚本皮肤并重启后，选择 `[Script] MySkin`
 4. 进入游戏即可看到效果
 
 ## 2. 资源文件管理
@@ -212,37 +214,9 @@ public MySkin(SkinInfo skin, IStorageResourceProvider resources, IResourceStore<
    - 选择脚本皮肤
    - 检查显示与行为是否正常
 
-## 5. 显示名与作者信息
+## 5. 选择列表名称与作者信息
 
-脚本皮肤显示模板固定：
-
-```
-[Script] {Name} {Creator}
-```
-
-### 说明
-
-- `Name`、`Creator` 来自脚本的 `CreateInfo()` 返回的 `SkinInfo`
-- `Creator` 为空时不显示尾部空格
-- 示例：
-  - `Name = "MySkin"`, `Creator = "Author"` → `[Script] MySkin Author`
-  - `Name = "MySkin"`, `Creator = ""` → `[Script] MySkin`
-
-### 修改显示名
-
-在 `CreateInfo()` 中修改：
-
-```csharp
-public static SkinInfo CreateInfo() => new SkinInfo
-{
-    Name = "新名称",           // 修改这里
-    Creator = "新作者",        // 修改这里
-    Protected = false,
-    InstantiationInfo = typeof(MySkin).GetInvariantInstantiationInfo(),
-};
-```
-
-修改后保存文件，等待热重载生效。
+选择列表显示 `[Script] <目录名>`。要修改列表名称，请重命名文件夹后刷新列表。`CreateInfo()` 中的 `Name` 和 `Creator` 是游戏选中皮肤、加载脚本之后读取的元数据。
 
 ## 6. 保护模式（Protected）
 
@@ -341,7 +315,7 @@ await SkinManager.TriggerScriptReload(scriptPath);
 
 - **语法错误**：检查大括号、分号等
 - **构造签名不匹配**：必须有 `(SkinInfo, IStorageResourceProvider, IResourceStore<byte[]>)` 构造函数
-- **引用受沙箱限制的 API**：避免使用文件系统、网络等危险 API
+- **脚本权限**：脚本没有沙箱，可访问当前用户权限允许的文件、进程和网络资源；只运行可信来源的脚本。
 - **缺少 using 引用**：根据编译错误补充命名空间
 - **类型名称冲突**：确保类名唯一，不与系统类型冲突
 

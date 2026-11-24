@@ -53,6 +53,10 @@ Location: `Settings -> Ez`. Off by default.
 
 New installs default to the **g0v0** server preset (`lazer.g0v0.top`). The server settings can switch back to official.
 
+## Results Replay Export
+
+The **Export** menu in the results footer can export a replay as standard-precision `.osr` or high-precision `.ezosr`. Both formats retain score metadata, and existing replay formats remain available.
+
 ## Audio Output Paths (Windows)
 
 In-game tooltips only show a compact path table. Details and troubleshooting live here.

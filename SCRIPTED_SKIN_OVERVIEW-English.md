@@ -4,7 +4,9 @@ This document describes the actual behavior of the scripted skin feature in the 
 
 ## 1. Objective
 
-Scripted skins allow customization of game skins through `.csx` C# script files, placed in the `EzResources/ScriptedSkin/` directory, automatically discovered and loaded in-game. The same directory can simultaneously contain traditional skin files such as `skin.ini`, layer `*.json` files, and asset files.
+Scripted skins allow customization of the game through `.csx` C# scripts placed in `EzResources/ScriptedSkin/`. The game discovers and loads them automatically. The same directory can contain traditional skin files such as `skin.ini`, layer `*.json` files, and assets.
+
+**Security warning:** scripts run in the game process with your user privileges. They can read and write files, start processes, and use the network. There is no sandbox. Enable only scripts from sources you trust. Restart the game after changing the setting. When disabled, the script folder is not scanned. When enabled, the list shows folder names and a script is compiled and run only after that skin is selected.
 
 **Core Features:**
 - Directly inherit the `Skin` class, no need to implement special interfaces
@@ -45,52 +47,13 @@ EzResources/
 
 ## 3. Discovery and Loading Process
 
-Implementation: `osu.Game/Skinning/SkinManager.cs`
+After you enable scripted skins and restart, the game scans `EzResources/ScriptedSkin/` for a main script in each subfolder. It checks for a matching `<DirectoryName>.csx`, then `*Skin.csx`, then `Skin.csx`, and finally other `.csx` files excluding transformers.
 
-### Scanning Phase
-
-1. Scan `EzResources/ScriptedSkin/*` subdirectories
-2. Each subdirectory searches for main script (priority from high to low):
-   - `<DirectoryName>.csx` (script matching directory name)
-   - `*Skin.csx` (first one sorted by filename)
-   - `Skin.csx`
-   - Other `.csx` files (excluding `*Transformer.csx`)
-3. Read script metadata:
-   - Prefer calling `CreateInfo()` static method
-   - Otherwise infer through type reflection
-4. Generate virtual `SkinInfo`:
-   - `ID`: Stably generated from directory name (MD5 hash)
-   - `Hash`: Stores directory name for path reverse lookup
-   - `InstantiationInfo`: Points to `Skin` subclass type
-
-### Loading Phase
-
-5. Display in skin selection list with format: `[Script] {Name} {Creator}`
-6. When user selects:
-   - Compile `.csx` script using Roslyn
-   - Instantiate `Skin` subclass via reflection
-   - Automatically inject fallback resource store from script directory
-7. Load resource files from same directory:
-   - `skin.ini`: Parsed as `Configuration`
-   - `{GlobalSkinnableContainers}.json`: e.g., `MainHUDComponents.json`
-   - Textures, sound effects, and other asset files
+When you select the skin, the game compiles the script with Roslyn, reads `CreateInfo()`, instantiates the `Skin` subclass, and loads `skin.ini`, HUD layouts, and assets from the same folder.
 
 ## 4. In-Game Display Name Rules
 
-Implementation: `osu.Game/Skinning/SkinInfo.cs`
-
-Scripted skin display name uses fixed template:
-
-```
-[Script] {Name} {Creator}
-```
-
-Where:
-
-- Only scripted skins use this template
-- `Name` and `Creator` come from `SkinInfo` returned by script's `CreateInfo()`
-- `Creator` is automatically `TrimEnd()` when empty, leaving no trailing spaces
-- Examples: `[Script] MySkin AuthorName` or `[Script] MySkin` (when no author)
+The skin picker shows `[Script] <folder name>`, such as `[Script] MySkin`. The script's `CreateInfo()` supplies skin metadata when loaded. To change the picker label, rename the folder and refresh the list.
 
 ## 5. Protected Mode
 

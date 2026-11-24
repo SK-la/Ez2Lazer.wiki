@@ -20,7 +20,7 @@
 
 加字段但不提高 `EZ_REALM_SCHEMA_VERSION` → **禁止**（Realm 无法打开）。
 
-当前上游对齐标签：`2026.1115.0-lazer`（含上游 `schema_version` 52 / `RealmOnlineAsset`）。
+当前上游对齐标签：`2026.1117.0-lazer`（含上游 `schema_version` 52 / `RealmOnlineAsset`）。当前发行的磁盘 Realm 仍为 `52012`，没有新增 Ez schema 迁移。
 
 **Ez v12**：`BeatmapInfo` 侧星级/PP 等收口进嵌入式 `EzRatingData`；玩家技能聚合落库（wire #272）在既有 `EzPlayerDanSkillsetValue` 等模型上继续扩展。
 

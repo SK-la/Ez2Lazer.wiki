@@ -76,4 +76,4 @@ The features here are updated periodically, but not necessarily the latest.
 ## 维护说明 / Maintenance Notes
 - 每次发版后，按功能板块更新对应页面，不再在首页堆积 changelog。
 - README 仅保留安装入口和文档索引，详细内容以 Wiki 为准。
-- 当前代码基线：Ez2Lazer `2026.1115.0-ez2lazer`，已合并上游 `2026.1115.0-lazer`；Realm 磁盘版本口径见 [Ez Client Realm 架构](./EzClientRealm-架构-中文)（`52012`）。
+- 当前代码基线：Ez2Lazer `2026.1122.0-ez2lazer`，已合并上游 `2026.1117.0-lazer`；运行时为 .NET 11 / C# 15，默认启用 net11 Runtime Async。Realm 磁盘版本口径见 [Ez Client Realm 架构](./EzClientRealm-架构-中文)（`52012`）。

@@ -58,8 +58,14 @@ These include both general-purpose components and Mania-specific components.
     - Supports dynamic resource loading
     - Configurable path modification (ModifyPath)
     - Supports frame templates (FrameTemplate)
+    - Resource paths are no longer limited to a fixed set of file extensions
     - Suitable for custom animations and effects
     - Can sync animation speed to the beat, including the final playback rate from rate-changing mods
+
+## Lane Slider and Results Offset
+
+- The Ez-themed lane slider changes its value by dragging left or right and resets on click.
+- A **HitResult Offset** control is available in the results footer. Drag it to adjust the offset or click to reset it.
 
 ## Mania Ruleset Components (EzMania/HUD)
 

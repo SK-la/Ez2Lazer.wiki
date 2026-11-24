@@ -693,7 +693,6 @@ You still need explicit `using` for types outside that list (e.g. `osu.Game.EzOs
 
 ## 12. Security and limits
 
-- Scripts compile and run **inside the game process** — trusted local code, not a full sandbox.
-- Source must not contain strings like `System.IO`, `System.Net`, `System.Reflection`, etc. (`SandboxedScriptRunner.validateScriptSafety`). Access files via `IResourceStore` / `TextureStore` / `EzResourceStore`.
-- For paths outside the script folder, use `EzResourceStore.Get` / `Files` for `EzResources`; do not call `File.ReadAllText`.
+- Scripts run **inside the game process with your user privileges**. They can read and write files, start processes, and use the network. There is no sandbox. Run only scripts from sources you trust.
+- For skin assets, `IResourceStore` / `TextureStore` / `EzResourceStore` follow the game's resource lookup flow.
 - See [`docs/ScriptedSkin-Security.md`](https://github.com/SK-la/Ez2Lazer/blob/master/docs/ScriptedSkin-Security.md) in the repo for details.

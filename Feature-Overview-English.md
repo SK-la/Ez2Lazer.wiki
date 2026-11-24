@@ -5,17 +5,17 @@
 This page groups Ez2Lazer capabilities by feature area, so you can read docs by workflow instead of raw release timeline.
 
 ## Core Areas
-- [Song Select](./Song-Select-English): chart preview, analysis charts, song branch library, enhanced filtering/sorting, full sound preview.
-- [Game Settings](./Game-Settings-English): Ez chart analysis, score bonus, turntable axis, turbo mode, the main-menu logo fill, the visualizer, and song select keeping the menu background.
-- [Skin System](./Skin-System-English) / [Ez Skin Editor](./Ez-Skin-Editor-English): scene HUD layout, full-map preview layers, note colouring; EzPro/SBI/Ez2 and `EzResources`.
-- [Mod System](./Mod-System-English): key conversion, PS generation, Community/LA extensions; recent adds include Mania **EXT** key extension and Catch **touch move**.
-- [HUD Widgets](./HUD-Widgets-English): judgement statistics, score components, radar charts, dynamic sprites, offset display and many other visualization controls.
-- [Mania Skills System](./Mania-Skills-System-English): local SSR / CSI / ChartDan / DualPanel skill portrait in song select and Local Profile.
+- [Song Select](./Song-Select-English): chart and hitsound previews, song branch libraries and filters, plus Sunny SR4 and KeyPattern analysis axes.
+- [Game Settings](./Game-Settings-English): Ez chart analysis, score bonus, turntable axis, turbo mode, main menu and visualizer settings, and results replay export.
+- [Skin System](./Skin-System-English) / [Ez Skin Editor](./Ez-Skin-Editor-English): scene HUD layouts, full-map preview layers, note colouring, and persistent legacy and external skins.
+- [Mod System](./Mod-System-English): key conversion, PS generation, Community/LA extensions, Mania **EXT**, Catch **touch move**, and horizontal and vertical mod picker layouts.
+- [HUD Widgets](./HUD-Widgets-English): judgement statistics, score components, radar charts, dynamic sprites, lane sliders, and the results HitResult Offset control.
+- [Mania Skills System](./Mania-Skills-System-English): local SSR / CSI / Sunny SR4 / KeyPattern / ChartDan / DualPanel skill portrait in song select and Local Profile.
 - [Desktop Pet](./Desktop-Pet-English): fullscreen pet layer outside skins, packs of frame folders, per-scene toggles and pet.json rules.
 - [Chart Editor](./Chart-Editor-English): 18K support, timeline and interaction improvements, A-B loop mode.
 - [Judgement and Health](./Judgement-and-Health-English): HitMode/HealthMode aligned with multiple rhythm game modes, with corresponding special mechanics.
 - [Local Account](./Local-Account-English): supports local accounts, any account can use local custom avatars.
-- [Experimental Features](./Experimental-Features-English): sub-frame compensation, latency/clock surveys, selectable **GC type** (Server / Workstation), etc.
+- [Experimental Features](./Experimental-Features-English): sub-frame compensation, latency/clock surveys, per-driver audio latency checks, selectable **GC type** (Server / Workstation), etc.
 
 ## Table Index
 - [Judgement and Health Tables](./HitMode-&-HealthMode-Tables): HitMode/HealthMode numeric tables for quick lookup.
@@ -39,6 +39,6 @@ This page groups Ez2Lazer capabilities by feature area, so you can read docs by 
 - **Startup and settings**: observable settings preload sections, Framework ReadyToRun and startup diagnostics; settings sub-navigation always visible.
 
 ## Version Scope
-- Current release: `2026.1115.0-ez2lazer`; upstream baseline `2026.1115.0-lazer` (includes .NET 10).
+- Current release: `2026.1122.0-ez2lazer`; upstream baseline `2026.1117.0-lazer`. The client uses .NET 11 / C# 15 with net11 Runtime Async enabled by default.
 - Docs are maintained by feature area, not as a chronological changelog dump; Realm version numbers live in [Ez Client Realm architecture](./EzClientRealm-架构-中文).
 - For full changelog details, check [Releases](https://github.com/SK-la/Ez2Lazer/releases).

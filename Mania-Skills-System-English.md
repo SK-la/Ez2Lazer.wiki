@@ -24,6 +24,13 @@ The approach aligns with [mania-hub](https://mania-tracker.com) player-skills, b
 
 Song select emphasizes “this chart’s dan + your matching skillsets”. Local Profile emphasizes the full recomputed player portrait.
 
+## Chart Analysis Axes
+
+- Sunny SR4 persists six chart skill axes and shows them on the song-select skill panel. Skill stars follow the active analysis system. Column counts appear in the summary, while star ratings appear in the rating panel.
+- **KeyPattern (EKP)** is a separate chart-analysis system. Its five axes are quantized from Sunny stars and read Sunny star ratings and PP. Pattern slots are independent of player skill tags.
+- Song-select skill-axis sorting and grouping follow the radar on the right side of the wedge. Inventory analysis axes also have a radar view, and batch analysis runs in the background.
+- ChartDan uses chart object counts to decide when to store and display an LN dan. The LN ratio is the hold count divided by the total object count.
+
 ### UI screenshots
 
 ![Song select: Ez analysis wedge](./images/Wedge-EzAnalysis.png)

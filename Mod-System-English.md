@@ -17,6 +17,10 @@ Mods are a distinctive feature of Ez2Lazer, providing a wide variety of brand-ne
 - Processing Order: Determines the processing sequence when multiple mods are applied. Lower values have higher priority.
   - When conversion results are not ideal, check the processing order first.
 
+## Mod Picker Layout
+
+The mod picker supports **Horizontal** and **Vertical** layouts. The vertical layout can edit groups and hidden mods. In layout editing, drag **Column shear** left or right to adjust the tilt, or click to reset it.
+
 ## Extended Capabilities
 - In Song Select, the Ez Toolbox provides functionality to export mod-converted charts, with support for batch packaging into .zip files.
   - In principle, I cannot restrict how you use these conversion results, but please do not use them for commercial purposes.

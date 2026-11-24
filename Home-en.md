@@ -40,4 +40,4 @@ The features here are updated periodically, but not necessarily the latest.
 
 - After each release, update pages by feature area instead of stacking changelog on the home page.
 - The README keeps install entry points and doc index; details live in the Wiki.
-- Current code baseline: Ez2Lazer `2026.1115.0-ez2lazer`, merged upstream `2026.1115.0-lazer`; on-disk Realm `52012` — see [Ez Client Realm](./@ez-client-realm).
+- Current code baseline: Ez2Lazer `2026.1122.0-ez2lazer`, merged upstream `2026.1117.0-lazer`, on .NET 11 / C# 15 with net11 Runtime Async enabled by default; on-disk Realm `52012` — see [Ez Client Realm](./@ez-client-realm).

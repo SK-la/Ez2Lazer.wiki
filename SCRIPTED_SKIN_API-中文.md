@@ -714,8 +714,7 @@ Texture? tex = Skin.GetTexture("hit300");
 
 ## 12. 安全与限制
 
-- 脚本在**游戏进程内**编译运行，属于受信任本地代码，不是完全沙箱。
-- 源码禁止直接出现 `System.IO`、`System.Net`、`System.Reflection` 等字符串（见 `SandboxedScriptRunner.validateScriptSafety`）；资源访问应通过 `IResourceStore` / `TextureStore` / `EzResourceStore`。
-- 脚本目录外的文件：用 `EzResourceStore.Get` / `Files` 访问 `EzResources`；不要尝试 `File.ReadAllText`。
+- 脚本在**游戏进程内**以当前用户权限运行，可以读写文件、启动进程并访问网络，没有沙箱。只运行来自可信来源的脚本。
+- 加载皮肤资源时仍建议使用 `IResourceStore` / `TextureStore` / `EzResourceStore`，以遵循游戏的资源查找流程。
 - 详细说明见仓库 [`docs/ScriptedSkin-Security.md`](https://github.com/SK-la/Ez2Lazer/blob/master/docs/ScriptedSkin-Security.md)。
 

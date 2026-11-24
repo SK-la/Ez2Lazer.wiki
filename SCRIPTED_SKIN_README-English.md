@@ -4,6 +4,8 @@
 
 ## Documentation List
 
+> Scripted skins run in the game process with your user privileges. They can read and write files, start processes, and access the network. **There is no sandbox.** Enable only scripts you trust. Restart the game after changing the setting.
+
 - System overview and naming/loading rules (required reading): [**Overview**](./SCRIPTED_SKIN_OVERVIEW-English)
 
 - Interface and key class API reference: [**API Reference**](./SCRIPTED_SKIN_API-English)
@@ -33,7 +35,7 @@ The current scripted skin implementation **directly inherits the `Skin` class**,
 1. Create directory at `EzResources/ScriptedSkin/<FolderName>/`
 2. Create `<FolderName>.csx` main script file
 3. Inherit `Skin` class and provide `CreateInfo()` static method
-4. Launch game, select `[Script] <Name> <Creator>` skin
+4. Enable scripted skins in skin settings and restart, then select `[Script] <folder name>`
 
 ### Key Rules
 
@@ -43,7 +45,7 @@ The current scripted skin implementation **directly inherits the `Skin` class**,
 - **Legacy compatible**: `Skin.csx`, `ManiaTransformer.csx`
 - **Do not write namespace**: `.csx` uses global namespace
 - **Must provide CreateInfo()**: Returns `SkinInfo` metadata
-- **In-game display name template**: `[Script] {Name} {Creator}` (`Creator` trailing space automatically omitted when empty)
+- **Picker label** uses `[Script] <folder name>`. `CreateInfo()` supplies the skin metadata when the script loads
 
 ## Next Steps
 
