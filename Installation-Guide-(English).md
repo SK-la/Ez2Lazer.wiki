@@ -16,7 +16,7 @@ To share files with osu!stable using hard links, place both data directories on 
 
 ## Install EzResources
 
-Download an archive from the [EzResources resource pack](https://la1225-my.sharepoint.com/:f:/g/personal/la_la1225_onmicrosoft_com/IgCpCVsBWzI8S7qWdOEfDhBbAcvV5G-m4EJ5LEc6N8OFAyI) on OneDrive and extract it into the data directory.
+Download an archive from the [EzResources resource pack](https://1drv.ms/f/c/f3cc2de32b3b7226/IgAbDZ7r-Dc6SIo3Sg-6h63HAfOr8R4BGymvlv9hPZaVeSA?e=WF2rvz) on OneDrive and extract it into the data directory.
 
 <img width="1030" height="254" alt="EzResources archives on OneDrive" src="https://github.com/user-attachments/assets/fdf59181-4b2f-40c0-bd22-02860566c9e8" />
 
