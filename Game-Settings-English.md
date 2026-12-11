@@ -46,6 +46,7 @@ Location: `Settings -> Ez`. At the end of a play, a temporary score is computed 
 Location: `Settings -> Ez`. Off by default.
 
 - When on, the L/R turntables drive Mania and Catch, sharing bindings, deadzone, stop threshold, and invert. In Mania a spin presses the matching edge column and a stop releases it. In Catch, counter-clockwise moves left and clockwise moves right, with a wider hit window while spinning.
+- **Mania per-column bindings**: under `Settings -> Key bindings -> osu!mania`, the standard key row can assign L/R turntables to any KeyN column via simulated-input capture. Mappings are stored in `EzResources/Config/ManiaTurntableKeyBindings.json`, keyed by variant, with row/section reset. This coexists with the default edge-column scratch above; do not bind the same axis to multiple keys.
 - Song-select stepping has no switch of its own. It runs when **Ez2Ac 10k2s1p** is also on and L or R is bound. A spin is the same as ↑/↓.
 
 ## Server
