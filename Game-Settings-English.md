@@ -41,9 +41,13 @@ Location: `Settings -> Ez`. At the end of a play, a temporary score is computed 
 - Hit and error KPS weights are separate by key count (clamped to 4–18). Hit weight is 0 when KPS is at or below 5. Error weight is the hit weight times 0.75, so misses on high-KPS charts can be discounted on their own.
 - Song-select score hover shows the timing bonus and error malus under the score. The results card shows the formula line. The main score and sorting stay on the original score.
 
+## Input method
+
+While **Playing**, the OS input-method candidate window is suppressed to reduce accidental picks.
+
 ## Turntable Axis
 
-Location: `Settings -> Ez`. Off by default.
+Location: `Settings -> Input -> Turntable`. Off by default.
 
 - When on, the L/R turntables drive Mania and Catch, sharing bindings, deadzone, stop threshold, and invert. In Mania a spin presses the matching edge column and a stop releases it. In Catch, counter-clockwise moves left and clockwise moves right, with a wider hit window while spinning.
 - **Mania per-column bindings**: under `Settings -> Key bindings -> osu!mania`, the standard key row can assign L/R turntables to any KeyN column via simulated-input capture. Mappings are stored in `EzResources/Config/ManiaTurntableKeyBindings.json`, keyed by variant, with row/section reset. This coexists with the default edge-column scratch above; do not bind the same axis to multiple keys.
@@ -56,6 +60,10 @@ New installs default to the **g0v0** server preset (`lazer.g0v0.top`). The serve
 ## Results Replay Export
 
 The **Export** menu in the results footer can export a replay as standard-precision `.osr` or high-precision `.ezosr`. Both formats retain score metadata, and existing replay formats remain available.
+
+## Audio format & low latency
+
+Under `Settings -> Audio`, besides device and Legacy/experimental WASAPI, you can configure **custom output format** and **low-latency** options (see in-game controls). On Windows, path mapping is in the next section.
 
 ## Audio Output Paths (Windows)
 

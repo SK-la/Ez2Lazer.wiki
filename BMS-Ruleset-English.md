@@ -10,10 +10,14 @@ BMS UI strings follow the same language as osu! (Chinese when `CurrentUICulture`
 
 ## Setup Steps and Entry Points
 ### Entry Points
-- `Settings -> BMS`: library paths and BMS behavior; includes **Build BMS analytics database** / `构建 BMS 分析库` and **Open BMS library path wizard** / `打开 BMS 曲库设置向导`.
+- `Settings -> BMS`: library paths and BMS behavior; includes the **Backbeat library** toggle, store path, **Build BMS analytics database** / `构建 BMS 分析库`, and **Open BMS library path wizard** / `打开 BMS 曲库设置向导`.
 - `Settings -> Ez`: analysis/extended behavior toggles (affects xxySR and analysis visibility).
-- **Standard BMS song select (Carousel):** footer **Refresh library** only.
-- **BMS song select (tables / Qwilight layout):** three panes (tables·folders·filters | chart list | detail); footer **Refresh library**, **Build analytics**, **Add table URL**, **Open tables folder**.
+- **BMS song select (tables / Qwilight layout):** the main-menu BMS entry opens this screen. Three panes (tables·folders·filters | chart list | detail); the left pane switches among local library, difficulty tables, and **Backbeat**; footer **Refresh library**, **Build analytics**, **Add table URL**, **Open tables folder**.
+
+### Backbeat read-only library
+- Opens the local Backbeat store read-only (auto-discovered or a manually chosen folder) and streams bundles **without writing** to Backbeat databases or assets.
+- Each bundle is projected as a **standalone beatmap** in local Realm (no synthetic set) for browse, preview, play, and score anchoring; scores are shared with local BMS charts via **content hash** (SHA-256, MD5 fallback).
+- Disabling Backbeat removes synced entries; an open song-select screen updates immediately.
 
 ### Difficulty tables (independent of favorites)
 - Table files live under `EzBMS/tables/` (`.bmt` or beatoraja-compatible JSON). They do **not** write osu collections and are **not** mixed with Raja `FAVORITE` SQL filters.

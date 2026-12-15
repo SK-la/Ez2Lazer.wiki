@@ -5,6 +5,7 @@
 Song select combines chart selection, analysis, and preview with song branch library management.
 
 ## Implemented Features
+- After a library sync, the carousel scroll index stays valid instead of jumping back to the top.
 - Chart preview supports static/dynamic modes, scroll wheel and progress bar seeking. Window size is adjustable. Preview density is a milliseconds-to-pixels scale (about 0.1–5): raising it stretches the time axis only, and note thickness stays at the density-1 screen size. A full-map fill stops at the top of the footer. Border thickness and colour are separate from the drag range.
 - With `Settings -> User interface -> Main menu -> Ez background only`, song select keeps the menu background and does not load the current beatmap background.
 - With **Ez2Ac 10k2s1p** on and an L/R turntable bound, spinning steps through the carousel the same way as ↑/↓.

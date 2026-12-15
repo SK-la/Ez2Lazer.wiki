@@ -14,7 +14,7 @@ The Ez2Lazer skin system supports custom Mania stages and HUD resources.
 ## Legacy and External Skins
 
 - Importing legacy skin folders deduplicates archives and persists folder metadata. Edits to external skin folders can be saved and written back.
-- External skins store instantiation information per folder, so separate folders do not overwrite each other. Retro external skins support loading and write-back, with compatibility for legacy types.
+- External skins store instantiation information per folder, so separate folders do not overwrite each other. **Copying** a skin directory gives the copy its own identity instead of sharing the source instance. Retro external skins support loading and write-back, with compatibility for legacy types.
 
 ## Skin Editor
 
