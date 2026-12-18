@@ -14,6 +14,7 @@ Song select combines chart selection, analysis, and preview with song branch lib
 - Supports KeySound enhanced preview, with optimized playback logic for different chart scenarios.
   - Mainly used for full key sound charts.
 - Supports filtering/grouping by `pp` (depends on local analysis database).
+- Filter group titles are sorted by the active interface language; Chinese uses pinyin collation.
 - Brand new `Source` grouping, such as Touhou Project, Vocaloid, various rhythm games, etc.
 - Favorites manager enhanced, supporting batch favorites, difference set supplementation, intersection removal, etc.
 - Branch library manager supports creation, stacked loading, hiding favorites, exporting and config application.
