@@ -59,6 +59,13 @@ Ez2Lazer provides general-purpose and Mania-specific HUD components, including E
     - Suitable for custom animations and effects
     - Can sync animation speed to the beat, including the final playback rate from rate-changing mods
 
+## EzV2 results HUD
+
+- With **Ez results V2** enabled (`Settings -> Ez`), solo results use paginated EzV2: the home page can host score, rank, play history, etc.; sub-pages host health, offset, NPS, and other analysis widgets.
+- The skin editor scene library adds **Results V2** preview; temporary paging while editing; zoom keeps song select/footer aligned and restores on exit.
+- New or migrated widgets include **EzResultsRankHud** (Dark Core rank), **ArgonScorePanelList** (play history), **EzHUDNpsProgress** (NPS/SV, also on the song-select wedge), and various **EzResults\*** analysis graphs. See in-game HUD lists and the skin editor library.
+- Hypothesis-environment snapshots power results-editor preview and some analysis recomputation; they do not affect ranked play scores.
+
 ## Lane Slider and Results Offset
 
 - The Ez-themed lane slider changes its value by dragging left or right and resets on click.

@@ -9,3 +9,4 @@
 - Timeline length logic now takes the longer of main audio and chart, reducing truncation issues
 - A-B loop mode for convenient local debugging and practice
 - Timeline and interaction improvements to enhance editing efficiency
+- **Background columns**: Excel-style block paste; background samples can be persisted with undo/redo

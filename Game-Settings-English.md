@@ -61,6 +61,11 @@ New installs default to the **g0v0** server preset (`lazer.g0v0.top`). The serve
 
 The **Export** menu in the results footer can export a replay as standard-precision `.osr` or high-precision `.ezosr`. Both formats retain score metadata, and existing replay formats remain available.
 
+## Graphics & atmosphere
+
+- **Texture resampling**: `Settings -> Graphics` exposes texture resampling (alongside FPS, resolution, etc.).
+- **Atmosphere**: `Settings -> Background` includes **black-hole** atmosphere modes and parameters; see in-game descriptions.
+
 ## Audio format & low latency
 
 Under `Settings -> Audio`, besides device and Legacy/experimental WASAPI, you can configure **custom output format** and **low-latency** options (see in-game controls). On Windows, path mapping is in the next section.

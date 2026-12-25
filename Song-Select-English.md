@@ -23,7 +23,8 @@ Song select combines chart selection, analysis, and preview with song branch lib
 - Ez analysis component supports radar charts, KPS curves, per-column note count statistics.
 - Song-select wedge hosts **DualPanel** and radar **Skill** mode; panels can show **ChartDan** chips. See [Mania Skills System](./Mania-Skills-System-English).
 - Displays storyboard availability, video background availability, and user tags.
-- **Quick navigation** between song select, the main menu, and the music player is improved; the skin editor can preview **results** and **music player HUD** scenes.
+- **Quick navigation** between song select, the main menu, and the music player is improved; the skin editor can preview **results**, **Results V2**, and **music player HUD** scenes.
+- Song-select panel gradients can follow the analysed difficulty / score grade; the wedge can host **NPS/SV progress** (`EzHUDNpsProgress`).
 
 ## Chart Analysis and Skill Axes
 

@@ -6,6 +6,7 @@
 
 - **Catch**：**触摸移动** Mod，在触摸屏上拖动控制接果位置（与 Relax / MovingFast 等互斥，见游戏内说明）。
 - **osu!**：**Aspire** Mod，用于游玩 Aspire 特殊滑条谱面（导入 `.osu` 后选择；判定口径与 StableClassic 对齐）。
+- **Mania**：**Bomb Drop** 在列上放置炸弹陷阱，踩中会触发 miss 类惩罚（见 Mod 说明与难度感）。
 
 ## Mod 分类
 - 新增分类：[LA Mod(我做的)](./LA-Mod-中文)

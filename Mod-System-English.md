@@ -6,6 +6,7 @@
 
 - **Catch**: **Touch move** mod — drag on touch screens to move the catcher (incompatible with Relax / MovingFast, etc.; see in-game tooltips).
 - **osu!**: **Aspire** mod — play Aspire slider charts after import (StableClassic-aligned judgement semantics).
+- **Mania**: **Bomb Drop** places bomb traps on columns; stepping on them applies a miss-class penalty (see mod description).
 
 ## Mod Categories
 - New category: [LA Mod (Created by me)](./LA-Mod-English)
